@@ -6,6 +6,14 @@ Keep public content separate from private clinical records. All files committed 
 
 Edit `content/videos.json`. Each entry uses these fields:
 
+You can also create an unpublished draft from a full YouTube or TikTok post URL and a local plain-text transcript:
+
+```sh
+node scripts/add-video.mjs HTTPS_URL "Video title" dry-eye path/to/transcript.txt
+```
+
+Replace the URL and transcript path with your actual video and file. The helper extracts the supported video ID and leaves every publication approval unset. Review the draft in `content/videos.json`, including the surgery and graphic-content flags, before publication.
+
 | Field | Meaning |
 | --- | --- |
 | `provider` | `youtube` or `tiktok` |
@@ -24,7 +32,7 @@ Edit `content/videos.json`. Each entry uses these fields:
 
 Use the category values already present in the source rather than inventing new spellings. A YouTube ID is the value after `v=` in a watch URL or the final segment of a `youtu.be` URL. A TikTok post ID is the number after `/video/` in the post's URL. Keep IDs as JSON strings so large TikTok numbers are not rounded.
 
-An illustrative unpublished entry, with a placeholder that must be replaced before publication:
+An illustrative unpublished entry. Replace `REPLACE_ID` with a real video ID before adding this record or running the build: identifiers are validated even for unpublished drafts.
 
 ```json
 {

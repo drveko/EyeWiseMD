@@ -51,7 +51,7 @@ The dry run checks deployment packaging without publishing. A successful build o
 1. Confirm `eyewisemd.com` is an active zone in the Cloudflare account that owns the Worker.
 2. In the Worker, open **Settings > Domains & Routes > Add > Custom Domain**.
 3. Add `eyewisemd.com`. Cloudflare creates the relevant DNS record and certificate.
-4. Configure `www.eyewisemd.com` to redirect to `https://eyewisemd.com`, preserving the path. The source hostname needs a proxied DNS record for a Cloudflare redirect rule to run.
+4. Add `www.eyewisemd.com` as a second custom domain. Both hostnames currently serve the website, with canonical page URLs pointing to `https://eyewisemd.com`. An optional future redirect from `www` would require a separate redirect rule and a proxied source DNS record.
 5. If an existing DNS record conflicts, inspect what it serves before changing it. Preserve mail records and any unrelated services.
 6. Verify HTTPS, the homepage, an article, a printable handout, and a nonexistent URL on the actual domain. Verify that video providers are contacted only after the visitor chooses to load a video.
 
