@@ -1,6 +1,6 @@
 # EyeWiseMD
 
-Patient education website for Dr. Bryan Vekovius, board-certified ophthalmologist, fellowship-trained in Neuro-Ophthalmology and Oculoplastic Surgery. Built as static HTML, CSS and JavaScript for Cloudflare Workers Static Assets. No database or visitor account is required.
+Patient education website for Dr. Bryan Vekovius, board-certified ophthalmologist, fellowship-trained in Oculoplastic Surgery and Neuro-Ophthalmology. Built as static HTML, CSS and JavaScript for Cloudflare Workers Static Assets. No database or visitor account is required.
 
 ## Run locally
 
