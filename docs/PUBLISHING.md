@@ -1,0 +1,82 @@
+# Publishing education and videos
+
+Keep public content separate from private clinical records. All files committed to this public repository can be read by others, including old versions. Do not place patient identifiers, release forms, consultation details, or credentials in the repository, even in draft records.
+
+## Add a video
+
+Edit `content/videos.json`. Each entry uses these fields:
+
+| Field | Meaning |
+| --- | --- |
+| `provider` | `youtube` or `tiktok` |
+| `id` | YouTube video ID or TikTok numeric post ID; not pasted embed HTML |
+| `title` | Clear, accurate public title |
+| `category` | An existing topic identifier used by this site's content |
+| `description` | Short description without patient identifiers or promised results |
+| `transcript` | Accurate plain-text transcript or equivalent detailed text alternative |
+| `published` | Boolean; keep `false` until the content and media are approved |
+| `graphic` | Boolean; use `true` for surgical footage or potentially distressing images |
+| `surgery` | Boolean; surgical footage belongs in the separately gated surgery section |
+| `clinicalReviewStatus` | `pending` until review; `approved` only after real clinical approval |
+| `rightsConfirmed` | Boolean confirming actual publication rights/authorization |
+| `privacyReviewed` | Boolean confirming review for patient information and other private details |
+| `captionsConfirmed` | Boolean confirming accurate captions on the source platform |
+
+Use the category values already present in the source rather than inventing new spellings. A YouTube ID is the value after `v=` in a watch URL or the final segment of a `youtu.be` URL. A TikTok post ID is the number after `/video/` in the post's URL. Keep IDs as JSON strings so large TikTok numbers are not rounded.
+
+An illustrative unpublished entry, with a placeholder that must be replaced before publication:
+
+```json
+{
+  "provider": "youtube",
+  "id": "REPLACE_ID",
+  "title": "Understanding dry eye",
+  "category": "dry-eye",
+  "description": "A plain-language introduction to dry eye and discussing symptoms with an eye clinician.",
+  "transcript": "Replace this with the reviewed transcript.",
+  "published": false,
+  "graphic": false,
+  "surgery": false,
+  "clinicalReviewStatus": "pending",
+  "rightsConfirmed": false,
+  "privacyReviewed": false,
+  "captionsConfirmed": false
+}
+```
+
+Do not publish this example unchanged. Use an actual video owned by the practice or used with permission. A published video must allow embedding on the source platform. Captions should be corrected on that platform as well as providing the transcript here.
+
+Build and test before committing:
+
+```sh
+node scripts/build.mjs
+node --test
+```
+
+Preview on desktop and phone-sized screens. Confirm that the title, provider, transcript, and graphic-content notice are accurate; then publish through the repository's normal reviewed workflow.
+
+## Visitor privacy and playback
+
+The page should show its own local placeholder until the visitor explicitly chooses to load an external player. Do not load third-party thumbnails, scripts, preconnect hints, or iframes before that action. Explain that loading a player connects to the named provider, whose own privacy practices apply. Consent should be specific to loading the chosen video; avoid autoplay.
+
+Use YouTube's privacy-enhanced iframe host, `https://www.youtube-nocookie.com/embed/VIDEO_ID`. It is not a promise of anonymous viewing or zero data collection. Use TikTok's current iframe player, `https://www.tiktok.com/player/v1/POST_ID`, instead of copying the older script-based embed. Do not inject arbitrary HTML from a content record. Keep source-platform links available if playback is unavailable.
+
+Official references: [YouTube embed guidance](https://support.google.com/youtube/answer/171780?hl=en), [YouTube player parameters](https://developers.google.com/youtube/player_parameters), and [TikTok Embed Player](https://developers.tiktok.com/docs/en/embed-player).
+
+## Surgery footage and patient media
+
+- Obtain and document appropriate, voluntary authorization for public filming and distribution, separate from treatment consent. Store that documentation privately through the practice's approved process.
+- Review every frame, subtitle, thumbnail, audio track, and description for unintended identifying information, other patients, charts, monitor displays, and private conversations.
+- Never infer permission from participation in treatment. Check the permitted platforms and uses before publication, and respect staff participation choices.
+- Mark surgical or distressing footage with `graphic: true` and require an explicit warning acknowledgment before playback. Keep surgery education distinct from treatment instructions and personalized recommendations.
+- Explain educational context without promising a result. Do not fabricate before-and-after images, testimonials, credentials, outcomes, or physician review.
+
+## Articles and handouts
+
+Use plain language, meaningful headings, source links, and a visible content date. Record clinical review only after the named reviewer has actually approved the material. Keep urgent symptoms easy to find and avoid implying that common symptoms establish a diagnosis.
+
+Print the handout in preview and check the QR code with a phone. QR destinations must use the working public domain and should point to the matching education page. A code is not ready for distribution while its destination domain or route is unavailable.
+
+For future products, publish only real offerings with approved claims, prices, fulfillment terms, and applicable disclosures. The initial products section is an announcement, not a checkout or medical recommendation.
+
+These are operational safeguards, not a legal compliance certification. The owner should align publication practices and notices with the practice's actual policies before adding patient media or data collection.

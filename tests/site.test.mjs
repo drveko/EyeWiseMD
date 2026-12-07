@@ -1,0 +1,209 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile, readdir, stat } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { resolve, relative, dirname, sep } from 'node:path';
+import { parseVideoUrl, validateVideos, esc } from '../scripts/lib.mjs';
+
+const projectRoot = fileURLToPath(new URL('../', import.meta.url));
+const distRoot = resolve(projectRoot, 'dist');
+const youtubeId = 'AbCdEf12_-3';
+const tiktokId = '7351234567890123456';
+const approvedVideo = (overrides = {}) => ({
+  provider: 'youtube', id: youtubeId, title: 'Dry eye education',
+  category: 'dry-eye', description: 'General education.',
+  transcript: 'A complete text alternative.',
+  published: true, graphic: false, surgery: false,
+  clinicalReviewStatus: 'approved', rightsConfirmed: true,
+  privacyReviewed: true, captionsConfirmed: true,
+  ...overrides,
+});
+
+test('video URLs accept supported full links and discard unrelated URL parameters', () => {
+  for (const url of [
+    `https://www.youtube.com/watch?v=${youtubeId}&t=15&utm_source=example`,
+    `https://youtube.com/watch?v=${youtubeId}`,
+    `https://m.youtube.com/watch?v=${youtubeId}`,
+    `https://youtu.be/${youtubeId}?si=example`,
+    `https://www.youtube.com/shorts/${youtubeId}`,
+    `https://www.youtube.com/embed/${youtubeId}/`,
+  ]) {
+    assert.deepEqual(parseVideoUrl(url), { provider: 'youtube', id: youtubeId }, url);
+  }
+  for (const url of [
+    `https://www.tiktok.com/@example/video/${tiktokId}`,
+    `https://tiktok.com/@example/video/${tiktokId}/?is_from_webapp=1`,
+  ]) {
+    assert.deepEqual(parseVideoUrl(url), { provider: 'tiktok', id: tiktokId }, url);
+  }
+});
+
+test('video URLs reject hostile hosts, executable inputs, malformed IDs, and unresolved short links', () => {
+  for (const url of [
+    `http://youtube.com/watch?v=${youtubeId}`,
+    `https://youtube.com.evil.example/watch?v=${youtubeId}`,
+    `https://youtube.com@evil.example/watch?v=${youtubeId}`,
+    `https://evil.example/youtube.com/watch?v=${youtubeId}`,
+    `javascript:alert(1)`,
+    `data:text/html,<script>alert(1)</script>`,
+    `<iframe src="https://www.youtube.com/embed/${youtubeId}"></iframe>`,
+    `https://youtube.com/watch?v=%22%3E%3Cscript%3E`,
+    `https://youtu.be/${youtubeId}/extra`,
+    `https://youtube.com/watch?v=short`,
+    `https://www.tiktok.com/@example/video/not-a-number`,
+    `https://vm.tiktok.com/example/`,
+    `https://www.tiktok.com/@example`,
+  ]) assert.throws(() => parseVideoUrl(url), undefined, url);
+});
+
+test('video publication requires independent clinical, rights, privacy, and caption approvals', () => {
+  assert.doesNotThrow(() => validateVideos([approvedVideo()]));
+  for (const change of [
+    { clinicalReviewStatus: 'pending' }, { clinicalReviewStatus: undefined },
+    { rightsConfirmed: false }, { rightsConfirmed: 'true' },
+    { privacyReviewed: false }, { privacyReviewed: undefined },
+    { captionsConfirmed: false }, { captionsConfirmed: undefined },
+  ]) assert.throws(() => validateVideos([approvedVideo(change)]), /approval/);
+  assert.doesNotThrow(() => validateVideos([approvedVideo({
+    published: false, clinicalReviewStatus: 'pending', rightsConfirmed: false,
+    privacyReviewed: false, captionsConfirmed: false,
+  })]));
+});
+
+test('video records reject duplicates and prevent graphic material entering the general library', () => {
+  assert.throws(() => validateVideos([approvedVideo(), approvedVideo({ title: 'Different title' })]), /Duplicate/);
+  assert.throws(() => validateVideos([approvedVideo({ graphic: true, surgery: false })]), /surgery/);
+  assert.doesNotThrow(() => validateVideos([approvedVideo({ graphic: true, surgery: true })]));
+});
+
+test('video records reject unsafe identifiers, missing accessible text, and invalid categories or flags', () => {
+  for (const change of [
+    { provider: 'arbitrary-html' }, { id: `${youtubeId}"><script>` },
+    { provider: 'tiktok', id: '1234567890123456<script>' },
+    { provider: 'tiktok', id: 7351234567890123456 },
+    { title: '' }, { description: '   ' }, { transcript: null },
+    { category: '../../private' }, { published: 'true' }, { graphic: 'false' },
+    { surgery: undefined },
+  ]) assert.throws(() => validateVideos([approvedVideo(change)]), undefined, JSON.stringify(change));
+  assert.throws(() => validateVideos({}), /array/);
+});
+
+test('HTML escaping prevents content values from becoming tags or attributes', () => {
+  const escaped = esc(`<img src=x onerror="alert('x')"> &`);
+  assert.ok(!/[<>"']/.test(escaped));
+  assert.match(escaped, /&lt;img/);
+  assert.match(escaped, /&quot;/);
+  assert.match(escaped, /&#39;/);
+  assert.match(escaped, /&amp;/);
+});
+
+async function htmlFiles(directory = distRoot) {
+  const files = [];
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const path = resolve(directory, entry.name);
+    if (entry.isDirectory()) files.push(...await htmlFiles(path));
+    else if (entry.name.endsWith('.html')) files.push(path);
+  }
+  return files;
+}
+
+function decodeHtml(value) {
+  return value.replace(/&(?:amp|quot|apos|lt|gt|#39);/g, entity => ({
+    '&amp;': '&', '&quot;': '"', '&apos;': "'", '&lt;': '<', '&gt;': '>', '&#39;': "'",
+  }[entity]));
+}
+
+function tags(html) {
+  return [...html.matchAll(/<([a-z][\w:-]*)\b([^>]*?)>/gi)].map(([, name, raw]) => ({
+    name: name.toLowerCase(),
+    attributes: Object.fromEntries([...raw.matchAll(/([\w:-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g)]
+      .map(([, key, double, single, bare]) => [key.toLowerCase(), decodeHtml(double ?? single ?? bare ?? '')])),
+  }));
+}
+
+function pageRoute(file) {
+  const path = '/' + relative(distRoot, file).split(sep).join('/');
+  return path.endsWith('/index.html') ? path.slice(0, -'index.html'.length) : path;
+}
+
+async function targetFile(pathname) {
+  const candidate = resolve(distRoot, '.' + decodeURIComponent(pathname));
+  assert.ok(candidate === distRoot || candidate.startsWith(distRoot + sep), `Link escaped site root: ${pathname}`);
+  const info = await stat(candidate);
+  return info.isDirectory() ? resolve(candidate, 'index.html') : candidate;
+}
+
+test('built site includes all ten intended condition routes', async () => {
+  for (const slug of [
+    'dry-eye', 'thyroid-eye-disease', 'ptosis', 'blepharoplasty', 'eyelid-lesions',
+    'botox', 'aion', 'neuro-ophthalmology', 'eyelid-malposition', 'tearing-lacrimal',
+  ]) {
+    const html = await readFile(resolve(distRoot, 'conditions', slug, 'index.html'), 'utf8');
+    assert.match(html, /<h1\b/i, `${slug} needs a page heading`);
+    assert.match(html, /<main\b/i, `${slug} needs its main content landmark`);
+  }
+});
+
+test('built site has working local navigation and asset references, including fragment targets', async () => {
+  const site = JSON.parse(await readFile(resolve(projectRoot, 'content/site.json'), 'utf8'));
+  const origin = new URL(site.url).origin;
+  for (const file of await htmlFiles()) {
+    const html = await readFile(file, 'utf8');
+    const base = new URL(pageRoute(file), origin);
+    for (const tag of tags(html)) {
+      for (const key of ['href', 'src']) {
+        const value = tag.attributes[key];
+        if (value === undefined || value.startsWith('data:')) continue;
+        assert.ok(!/^javascript:/i.test(value), `${pageRoute(file)} contains an executable URL`);
+        const url = new URL(value, base);
+        if (url.origin !== origin) continue;
+        let destination;
+        try { destination = await targetFile(url.pathname); await stat(destination); }
+        catch (error) { assert.fail(`Broken ${key} in ${pageRoute(file)}: ${value} (${error.code || error.message})`); }
+        if (url.hash && destination.endsWith('.html')) {
+          const targetHtml = destination === file ? html : await readFile(destination, 'utf8');
+          const anchor = decodeURIComponent(url.hash.slice(1));
+          assert.ok(tags(targetHtml).some(t => t.attributes.id === anchor || t.attributes.name === anchor),
+            `Missing fragment in ${pageRoute(file)}: ${value}`);
+        }
+      }
+    }
+  }
+});
+
+test('built pages declare their own HTTPS canonical URL and keep unreviewed content out of indexing', async () => {
+  const site = JSON.parse(await readFile(resolve(projectRoot, 'content/site.json'), 'utf8'));
+  assert.equal(new URL(site.url).protocol, 'https:');
+  for (const file of await htmlFiles()) {
+    const allTags = tags(await readFile(file, 'utf8'));
+    if (!file.endsWith(`${sep}404.html`)) {
+      const canonical = allTags.filter(t => t.name === 'link' && t.attributes.rel === 'canonical');
+      assert.equal(canonical.length, 1, `Expected one canonical in ${pageRoute(file)}`);
+      assert.equal(canonical[0].attributes.href, new URL(pageRoute(file), site.url).href);
+    }
+    if (!site.indexingEnabled || file.endsWith(`${sep}404.html`)) {
+      const robots = allTags.find(t => t.name === 'meta' && t.attributes.name === 'robots');
+      assert.match(robots?.attributes.content || '', /noindex/i, `Draft should not be indexed: ${pageRoute(file)}`);
+    }
+  }
+});
+
+test('built HTML loads no third-party assets or media automatically and collects no visitor form data', async () => {
+  const site = JSON.parse(await readFile(resolve(projectRoot, 'content/site.json'), 'utf8'));
+  const origin = new URL(site.url).origin;
+  for (const file of await htmlFiles()) {
+    for (const tag of tags(await readFile(file, 'utf8'))) {
+      assert.ok(!['iframe', 'embed', 'object', 'form'].includes(tag.name),
+        `Unexpected automatic embed or data-collection form in ${pageRoute(file)}: ${tag.name}`);
+      if (tag.attributes.src) {
+        const src = tag.attributes.src;
+        assert.ok(src.startsWith('data:') || new URL(src, origin).origin === origin,
+          `External asset loads before consent in ${pageRoute(file)}: ${src}`);
+      }
+      if (tag.name === 'link' && /^(?:stylesheet|preconnect|dns-prefetch|preload|prefetch|modulepreload)$/i.test(tag.attributes.rel || '')) {
+        assert.equal(new URL(tag.attributes.href, origin).origin, origin,
+          `External resource hint or style in ${pageRoute(file)}`);
+      }
+    }
+  }
+});

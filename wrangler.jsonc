@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json.schemastore.org/wrangler.json",
+  // Must match the existing Worker selected in Cloudflare Workers & Pages.
+  "name": "eyewisemd",
+  "compatibility_date": "2026-12-06",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

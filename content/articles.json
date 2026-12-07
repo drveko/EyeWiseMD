@@ -1,0 +1,45 @@
+[
+  {
+    "slug": "understanding-dry-eye",
+    "title": "Understanding dry eye",
+    "summary": "What dry eye can feel like, why it happens, and where an eye examination fits in.",
+    "label": "The essentials",
+    "clinicalReviewStatus": "pending",
+    "sections": [
+      { "heading": "More than a dry feeling", "text": "Dry eye develops when your eyes do not make enough tears, or when tears evaporate too quickly or do not work properly. It can cause burning, grittiness, redness, light sensitivity, or blurry vision." },
+      { "heading": "Understanding the cause", "text": "An eye examination helps identify the cause. Your clinician may check tear production, how long tears last on the eye, and the eyelids. Treatment depends on those findings and may include lubricating drops, prescription treatment, or changes to daily habits." },
+      { "heading": "Know when to get checked", "text": "Persistent symptoms deserve an eye examination. Do not assume that new pain or a change in vision is simply dry eye." }
+    ],
+    "sources": [{ "title": "National Eye Institute: Dry Eye", "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/dry-eye" }]
+  },
+  {
+    "slug": "everyday-dry-eye-habits",
+    "title": "Small habits for more comfortable eyes",
+    "summary": "A practical starting point for screen time, your surroundings, and conversations about eye drops.",
+    "label": "Everyday eye health",
+    "clinicalReviewStatus": "pending",
+    "sections": [
+      { "heading": "Make room for blinking", "text": "When concentrating on a screen, make time to look away and blink fully. Reading and other close work can also reduce blinking." },
+      { "heading": "Notice your surroundings", "text": "Avoid airflow aimed directly at your eyes. Smoke, wind, and air conditioning can worsen dryness; a humidifier may help when indoor air is dry." },
+      { "heading": "Ask about eye drops", "text": "Artificial tears can help some people, but there is no single best product for every person. Ask your eye care professional which formulation fits your symptoms and contact-lens use. Follow the product label and your clinician’s instructions. Do not change prescription medicines on your own." }
+    ],
+    "sources": [
+      { "title": "American Academy of Ophthalmology: Computers, Digital Devices, and Eye Strain", "url": "https://www.aao.org/eye-health/tips-prevention/computer-usage" },
+      { "title": "National Eye Institute: Dry Eye", "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/dry-eye" },
+      { "title": "American Academy of Ophthalmology: Lubricating Eye Drops", "url": "https://www.aao.org/eye-health/treatments/lubricating-eye-drops" }
+    ]
+  },
+  {
+    "slug": "prepare-for-your-dry-eye-visit",
+    "title": "Make the most of your dry-eye visit",
+    "summary": "Bring your symptoms, your questions, and a clearer picture of your daily routine.",
+    "label": "Your next appointment",
+    "clinicalReviewStatus": "pending",
+    "sections": [
+      { "heading": "Tell your story", "text": "A short symptom record can help you explain what you are experiencing. Note when symptoms started, whether one or both eyes are affected, and what makes them better or worse." },
+      { "heading": "Bring the details", "text": "Bring a list of medicines, supplements, eye drops, and contact-lens products. Describe how symptoms affect reading, driving, work, and sleep." },
+      { "heading": "Questions worth asking", "items": ["What may be causing my symptoms?", "Are my eyelids or tear glands contributing?", "Which treatment options fit my situation?", "How should I use any recommended drops?", "When should I return, and which changes need urgent attention?"] }
+    ],
+    "sources": [{ "title": "American Academy of Ophthalmology: What Is Dry Eye?", "url": "https://www.aao.org/eye-health/diseases/what-is-dry-eye" }]
+  }
+]
