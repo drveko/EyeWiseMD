@@ -4,7 +4,7 @@ The repository generates a static website in `dist/`. It uses Cloudflare Workers
 
 ## Existing GitHub connection
 
-In Cloudflare **Workers & Pages**, open the Worker already connected to `drveko/EyeWiseMD`. Before the first production deployment, compare its name with `name` in `wrangler.jsonc`. The checked-in name is `eyewisemd`; if the existing Worker has a different name, change the file to that exact name rather than creating a second Worker.
+In Cloudflare **Workers & Pages**, open `eyewisemd`, connected to `drveko/EyeWiseMD`. Its name matches `wrangler.jsonc`. The initial inspection found an authorized GitHub connection but no Worker project; the `eyewisemd` project was created during setup.
 
 Under **Settings > Build**, use these settings:
 
@@ -57,9 +57,9 @@ The dry run checks deployment packaging without publishing. A successful build o
 
 Custom Domains require an active zone and exact hostname matches. See [Cloudflare Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
 
-## Optional YourEyeHealth.org redirect
+## YourEyeHealth.org redirect
 
-After the EyeWiseMD domain works, the owner can redirect `youreyehealth.org` and `www.youreyehealth.org` to `https://eyewisemd.com`. Use a Cloudflare Single Redirect in the YourEyeHealth.org zone, restricted to those hostnames. Choose a permanent redirect only once the destination is final, preserve paths if the same resources should be reachable, and avoid carrying query strings unless needed. Confirm both source hostnames have proxied DNS records and test for loops. No DNS or redirect is provisioned by this repository.
+Configured at the owner’s request: the Cloudflare Single Redirect named `YourEyeHealth to EyeWiseMD` matches only `youreyehealth.org` and `www.youreyehealth.org`, redirects permanently (301) to `https://eyewisemd.com` plus the original path, and preserves the query string. Both source hostnames have proxied A records pointing to the documentation-only address `192.0.2.1`; Cloudflare handles the redirect before contacting an origin. HTTP and HTTPS responses for both hosts were verified. These account settings are separate from this repository. Do not put patient identifiers or private information in URLs or QR codes.
 
 ## Launch and maintenance
 
@@ -70,4 +70,4 @@ After the EyeWiseMD domain works, the owner can redirect `youreyehealth.org` and
 - Add payment, email subscription, appointment, analytics, and patient communication services only as separately reviewed features with appropriate privacy controls.
 - For rollback, redeploy a previous known-good Cloudflare version or revert the Git change and let the connected build run. Keep the same domain and Worker identity.
 
-Documentation checked December 6, 2026. Cloudflare account access and domain routing must be verified in the owner's account; these instructions do not claim they have already been configured.
+Setup performed December 6, 2026 (America/Chicago). The owner approved Cloudflare’s managed build credential after reviewing its broad account permissions. No credential is included in this repository. Refer to Cloudflare’s latest deployment result for the current live version.

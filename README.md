@@ -1,6 +1,6 @@
 # EyeWiseMD
 
-Patient education website for Dr. Bryan Vekovius, ophthalmic surgeon specializing in oculoplastics and neuro-ophthalmology. Built as static HTML, CSS and JavaScript for Cloudflare Workers Static Assets. No database or visitor account is required.
+Patient education website for Dr. Bryan Vekovius, board-certified ophthalmologist, fellowship-trained in Neuro-Ophthalmology and Oculoplastic Surgery. Built as static HTML, CSS and JavaScript for Cloudflare Workers Static Assets. No database or visitor account is required.
 
 ## Run locally
 
@@ -35,6 +35,6 @@ Initial articles are draft education awaiting Dr. Vekovius's review. They do not
 
 The branding screenshot was not retrievable from the referenced chat. The initial navy/teal design is provisional. No personal photo, patient image, testimonial, credential, outcome claim, or product listing has been invented. The user's linked clinical images are not bundled or reused without confirmed rights.
 
-The checked-in QR image links to https://eyewisemd.com/conditions/dry-eye/. Regenerate it if that destination changes. Print/save the handout as PDF from the handout page. Clinical information entered on paper should stay within the practice's approved process.
+The checked-in QR image links to https://eyewisemd.com/conditions/dry-eye/. Regenerate it if that destination changes. Download the one-page PDF from the handout page, or print the web page. Clinical information entered on paper should stay within the practice's approved process.
 
 The code is ready for the existing Cloudflare Worker. Domain settings and live deployment status are recorded in the delivery notes; source files alone do not configure account DNS or prove deployment.
