@@ -60,3 +60,19 @@ document.querySelectorAll('[data-load-video]').forEach(button=>button.addEventLi
   unload.addEventListener('click',()=>{target.replaceChildren(...originalNodes);target.className=originalClass;unload.remove();button.hidden=false;if(!card.hidden)button.focus();});
   target.after(unload);frame.focus();
 }));
+
+const librarySearch = document.querySelector('[data-library-search]');
+const libraryFilter = document.querySelector('[data-library-filter]');
+function filterLibrary() {
+ const query = librarySearch?.value.trim().toLowerCase() || '';
+ const category = libraryFilter?.value || 'all';
+ let visible = 0;
+ for (const card of document.querySelectorAll('[data-library-card]')) {
+  card.hidden = !((category === 'all' || card.dataset.category === category) && (card.dataset.searchText || '').toLowerCase().includes(query));
+  if (!card.hidden) visible++;
+ }
+ const result = document.querySelector('[data-library-results]');
+ if (result) result.textContent = visible ? `${visible} ${visible===1?'article':'articles'} found` : 'No articles match. Try another topic or a shorter search.';
+}
+librarySearch?.addEventListener('input', filterLibrary);
+libraryFilter?.addEventListener('change', filterLibrary);

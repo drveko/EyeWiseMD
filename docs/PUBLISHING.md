@@ -81,6 +81,12 @@ Official references: [YouTube embed guidance](https://support.google.com/youtube
 
 ## Articles and handouts
 
+Edit the three dry-eye articles in `content/articles.json`. Edit the other nine topic collections in `content/collections.json`; their records generate both the collection and the full article. Each collection needs a unique existing topic slug, title, summary, sections with heading/text, four visit questions, urgent guidance, HTTPS source links, and clinical review status. The article route is `/articles/understanding-<topic-slug>/`. Keep the topic slug stable so printed QR codes continue to work.
+
+The handout HTML uses the topic record, but the PDFs and QR images are checked-in assets. After editing the questions, summary, or urgent guidance, run `python scripts/build-handouts.py` using Windows Calibri fonts with ReportLab and pypdf available. Inspect all regenerated pages for clipping, confirm the destination links, and commit the PDF/SVG files along with the content. This optional authoring step is separate from the dependency-free Cloudflare build. Update the generator's date and review label when review status changes.
+
+Do not remove the pending-review label or enable indexing merely because the site is deployed. Review the clinical content, record actual approval, and then update the site-wide settings. The site is publicly accessible while noindex is enabled.
+
 Use plain language, meaningful headings, source links, and a visible content date. Record clinical review only after the named reviewer has actually approved the material. Keep urgent symptoms easy to find and avoid implying that common symptoms establish a diagnosis.
 
 Print the handout in preview and check the QR code with a phone. QR destinations must use the working public domain and should point to the matching education page. A code is not ready for distribution while its destination domain or route is unavailable.

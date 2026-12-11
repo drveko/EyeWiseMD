@@ -1,0 +1,368 @@
+[
+  {
+    "slug": "thyroid-eye-disease",
+    "title": "Understanding thyroid eye disease",
+    "summary": "Thyroid eye disease can affect comfort, eye position, eyelid closure, and vision. An examination helps distinguish active inflammation from changes that may need a different treatment approach.",
+    "sections": [
+      {
+        "heading": "What is happening around the eyes?",
+        "text": "Thyroid eye disease, or TED, is an immune-related condition involving tissues around the eyes. It is often associated with Graves' disease. Symptoms can include swelling, redness, grittiness, bulging eyes, eyelids that sit higher than usual, and double vision. The thyroid condition and the eye condition need coordinated care; treating thyroid hormone levels does not necessarily resolve the eye symptoms."
+      },
+      {
+        "heading": "What an evaluation looks for",
+        "text": "An eye examination assesses the eyes and eyelids, while thyroid blood tests help evaluate thyroid function. Tell your clinician about new double vision, discomfort, changes in appearance, or difficulty closing your eyes. Smoking can worsen TED, so smoking cessation is an important part of care."
+      },
+      {
+        "heading": "Why timing matters",
+        "text": "An inflammatory phase can be followed by a more stable phase. Bulging, eyelid retraction, or eye misalignment may remain after inflammation settles. The treatment plan therefore considers both current activity and lasting structural changes. Lubrication may help the eye surface, and prism glasses can sometimes help double vision. Neither is a substitute for assessment of pressure on the optic nerve."
+      },
+      {
+        "heading": "Comparing treatment options",
+        "text": "Depending on the findings, treatment may include anti-inflammatory medicines, other medical therapy, or surgery. Teprotumumab is one prescription option, but its benefits must be weighed against risks including hearing loss that can be permanent, increased blood sugar, infusion reactions, and inflammatory bowel disease. Discuss pregnancy considerations and the monitoring plan before treatment. This is not a complete list of its risks."
+      },
+      {
+        "heading": "What surgery may address",
+        "text": "Orbital decompression creates more space around the eye. Eye-muscle surgery addresses alignment, and eyelid surgery addresses lid position or closure. Some people need more than one stage; others need none. Risks include bleeding, infection, scarring, and the possibility of additional treatment. The sequence and timing should match your findings and goals, rather than a fixed schedule."
+      }
+    ],
+    "questions": [
+      "Is my disease active, stable, or threatening vision?",
+      "What can protect my eye surface and help my double vision?",
+      "What benefits, risks, and monitoring apply to each medical option?",
+      "Would surgery help, and how would you choose its timing and sequence?"
+    ],
+    "urgent": "Seek urgent eye care for new or worsening vision loss, particularly with rapidly increasing swelling or difficulty closing the eye. Pressure on the optic nerve or damage to the eye surface needs prompt assessment.",
+    "sources": [
+      { "title": "National Eye Institute: Graves' Eye Disease", "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/graves-eye-disease" },
+      { "title": "ASOPRS: Thyroid Eye Disease", "url": "https://www.asoprs.org/thyroid-eye-disease" },
+      { "title": "FDA: TEPEZZA prescribing information", "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761143s033lbl.pdf" }
+    ],
+    "clinicalReviewStatus": "pending"
+  },
+  {
+    "slug": "ptosis",
+    "title": "Ptosis: when the upper eyelid sits too low",
+    "summary": "A low eyelid can affect vision, comfort, or appearance. Finding the cause comes before choosing a treatment.",
+    "sections": [
+      {
+        "heading": "Ptosis is different from extra skin",
+        "text": "Ptosis means the upper eyelid margin itself sits too low. Extra eyelid skin, called dermatochalasis, and a low eyebrow can also create heaviness, but they are different problems. More than one can be present. Removing skin alone may not correct true ptosis, so the examination needs to identify which structures are contributing."
+      },
+      {
+        "heading": "There is more than one cause",
+        "text": "In adults, the attachment of the eyelid-lifting muscle may stretch or loosen with age, injury, or prior surgery. Muscle and nerve conditions can also cause drooping. Children may be born with ptosis and need assessment because a low lid can interfere with visual development. A newly drooping lid should not automatically be attributed to aging."
+      },
+      {
+        "heading": "What happens at the examination",
+        "text": "Your clinician checks eyelid height, lifting strength, pupil size, and eye movements. Mention double vision, symptoms that fluctuate during the day, or a new difference between your pupils. Those details may change which tests are needed. Explain how the lid affects reading or your field of view, and bring older photographs if available."
+      },
+      {
+        "heading": "Choosing an approach",
+        "text": "The plan depends on the cause and effect on vision. Some adults with acquired ptosis may be candidates for prescription drops, but these do not work for every cause. Surgery can adjust the lifting muscle or its attachment. If that muscle is weak, a different procedure may connect the lid to the forehead muscle. Children need ongoing vision care even after an eyelid operation."
+      },
+      {
+        "heading": "Discuss recovery and tradeoffs",
+        "text": "Ptosis repair is commonly performed as an outpatient procedure. Bruising and swelling are expected possibilities. Other risks include dry eyes, bleeding, infection, a lid that remains too high or too low, uneven contour, and another operation. Perfect symmetry cannot be promised. Ask how eye protection, activity restrictions, and follow-up will be handled, and who to contact if your recovery differs from the plan."
+      }
+    ],
+    "questions": [
+      "Is the problem ptosis, excess skin, brow position, or a combination?",
+      "Do my pupils, eye movements, or fluctuating symptoms need further testing?",
+      "What are the advantages and limits of drops or surgery in my case?",
+      "How might treatment affect eyelid closure, dryness, and symmetry?"
+    ],
+    "urgent": "A suddenly drooping eyelid needs urgent medical evaluation. Seek emergency care if it occurs with double vision, a new pupil difference, severe headache, or other new neurologic symptoms.",
+    "sources": [
+      { "title": "American Academy of Ophthalmology: What Is Ptosis?", "url": "https://www.aao.org/eye-health/diseases/what-is-ptosis" },
+      { "title": "American Academy of Ophthalmology: Lifting Lids", "url": "https://www.aao.org/young-ophthalmologists/yo-info/article/lifting-lids" },
+      { "title": "ASOPRS / Oculofacial Society: Droopy Eyelids", "url": "https://www.oculofacialsociety.org/procedure/droopy-eyelids-blepharoptosis-eyelid-ptosis-droopy-or-low-riding-eyelid/" },
+      { "title": "NANOS: Patient Brochures - Droopy Eyelids", "url": "https://www.nanosweb.org/patient-brochures/" }
+    ],
+    "clinicalReviewStatus": "pending"
+  },
+  {
+    "slug": "blepharoplasty",
+    "title": "Blepharoplasty: planning eyelid surgery",
+    "summary": "Blepharoplasty changes eyelid skin, fat, or other tissues. The right discussion starts with what bothers you and what the operation can realistically address.",
+    "sections": [
+      {
+        "heading": "Upper and lower eyelids have different needs",
+        "text": "Upper eyelid blepharoplasty generally removes excess skin and sometimes fat. It may address appearance or skin that interferes with side vision. Lower eyelid surgery may remove or reposition fat and address selected skin changes. The two operations are not interchangeable, and treating under-eye bags is different from lifting a low upper eyelid margin."
+      },
+      {
+        "heading": "An eye-health assessment comes first",
+        "text": "Planning includes your goals, eyelid position, tissue support, and medical history. Previous eye surgery, thyroid problems, dry-eye symptoms, and medicines matter. Tell your surgeon about supplements, blood thinners, and bleeding problems. Do not stop a prescribed medicine on your own; any adjustment needs coordination with the clinician who prescribes it."
+      },
+      {
+        "heading": "Understand the proposed changes",
+        "text": "An upper incision is often placed in the natural eyelid crease. A lower procedure may use an incision inside the lid or below the lashes, depending on what needs treatment. Ask why a particular approach fits your anatomy. The conversation should include observation and appropriate nonsurgical alternatives, as well as their limits. A procedure chosen for another person's photographs may not suit your eyes."
+      },
+      {
+        "heading": "Plan for healing, not an instant result",
+        "text": "Swelling and bruising can temporarily change the appearance of the eyelids. Your team should give you instructions for wound care, activity, medicines, follow-up, and any stitch removal. Ask about time away from work, driving, exercise, contact lenses, and makeup. Recovery varies; a published recovery estimate is not a promise about your own schedule."
+      },
+      {
+        "heading": "Risks and realistic expectations",
+        "text": "Possible complications include bleeding, infection, scarring, dry-eye symptoms, eyelid position changes, asymmetry, and further surgery. Rarely, vision can be harmed. Discuss the particular risks of upper versus lower surgery and how existing dryness or loose lower lids affect the plan. For appearance concerns, choosing no procedure remains an option. Ask separately about costs and any documentation required for functional surgery."
+      }
+    ],
+    "questions": [
+      "Which changes are due to skin, fat, lid position, or brow position?",
+      "What will this operation improve, and what is unlikely to change?",
+      "How do my eye-surface health and medicines affect surgical planning?",
+      "What recovery instructions, costs, and follow-up should I expect?"
+    ],
+    "urgent": "After eyelid surgery, sudden reduced vision, severe eye pain, or rapidly increasing swelling requires immediate contact with your surgical team or emergency eye care. Do not wait for a routine follow-up visit.",
+    "sources": [
+      { "title": "ASOPRS / Oculofacial Society: Upper Eyelid Blepharoplasty", "url": "https://www.oculofacialsociety.org/procedure/excess-eyelid-skin-and-droopy-brows-2/" },
+      { "title": "ASOPRS / Oculofacial Society: Lower Eyelid Blepharoplasty", "url": "https://www.oculofacialsociety.org/procedure/lower-eyelid-bags-and-blepharoplasty-lower-eyelid-surgery/" },
+      { "title": "American Academy of Ophthalmology: Lower Eyelid Blepharoplasty", "url": "https://www.aao.org/eye-health/treatments/lower-eyelid-blepharoplasty" }
+    ],
+    "clinicalReviewStatus": "pending"
+  },
+  {
+    "slug": "eyelid-lesions",
+    "title": "Eyelid bumps, lesions, and skin cancers",
+    "summary": "Many eyelid bumps are benign, but appearance alone cannot reliably establish the diagnosis. A persistent or changing lesion deserves an examination.",
+    "sections": [
+      {
+        "heading": "Similar-looking bumps can have different causes",
+        "text": "A chalazion develops from a blocked eyelid oil gland; a stye is an infection involving an eyelid gland or eyelash area. Other growths include cysts and benign skin lesions. Skin cancers can occur on the eyelid too. A bump that repeatedly returns, particularly in the same place, should be reassessed rather than assumed to be another ordinary stye."
+      },
+      {
+        "heading": "Changes worth reporting",
+        "text": "Tell your clinician about growth, repeated bleeding or crusting, an open sore that does not heal, missing eyelashes, or a change in eyelid shape. Also mention prior skin cancer and show older photographs when available. A lesion can be painless and still need attention. These signs indicate a reason for evaluation, not proof that a growth is cancer."
+      },
+      {
+        "heading": "How the diagnosis is established",
+        "text": "An examination helps decide whether observation, treatment, or a biopsy is appropriate. A biopsy removes tissue for laboratory examination; it may sample part of a lesion or remove it. The method depends on its appearance, size, and location. Ask how and when you will receive the pathology result, and arrange follow-up if the lesion persists despite treatment."
+      },
+      {
+        "heading": "Treatment follows the diagnosis",
+        "text": "A clinician may recommend conservative care or a procedure for a chalazion; do not squeeze or cut an eyelid bump yourself. For skin cancer, treatment commonly involves removal with assessment of the tissue edges. Mohs surgery examines thin layers during removal. The cancer specialist and eyelid surgeon may coordinate removal and reconstruction, with the approach chosen for the specific tumor."
+      },
+      {
+        "heading": "Reconstruction and follow-up",
+        "text": "Repair may involve stitches, nearby tissue, or a skin graft. Protecting the eye and restoring eyelid function are central goals alongside appearance. Risks include bleeding, infection, changes in eyelid position, and additional surgery. Follow-up checks healing and, when relevant, signs of recurrence. Ask what changes to watch for and whether you also need ongoing skin examinations elsewhere on the body."
+      }
+    ],
+    "questions": [
+      "What diagnoses are possible, and why do you recommend observation or biopsy?",
+      "How will I receive the pathology result and the next-step plan?",
+      "If removal is needed, how will eyelid function be preserved?",
+      "What follow-up and skin surveillance will I need?"
+    ],
+    "urgent": "Arrange prompt assessment of a growing, bleeding, recurring, or nonhealing eyelid lesion. Seek urgent care for associated vision loss, severe pain, or rapidly spreading redness and swelling.",
+    "sources": [
+      { "title": "American Academy of Ophthalmology: Styes and Chalazia", "url": "https://www.aao.org/eye-health/diseases/what-are-chalazia-styes" },
+      { "title": "American Academy of Ophthalmology: Triaging Facial Growths", "url": "https://www.aao.org/eyenet/article/facial-lesions-triage-for-ophthalmologists" },
+      { "title": "ASOPRS / Oculofacial Society: Eyelid Skin Cancer and Reconstruction", "url": "https://www.oculofacialsociety.org/procedure/eyelid-skin-cancer/" },
+      { "title": "American Academy of Ophthalmology: Eye Symptoms", "url": "https://www.aao.org/eye-health/symptoms-list" }
+    ],
+    "clinicalReviewStatus": "pending"
+  },
+  {
+    "slug": "botox",
+    "title": "Botox and botulinum toxin around the eyes",
+    "summary": "Botulinum toxin has both medical and cosmetic uses. A consultation should clarify the goal, the specific product, and the risks relevant to your eyes and health.",
+    "sections": [
+      {
+        "heading": "What the treatment does",
+        "text": "Botox is a brand of botulinum toxin medicine. These medicines temporarily reduce activity in selected muscles. For cosmetic treatment, this may soften certain lines associated with facial movement. It does not address every kind of wrinkle or replace an assessment of eyelid position. Results vary and wear off, so treatment is not a permanent change."
+      },
+      {
+        "heading": "Medical treatment is a separate conversation",
+        "text": "Botulinum toxin injections can also help manage blepharospasm, a condition involving involuntary eyelid closure or blinking. An occasional eyelid twitch does not necessarily mean blepharospasm. An eye examination helps identify the cause and whether addressing another condition, making daily-habit changes, or considering another treatment is appropriate."
+      },
+      {
+        "heading": "What to discuss before injections",
+        "text": "Provide your medication list and previous injection history, including the product and timing. Mention neuromuscular disease, swallowing or breathing problems, prior allergic reactions, pregnancy or breastfeeding, dry eyes, and existing eyelid or brow drooping. Product units are not interchangeable. The clinician should explain whether the proposed use is approved for that product or is an off-label use."
+      },
+      {
+        "heading": "What to expect and what to compare",
+        "text": "Injections are generally performed in an office, and their effect develops over the following days. Ask when to assess the result and what aftercare applies. Cosmetic alternatives depend on the concern and may include no treatment or a different approach; ask about the risks of each. For eyelid spasms, a longer-term plan may involve repeat treatment or other options if injections do not adequately help."
+      },
+      {
+        "heading": "Risks are part of the decision",
+        "text": "Possible effects include bruising, discomfort, headache, dry-eye symptoms, eyelid or brow drooping, and double vision. Botulinum toxin products carry a warning that effects may spread beyond the injection area and cause serious problems. Use a licensed, trained healthcare professional and an appropriately sourced product. Review the product's current medication guide; this overview cannot list every warning or interaction."
+      }
+    ],
+    "questions": [
+      "Is the goal medical symptom control, cosmetic change, or both?",
+      "Which product and use are you proposing, and is that use approved?",
+      "How do my eyelids, dry-eye history, and medicines affect the risks?",
+      "When should I expect a review, and which symptoms should I report?"
+    ],
+    "urgent": "After a botulinum toxin injection, seek emergency medical help for trouble breathing, swallowing, or speaking. These problems can occur hours to weeks later. Report new double vision or other eye symptoms promptly to your clinician.",
+    "sources": [
+      { "title": "American Academy of Ophthalmology: Botulinum Toxin for Facial Wrinkles", "url": "https://www.aao.org/eye-health/treatments/what-is-botox-facial-wrinkles" },
+      { "title": "National Eye Institute: Blepharospasm", "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/blepharospasm" },
+      { "title": "FDA: BOTOX Cosmetic prescribing information and medication guide", "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/103000s5316s5319s5323s5326s5331lbl.pdf" },
+      { "title": "FDA: Warning about illegally marketed botulinum toxin products", "url": "https://www.fda.gov/news-events/press-announcements/fda-warns-companies-over-illegal-marketing-botox-and-related-products" }
+    ],
+    "clinicalReviewStatus": "pending"
+  },
+  {
+    "slug": "aion",
+    "title": "AION: understanding sudden optic-nerve vision loss",
+    "summary": "Anterior ischemic optic neuropathy affects the blood supply to the front of the optic nerve. Sudden vision loss requires urgent evaluation before its cause can be named.",
+    "sections": [
+      {
+        "heading": "What AION means",
+        "text": "The optic nerve carries visual information from the eye toward the brain. In anterior ischemic optic neuropathy, reduced blood flow injures its front portion. The nerve may swell, and vision can become blurred or develop a fixed missing area. Nonarteritic AION, often shortened to NAION, typically causes sudden, painless loss in one eye. Painless does not mean harmless."
+      },
+      {
+        "heading": "A critical distinction: arteritic or nonarteritic",
+        "text": "Arteritic AION can be caused by giant cell arteritis, an inflammatory blood-vessel disease. It requires urgent treatment to protect remaining vision and address broader health risks. New headache, scalp tenderness, pain while chewing, or constitutional symptoms may raise concern. A clinician may order blood tests and vascular testing or a temporal artery biopsy. Treatment may need to start before all results are available."
+      },
+      {
+        "heading": "How the evaluation helps",
+        "text": "There is no single test that establishes every case of NAION. The history and examination are considered together. Testing may assess central vision, color vision, pupils, the visual field, and optic-nerve structure. Additional investigation can help distinguish other causes of nerve swelling or vision loss."
+      },
+      {
+        "heading": "Treatment and risk-factor review",
+        "text": "There is currently no proven treatment that reliably reverses established NAION vision loss. Care includes confirming the diagnosis and reviewing relevant health conditions, such as diabetes, blood-pressure problems, high cholesterol, smoking, and sleep apnea. Discuss medicines with your eye specialist and the prescribing clinician. Do not independently change blood-pressure treatment, start aspirin, or stop another medicine because of an online description."
+      },
+      {
+        "heading": "Looking ahead",
+        "text": "Vision can change during the early period, and the other eye can be affected later. The course differs between people; improvement cannot be guaranteed. Follow-up provides a chance to discuss changes and practical needs. Ask specifically about reading, work, driving, and available visual support. Your care plan should explain how to report any new symptoms rather than assuming they are part of the original episode."
+      }
+    ],
+    "questions": [
+      "What findings support this diagnosis, and what other causes were considered?",
+      "Has giant cell arteritis been assessed, and is urgent treatment needed?",
+      "Which health conditions and medicines should my clinicians review together?",
+      "What changes should I report, and what support could help daily activities?"
+    ],
+    "urgent": "Seek emergency eye assessment for any sudden vision loss, even without pain. New visual symptoms with headache, scalp tenderness, or jaw pain while chewing need immediate attention, particularly in adults over 50. Do not wait for a scheduled specialist visit.",
+    "sources": [
+      { "title": "NANOS: Non-Arteritic Anterior Ischemic Optic Neuropathy", "url": "https://www.nanosweb.org/files/Patient%20Brochures/English/2021/Non-Arteritic_Anterior_Ischemic_Optic_Neuropathy.pdf" },
+      { "title": "American Academy of Ophthalmology: NAION Diagnosis and Management", "url": "https://www.aao.org/eyenet/article/naion-diagnosis-and-management" },
+      { "title": "American Academy of Ophthalmology: What Is Giant Cell Arteritis?", "url": "https://www.aao.org/eye-health/diseases/what-is-giant-cell-arteritis" }
+    ],
+    "clinicalReviewStatus": "pending"
+  },
+  {
+    "slug": "neuro-ophthalmology",
+    "title": "When vision and the nervous system overlap",
+    "summary": "Neuro-ophthalmology evaluates problems involving the optic nerves, eye movements, pupils, and visual pathways. The aim is to identify the cause of a symptom and the next useful step.",
+    "sections": [
+      {
+        "heading": "Why someone may be referred",
+        "text": "A referral may follow unexplained vision loss, a missing part of the visual field, double vision, an optic-nerve abnormality, or an unusual pupil or eyelid finding. Conditions in this area include optic neuritis, ischemic optic neuropathy, eye-movement nerve problems, and myasthenia gravis. Similar symptoms can arise from different conditions, so a referral is not itself a diagnosis."
+      },
+      {
+        "heading": "A detailed visit builds the picture",
+        "text": "Expect discussion of when symptoms started, how they have changed, and your wider health history. An eye examination may include visual-field testing. Strength, sensation, or coordination may also be checked. The specialist reviews previous records and scans, then explains the likely diagnoses and whether more testing is needed. Allow time for a thorough visit and possible pupil dilation."
+      },
+      {
+        "heading": "Double vision is one example",
+        "text": "It helps to describe whether two images persist with one eye open or disappear when either eye is covered. That observation can guide the examination, but it does not replace it. Double vision with both eyes open can reflect misalignment caused by problems involving muscles, nerves, or other parts of the visual system. Mention pain, a drooping lid, or associated neurologic changes."
+      },
+      {
+        "heading": "Treatment depends on the cause",
+        "text": "There is no single treatment for all neuro-ophthalmic symptoms. For persistent double vision, options may include prism glasses, other measures to control the extra image, medicines, or eye-muscle surgery. Some conditions improve over time; others need targeted care. Ask which part of the plan treats the underlying problem and which part helps you function while it is being evaluated or treated."
+      },
+      {
+        "heading": "Prepare without delaying urgent care",
+        "text": "Bring a medicine list, relevant clinic notes, test results, and access to the actual scan images when requested. A brief symptom timeline can be useful. Arrange transportation if dilation or your symptoms may affect driving. Before leaving, clarify the follow-up interval, how results will be communicated, and who is coordinating care. A routine referral should never be used as a reason to postpone emergency evaluation."
+      }
+    ],
+    "questions": [
+      "Which part of the visual system appears to be affected?",
+      "What will any additional test help confirm or rule out?",
+      "What can help me function safely while the cause is being addressed?",
+      "Who is coordinating my care, and what changes require urgent reassessment?"
+    ],
+    "urgent": "Sudden vision loss or new double vision needs urgent assessment. Call 911 for sudden visual changes with facial drooping, weakness, trouble speaking, loss of balance, or a severe sudden headache. Symptoms that improve can still require emergency care.",
+    "sources": [
+      { "title": "NANOS: Patient Information", "url": "https://www.nanosweb.org/patients/" },
+      { "title": "NANOS: What Is a Neuro-Ophthalmologist?", "url": "https://www.nanosweb.org/what-is-a-neuro-ophthalmologist/" },
+      { "title": "NANOS: Double Vision", "url": "https://www.nanosweb.org/doublevision/" },
+      { "title": "National Heart, Lung, and Blood Institute: Stroke Symptoms", "url": "https://www.nhlbi.nih.gov/health/stroke/symptoms" }
+    ],
+    "clinicalReviewStatus": "pending"
+  },
+  {
+    "slug": "eyelid-malposition",
+    "title": "Eyelid position, closure, and reconstruction",
+    "summary": "Eyelids protect the eye surface and help distribute tears. When their position or movement changes, the priority is understanding what is leaving the eye irritated or exposed.",
+    "sections": [
+      {
+        "heading": "Names you may hear",
+        "text": "Entropion describes an eyelid turning inward, allowing lashes or skin to rub the eye. Ectropion describes an outward turn, often involving the lower lid. Incomplete closure is another problem: the eye may remain exposed when blinking or sleeping. Symptoms can include watering, grittiness, redness, light sensitivity, or discomfort. A watery eye can still have an inadequately protected surface."
+      },
+      {
+        "heading": "Why position can change",
+        "text": "Aging can loosen supporting tissues. Scarring, injury, prior surgery, skin inflammation, or facial nerve weakness can also affect eyelid position. Facial nerve problems may reduce the blink and make closure difficult. Your clinician checks the eyelid and eye surface and asks about earlier procedures, skin changes, and the timing of facial or eye symptoms."
+      },
+      {
+        "heading": "Protecting the eye while making a plan",
+        "text": "Depending on the findings, temporary measures may include prescribed lubrication, moisture protection, or carefully taught eyelid positioning. Treating associated skin inflammation may help. These measures do not correct every structural problem. Ask your clinician to demonstrate any taping or protection technique rather than improvising it, and clarify how the eye surface will be monitored."
+      },
+      {
+        "heading": "What reconstruction may involve",
+        "text": "Repair is chosen for the underlying cause. A surgeon may tighten loose tissue, reposition supports, or use a graft when scarring has shortened the eyelid. When facial weakness prevents closure, options may include an upper-lid weight or a procedure that partly narrows the eyelid opening. These approaches have different effects on comfort, protection, and appearance; a single operation does not fit every problem."
+      },
+      {
+        "heading": "Balance protection, healing, and appearance",
+        "text": "Ask what change is expected and whether temporary or staged treatment is preferable. Bruising and swelling may follow surgery. Other risks include bleeding, infection, a change in eyelid shape, recurrence, and another procedure. Nerve function or scarring can change over time, so follow-up matters even when the eyelid initially feels better. Agree on a plan for persistent irritation or trouble closing the eye."
+      }
+    ],
+    "questions": [
+      "Is my problem inward turning, outward turning, incomplete closure, or a combination?",
+      "Is the cornea being damaged, and how should I protect it now?",
+      "What nonsurgical and surgical options fit the cause of my eyelid change?",
+      "How might treatment affect appearance, closure, and the need for future procedures?"
+    ],
+    "urgent": "An eye that cannot close, especially with increasing pain, light sensitivity, redness, or reduced vision, needs prompt eye assessment. Seek emergency care for sudden facial weakness accompanied by other new neurologic symptoms.",
+    "sources": [
+      { "title": "American Academy of Ophthalmology: Eyelid Surgery", "url": "https://www.aao.org/eye-health/tips-prevention/eyelid-surgery" },
+      { "title": "ASOPRS / Oculofacial Society: Turned-Out Eyelid", "url": "https://www.oculofacialsociety.org/procedure/turned-out-eyelid-ectropion/" },
+      { "title": "ASOPRS / Oculofacial Society: Eye Effects of Facial Paralysis", "url": "https://www.oculofacialsociety.org/procedure/eye-effects-of-facial-paralysis/" },
+      { "title": "American Academy of Ophthalmology EyeWiki: Ectropion", "url": "https://eyewiki.aao.org/Ectropion" },
+      { "title": "National Heart, Lung, and Blood Institute: Stroke Symptoms", "url": "https://www.nhlbi.nih.gov/health/stroke/symptoms" }
+    ],
+    "clinicalReviewStatus": "pending"
+  },
+  {
+    "slug": "tearing-lacrimal",
+    "title": "Watery eyes and tear-drainage problems",
+    "summary": "Persistent tearing can reflect irritation, eyelid problems, or difficulty draining tears. Locating the cause is more useful than assuming every watery eye needs a tear-duct procedure.",
+    "sections": [
+      {
+        "heading": "Tears need both a healthy surface and a working drain",
+        "text": "Tears pass through small openings near the inner eyelid corners, travel through channels into a tear sac, and drain toward the nose. Narrowing or blockage along this path can cause overflow. Dry-eye irritation can also make eyes water. The history and examination help separate excessive tearing from poor drainage, which may require different treatment."
+      },
+      {
+        "heading": "What to tell your clinician",
+        "text": "Note whether one or both eyes water, whether tears spill onto the cheek, and whether you have discharge, swelling, pain, or repeated infections. Mention previous facial injury, eye or nose surgery, and any blood in the tears. The evaluation may include the eye surface, eyelids, drainage openings, and selected drainage tests; imaging is sometimes needed."
+      },
+      {
+        "heading": "The location of a blockage matters",
+        "text": "A narrowed eyelid opening may need a different procedure from a blockage farther down the drainage system. Depending on the findings, options can include treating irritation or infection, widening an opening, or placing a temporary stent. Observation may be reasonable in selected situations. Ask what each option is intended to fix and what symptoms might remain afterward."
+      },
+      {
+        "heading": "What DCR means",
+        "text": "Dacryocystorhinostomy, or DCR, creates a new route from the tear sac into the nose to bypass a blocked duct. An approach through the skin or through the nose may be considered. A temporary silicone tube may be used during healing. Blockage in the smaller eyelid channels can require a different solution, sometimes involving a longer-term drainage tube with its own maintenance needs."
+      },
+      {
+        "heading": "Recovery and limitations",
+        "text": "Discuss anesthesia, activity instructions, follow-up, and any planned tube removal. Possible problems include bleeding, infection, scarring or narrowing of the new opening, persistent tearing, and further treatment. Tell your surgeon about blood thinners without changing them yourself. The aim is better drainage, but complete relief cannot be guaranteed, particularly when more than one cause contributes to watering."
+      }
+    ],
+    "questions": [
+      "Is my tearing mainly from irritation, eyelid position, or poor drainage?",
+      "Where is the narrowing or blockage, and how was it identified?",
+      "What are the alternatives to the proposed procedure?",
+      "Will I need a tube, removal visit, maintenance, or additional treatment?"
+    ],
+    "urgent": "Painful redness or swelling near the inner eye corner, especially with fever or discharge, needs prompt medical assessment for possible infection. Seek urgent eye care if vision decreases or pain and swelling are severe.",
+    "sources": [
+      { "title": "American Academy of Ophthalmology: What Is a Blocked Tear Duct?", "url": "https://www.aao.org/eye-health/diseases/what-is-blocked-tear-duct" },
+      { "title": "ASOPRS: Blocked Tear Ducts and DCR", "url": "https://www.asoprs.org/dcr" },
+      { "title": "National Institutes of Health: Dry Eye", "url": "https://health.nih.gov/health-topics-a-z/dry-eye" }
+    ],
+    "clinicalReviewStatus": "pending"
+  }
+]

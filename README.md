@@ -17,6 +17,7 @@ Open http://127.0.0.1:4173. The build itself needs no dependencies. Install the 
 ## Edit and publish
 
 - `content/articles.json`: starter dry-eye articles and their sources.
+- `content/collections.json`: nine additional condition guides, questions, urgent symptoms, and sources.
 - `content/videos.json`: reviewed YouTube and TikTok videos. Empty until actual media is supplied.
 - `content/site.json`: canonical URL, date, clinical-review and indexing settings.
 - `scripts/lib.mjs`: condition library and validation rules.
@@ -25,7 +26,7 @@ Open http://127.0.0.1:4173. The build itself needs no dependencies. Install the 
 - `docs/PUBLISHING.md`: video, clinical review, permissions and privacy workflow.
 - `docs/DEPLOYMENT.md`: existing Cloudflare/GitHub connection and domain setup.
 
-Each condition has a permanent `/conditions/<slug>/` page. Dry eye has three seed articles and a printable appointment handout. Other condition materials are visibly planned. Surgical videos require an explicit warning acknowledgment and an additional action to load the external player. Third-party players and their thumbnails do not load automatically. Videos require clinical, rights, privacy and caption approval before the build allows publication.
+Each of ten conditions has a permanent `/conditions/<slug>/` page, an illustrated collection, reading material, and a printable PDF visit companion with a QR link. The searchable article library contains three dry-eye articles and nine additional condition guides. The 47 generated pages also include visit preparation, editorial standards, and clinical-practice information. Surgical videos require an explicit warning acknowledgment and an additional action to load the external player. Third-party players and their thumbnails do not load automatically. Videos require clinical, rights, privacy and caption approval before the build allows publication. The existing practice surgical-video collection is linked externally behind the warning.
 
 Search stays in the browser; there are no patient submission forms, analytics scripts, marketing pixels, visitor accounts or checkout. Cloudflare still processes connection data, and providers receive information when external links or players are opened. The privacy notice must be revisited whenever collection or integrations change.
 
@@ -33,8 +34,8 @@ Search stays in the browser; there are no patient submission forms, analytics sc
 
 Initial articles are draft education awaiting Dr. Vekovius's review. They do not claim his authorship or approval. Search indexing is disabled in metadata and robots.txt until review; this is not access control and the deployed site remains publicly reachable. Update individual clinicalReviewStatus fields only after review. Set `indexingEnabled` to true only when ready for discovery.
 
-The soft green palette and larger serif headings restore the owner’s preferred first design. The green MD wordmark has the tagline alongside it; section names follow the supplied references. The final tagline is “Clarity for your eye health. Backed by experience.” The reference photographs are not reused because they depict other people. No personal photo, patient image, testimonial, credential, outcome claim, or product listing has been invented. The user's linked clinical images are not bundled or reused without confirmed rights.
+The soft green palette and larger serif headings retain the owner’s preferred design. The wordmark has green “Wise” and the adjacent tagline “Clarity for your eye health. Backed by experience.” The owner’s supplied official logo is used unchanged in the homepage hero. His actual portrait and verified practice information come from drveko.com with his authorization. Ten local SVG illustrations are conceptual artwork, not diagnostic images. No patient image, testimonial, credential, outcome claim, or product listing has been invented. See `docs/ASSETS-AND-SOURCES.md` for provenance.
 
-The checked-in QR image links to https://eyewisemd.com/conditions/dry-eye/. Regenerate it if that destination changes. Download the one-page PDF from the handout page, or print the web page. Clinical information entered on paper should stay within the practice's approved process.
+Each checked-in QR image links to its matching topic at https://eyewisemd.com/conditions/. Download a one-page PDF from the handout library, or print its web page. Regenerate PDFs and QR images after changing their content or destination using `python scripts/build-handouts.py` on Windows with Calibri fonts, ReportLab and pypdf installed. These optional authoring tools are not needed for Cloudflare builds. Clinical information entered on paper should stay within the practice's approved process.
 
 The code is ready for the existing Cloudflare Worker. Domain settings and live deployment status are recorded in the delivery notes; source files alone do not configure account DNS or prove deployment.

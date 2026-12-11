@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none" role="img" aria-labelledby="blepharoplasty-title blepharoplasty-desc">
+<title id="blepharoplasty-title">Blepharoplasty education</title>
+<desc id="blepharoplasty-desc">An original eye framed by paired flowing upper and lower contours. A conceptual introduction to eyelid surgery without operative instructions.</desc>
+<defs>
+  <linearGradient id="paper" x1="0" y1="0" x2="600" y2="400" gradientUnits="userSpaceOnUse"><stop stop-color="#f4f8f6"/><stop offset="1" stop-color="#e6f1ec"/></linearGradient>
+  <radialGradient id="iris"><stop stop-color="#193f48"/><stop offset=".4" stop-color="#35656a"/><stop offset=".72" stop-color="#78b2aa"/><stop offset="1" stop-color="#1e4a54"/></radialGradient>
+  <linearGradient id="eye-outline" x1="80" y1="110" x2="510" y2="410" gradientUnits="userSpaceOnUse"><stop stop-color="#a8cdc6"/><stop offset=".5" stop-color="#548e89"/><stop offset="1" stop-color="#d3ae70"/></linearGradient>
+  <linearGradient id="wash" x1="100" y1="40" x2="500" y2="360" gradientUnits="userSpaceOnUse"><stop stop-color="#cce4da"/><stop offset="1" stop-color="#edf5f0"/></linearGradient>
+  <g id="original-eye">
+    <path d="M66 260c60-86 142-129 234-129s174 43 234 129c-60 86-142 129-234 129S126 346 66 260Z" fill="#f2f7f4" fill-opacity=".5" stroke="url(#eye-outline)" stroke-width="3"/>
+    <path d="M86 257c53-60 124-92 214-92s161 32 214 92" stroke="#8db6ab" stroke-opacity=".65" stroke-width="2"/>
+    <circle cx="300" cy="260" r="103" fill="url(#iris)"/>
+    <circle cx="300" cy="260" r="87" stroke="#adcfc0" stroke-opacity=".4" stroke-dasharray="1 8" stroke-width="23"/>
+    <circle cx="300" cy="260" r="66" stroke="#d4b88b" stroke-opacity=".55" stroke-width="2"/>
+    <circle cx="300" cy="260" r="44" fill="#0e2930"/>
+    <circle cx="275" cy="233" r="13" fill="#ecf5ed" fill-opacity=".9"/>
+    <circle cx="325" cy="286" r="5" fill="#ecf5ed" fill-opacity=".45"/>
+  </g>
+</defs>
+<rect width="600" height="400" rx="24" fill="url(#paper)"/><rect x="16" y="16" width="568" height="368" rx="18" stroke="#c6ddd2" stroke-width="1"/><path d="M38 60V38h22M540 362h22v-22" stroke="#c3a371" stroke-opacity=".8" stroke-width="2"/>
+
+  <path d="M74 210c51-94 134-142 226-142s175 48 226 142c-59 95-138 139-226 139S133 305 74 210Z" fill="url(#wash)"/>
+  <path d="M107 122c61-49 126-72 193-72 69 0 134 23 193 72" stroke="#b5cfc1" stroke-width="2"/>
+  <path d="M94 153c65-57 134-85 206-85s141 28 206 85" stroke="#c3a371" stroke-width="3" stroke-linecap="round"/>
+  <path d="M111 282c62 51 125 77 189 77s127-26 189-77" stroke="#568b7e" stroke-width="3" stroke-linecap="round"/>
+  <path d="M131 311c54 44 111 65 169 65s115-21 169-65" stroke="#b5cfc1" stroke-width="1.5"/>
+  <use href="#original-eye" transform="translate(72 4.4) scale(.76)"/>
+  <path d="M49 210h25m452 0h25" stroke="#b4cbbd" stroke-width="2"/>
+</svg>

@@ -144,6 +144,25 @@ test('built site includes all ten intended condition routes', async () => {
   }
 });
 
+test('each condition guide links to its own printable companion and retains draft status', async () => {
+  const collections = JSON.parse(await readFile(resolve(projectRoot, 'content/collections.json'), 'utf8'));
+  assert.equal(new Set(collections.map(c => c.slug)).size, collections.length);
+  for (const item of collections) {
+    const article = await readFile(resolve(distRoot, 'articles', `understanding-${item.slug}`, 'index.html'), 'utf8');
+    const collection = await readFile(resolve(distRoot, 'conditions', item.slug, 'index.html'), 'utf8');
+    const handout = await readFile(resolve(distRoot, 'handouts', `${item.slug}-visit`, 'index.html'), 'utf8');
+    for (const html of [article, collection]) {
+      assert.ok(html.includes(`href="/handouts/${item.slug}-visit/"`), `${item.slug} must use its own handout`);
+      if (item.clinicalReviewStatus === 'pending') assert.match(html, /Clinical review pending/);
+    }
+    assert.ok(handout.includes(`/assets/handouts/${item.slug}-visit.pdf`));
+    assert.ok(handout.includes(`/assets/handouts/${item.slug}-qr.svg`));
+    const pdf = await readFile(resolve(distRoot, 'assets/handouts', `${item.slug}-visit.pdf`));
+    assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
+    for (const source of item.sources) assert.equal(new URL(source.url).protocol, 'https:');
+  }
+});
+
 test('built site has working local navigation and asset references, including fragment targets', async () => {
   const site = JSON.parse(await readFile(resolve(projectRoot, 'content/site.json'), 'utf8'));
   const origin = new URL(site.url).origin;
