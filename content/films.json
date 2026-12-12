@@ -11,6 +11,8 @@
       "upperstudy",
       "lidWeight",
       "browPosition",
+      "wikiSkin",
+      "wikiBrow",
       "zipfaq",
       "pilot",
       "training"
@@ -213,6 +215,7 @@
     "refs": [
       "lid5",
       "sling1",
+      "wikiLevator",
       "ptosisOps"
     ],
     "scenes": [
@@ -292,6 +295,7 @@
     "refs": [
       "sling1",
       "lid5",
+      "wikiLid",
       "ptosisOps"
     ],
     "scenes": [
@@ -370,6 +374,7 @@
     "title": "Brow lift",
     "refs": [
       "brow1",
+      "wikiBrow",
       "lid1"
     ],
     "scenes": [
@@ -601,6 +606,7 @@
     "refs": [
       "fles0",
       "floppyReview",
+      "wikiFloppy",
       "sleepReview",
       "mal4",
       "malOps"

@@ -16,14 +16,14 @@ const examples = [
   [
     'lowbrow',
     'The eyebrow sits close to the lashes with little space above the upper eyelid.',
-    'A low brow can push tissue onto the lid and weigh the edge down. In this example, the edge rises a little when the brow lifts.',
+    'A low brow can press extra skin onto the eyelid. Here the edge rises a little when the brow lifts. In other eyes, the edge may stay low.',
   ],
 ];
 
 export const blephPlanning = `<section class="container planning" id="planning" aria-labelledby="planning-title">
  <p class="eyebrow">Planning upper eyelid surgery</p>
  <h2 id="planning-title">What makes an eyelid feel heavy?</h2>
- <p class="lead">All three examples can include a low upper eyelid. The weight of extra skin, a low brow and a problem with the muscle that lifts the lid can also occur together.</p>
+ <p class="lead">All three can make the eye look less open. Sometimes a fold covers the lashes. Sometimes the eyelid edge itself sits lower. Both can happen in the same eye.</p>
  <div class="anatomy-options">${examples
    .map(([key, alt, body]) => {
      const chapter = upper.actions.indexOf(key);
@@ -50,7 +50,8 @@ export const blephPlanning = `<section class="container planning" id="planning" 
     <p>The device alone cannot lift a low brow or repair a weak eyelid attachment. Some patients may need another procedure alongside it. A conventional approach can give the surgeon wider access for more extensive work or an external ptosis repair.</p>
     <details><summary>What has research found?</summary>
       <p>A manufacturer-funded pilot compared the two approaches on opposite eyelids in seven people. One oculoplastic surgeon performed both procedures. Some early bruising and swelling measures favored the device.</p>
-      <p>The report is a preprint. Its small size, short follow-up and focus on skin removal limit what it can tell us about long-term results, uncommon complications and more complex operations. It did not compare surgeon specialties.</p>
+      <p>The study excluded people with eyelid ptosis. The surgeon could also exclude people whose anatomy made the device unsuitable, including some with a heavy brow. The study cannot tell us how the device would perform in those patients.</p>
+      <p>The report is a preprint. Its small size and short follow-up limit what it can tell us about long-term results and uncommon complications. It did not compare surgeon specialties.</p>
       <p>Osheru, the manufacturer, also participated in the study design, data analysis and reporting.</p>
     </details>
     <a class="text-link" href="#film-upper" data-planning-chapter="${upper.actions.indexOf('skinplan')}">▶ Watch the technique discussion</a>
@@ -58,6 +59,8 @@ export const blephPlanning = `<section class="container planning" id="planning" 
  </div>
  <details class="planning-sources"><summary>Sources on treatment and training</summary>
    <ul>
+    <li><a href="https://eyewiki.org/Dermatochalasis">EyeWiki on excess eyelid skin</a></li>
+    <li><a href="https://eyewiki.org/Brow_Ptosis_and_Repair">EyeWiki on brow position and repair</a></li>
     <li><a href="https://pubmed.ncbi.nlm.nih.gov/36112219/">How added weight affects eyelid position</a></li>
     <li><a href="https://pubmed.ncbi.nlm.nih.gov/30124610/">How brow elevation affects the upper eyelid</a></li>
     <li><a href="https://www.asoprs.org/assets/docs/1%20-%20FINAL%20ASOPRS%20White%20Paper%20January%202015.pdf">ASOPRS guide to excess skin, eyelid ptosis and brow ptosis (PDF)</a></li>

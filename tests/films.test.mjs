@@ -87,6 +87,7 @@ test('Blepharoplasty planning links to the matching scenes and discloses evidenc
     assert.ok(page.includes('data-step="' + index + '"'));
   }
   assert.match(page, /manufacturer-funded pilot/i);
+  assert.match(page, /excluded people with eyelid ptosis/i);
   assert.match(page, /preprint/i);
   assert.match(page, /did not compare surgeon specialties/);
   assert.ok(page.includes('https://providers.ziplyft.com/physician-faqs/'));

@@ -39,6 +39,26 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/36112219/",
     "title": "Study of eyelid weight and lid position"
   },
+  "wikiSkin": {
+    "url": "https://eyewiki.org/Dermatochalasis",
+    "title": "EyeWiki · Excess eyelid skin"
+  },
+  "wikiBrow": {
+    "url": "https://eyewiki.org/Brow_Ptosis_and_Repair",
+    "title": "EyeWiki · Brow ptosis and repair"
+  },
+  "wikiLid": {
+    "url": "https://eyewiki.org/Blepharoptosis",
+    "title": "EyeWiki · Congenital and acquired ptosis"
+  },
+  "wikiLevator": {
+    "url": "https://eyewiki.org/Aponeurotic_Ptosis",
+    "title": "EyeWiki · The levator attachment"
+  },
+  "wikiFloppy": {
+    "url": "https://eyewiki.org/Floppy_Eyelid_Syndrome",
+    "title": "EyeWiki · Floppy eyelid syndrome"
+  },
   "browPosition": {
     "url": "https://pubmed.ncbi.nlm.nih.gov/30124610/",
     "title": "Study of brow elevation and eyelid height"

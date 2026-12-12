@@ -49,7 +49,7 @@
     "sections": [
       {
         "heading": "What is pulling the eyelid down?",
-        "text": "Ptosis means the upper eyelid edge sits low. Extra skin (dermatochalasis) can hang over the outer lashes. Its weight can also pull the edge down. A low eyebrow (brow ptosis) can add to that weight. Your surgeon can support the skin and the brow separately and see how much the edge rises. A problem with the lifting muscle or its attachment can coexist with either."
+        "text": "Ptosis means the upper eyelid edge sits low. Extra skin (dermatochalasis) can hang over the lashes, especially at the outer corner. A low eyebrow (brow ptosis) can push more tissue onto the lid. Sometimes the extra weight lowers the edge itself. Your surgeon can support the skin and brow separately to see whether the edge rises or stays low. Either finding can occur alongside a problem with the lifting muscle or its attachment."
       },
       {
         "heading": "A droop present from birth",
@@ -61,7 +61,7 @@
       },
       {
         "heading": "Changes inside the muscle",
-        "text": "Some muscle diseases weaken the lift itself. In some age-related and disease-related cases, doctors have found fat among the fibers of the muscles that lift the eyelid. This is called fatty infiltration. It may contribute to poor lift. Fullness above the eye alone cannot tell you whether the muscle has changed."
+        "text": "Some muscle diseases weaken the muscles that lift the eyelid. In tissue samples from some people with age-related ptosis or a muscle disorder, researchers have found fat among the muscle fibers. This is called fatty infiltration. It can occur even when the lid still moves fairly well. Fullness above the eye alone cannot tell you whether the muscle has changed."
       },
       {
         "heading": "After eye surgery or an injury",
@@ -98,13 +98,16 @@
     "urgent": "A suddenly drooping eyelid needs urgent medical evaluation. Seek emergency care if it occurs with double vision, a new pupil difference, severe headache, or other new neurologic symptoms.",
     "sources": [
       { "title": "American Academy of Ophthalmology: What Is Ptosis?", "url": "https://www.aao.org/eye-health/diseases/what-is-ptosis" },
+      { "title": "EyeWiki on congenital and acquired ptosis", "url": "https://eyewiki.org/Blepharoptosis" },
+      { "title": "EyeWiki on changes to the levator attachment", "url": "https://eyewiki.org/Aponeurotic_Ptosis" },
+      { "title": "EyeWiki on eyelid changes with prostaglandin drops", "url": "https://eyewiki.org/Prostaglandin_Associated_Periorbitopathy" },
       { "title": "Pediatric ophthalmology society guide to childhood ptosis", "url": "https://aapos.org/browse/glossary/entry?GlossaryKey=c05fd26c-28b0-41a5-8099-5290a85b03b8" },
       { "title": "Review of acquired ptosis and the levator attachment", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8376882/" },
       { "title": "Eyelid weight and lid height", "url": "https://pubmed.ncbi.nlm.nih.gov/36112219/" },
       { "title": "Brow elevation and eyelid position", "url": "https://pubmed.ncbi.nlm.nih.gov/30124610/" },
       { "title": "Fatty infiltration in the muscles that elevate the lid", "url": "https://pubmed.ncbi.nlm.nih.gov/3154566/" },
       { "title": "Levator tissue in congenital and age-related ptosis", "url": "https://pubmed.ncbi.nlm.nih.gov/42507352/" },
-      { "title": "Muscle disease and ptosis", "url": "https://www.aaojournal.org/article/S0161-6420(03)01658-0/fulltext" },
+      { "title": "Eyelid muscle findings in oculopharyngeal muscular dystrophy", "url": "https://pubmed.ncbi.nlm.nih.gov/35030153/" },
       { "title": "Systematic review of ptosis after eye surgery", "url": "https://pubmed.ncbi.nlm.nih.gov/30203103/" },
       { "title": "Ptosis after corneal transplantation", "url": "https://pubmed.ncbi.nlm.nih.gov/40978949/" },
       { "title": "Changes in eyelid position with glaucoma treatment", "url": "https://pubmed.ncbi.nlm.nih.gov/27045224/" },
@@ -127,7 +130,7 @@
       },
       {
         "heading": "What can a device change?",
-        "text": "Extra skin can weigh down the lid edge, especially when a low brow presses tissue toward the lashes. Ziplyft removes excess skin. If the brow or the attachment of the lifting muscle also needs support, the surgeon may discuss a separate repair. Ask how your lid moves when the skin and brow are supported separately."
+        "text": "Ziplyft removes excess upper eyelid skin. The small study comparing it with conventional surgery excluded people with ptosis. If the brow or the lifting muscle also needs support, the surgeon may discuss a separate repair. Ask what changes when your surgeon supports the skin and brow separately."
       },
       {
         "heading": "An eye-health assessment comes first",
@@ -155,6 +158,9 @@
     "urgent": "After eyelid surgery, sudden reduced vision, severe eye pain, or rapidly increasing swelling requires immediate contact with your surgical team or emergency eye care. Do not wait for a routine follow-up visit.",
     "sources": [
       { "title": "Evaluation and planning for upper eyelid surgery", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5330792/" },
+      { "title": "EyeWiki on excess eyelid skin", "url": "https://eyewiki.org/Dermatochalasis" },
+      { "title": "EyeWiki on brow position and repair", "url": "https://eyewiki.org/Brow_Ptosis_and_Repair" },
+      { "title": "Seven-person comparison of upper eyelid procedures (manufacturer-funded preprint)", "url": "https://www.medrxiv.org/content/10.64898/2026.10.02.26364300v1.full" },
       { "title": "Eyelid weight and lid height", "url": "https://pubmed.ncbi.nlm.nih.gov/36112219/" },
       { "title": "Brow elevation and eyelid position", "url": "https://pubmed.ncbi.nlm.nih.gov/30124610/" },
       { "title": "ASOPRS / Oculofacial Society: Upper Eyelid Blepharoplasty", "url": "https://www.oculofacialsociety.org/procedure/excess-eyelid-skin-and-droopy-brows-2/" },
@@ -418,7 +424,7 @@
     "sections": [
       {
         "heading": "What happens against the pillow?",
-        "text": "In floppy eyelid syndrome, the upper lid is unusually loose. As your face rubs against the pillow during sleep, the lid can turn inside out. That exposes the delicate lining under the lid to friction and leaves the front of the eye less protected."
+        "text": "In floppy eyelid syndrome, the upper lid is unusually loose. As your face rubs against the pillow during sleep, the lid can turn inside out. Friction can irritate its exposed lining. A loose lid may also spread tears unevenly, leaving parts of the eye surface less protected."
       },
       {
         "heading": "Tears or mucus on the pillowcase",
@@ -455,6 +461,10 @@
       {
         "title": "Cleveland Clinic guide to floppy eyelid syndrome",
         "url": "https://my.clevelandclinic.org/health/diseases/floppy-eyelid-syndrome"
+      },
+      {
+        "title": "EyeWiki on floppy eyelid syndrome and overnight irritation",
+        "url": "https://eyewiki.org/Floppy_Eyelid_Syndrome"
       },
       {
         "title": "Clinical review of symptoms, inflammation and eye surface injury",
@@ -526,6 +536,10 @@
         "url": "https://www.nhlbi.nih.gov/health/sleep-apnea/symptoms"
       },
       {
+        "title": "EyeWiki on eye conditions associated with obstructive sleep apnea",
+        "url": "https://eyewiki.org/Ophthalmologic_Manifestations_of_Obstructive_Sleep_Apnea"
+      },
+      {
         "title": "Systematic review of sleep apnea and floppy eyelid syndrome",
         "url": "https://pubmed.ncbi.nlm.nih.gov/36427560/"
       },
@@ -565,7 +579,7 @@
       },
       {
         "heading": "Why mention obstructive sleep apnea?",
-        "text": "Research has found a higher risk of glaucoma among people with obstructive sleep apnea. An association cannot establish the cause in any one person. Tell your eye doctor if you have sleep apnea and ask how often you should be examined."
+        "text": "Researchers have found glaucoma more often in people with obstructive sleep apnea. These studies cannot tell you what caused your glaucoma or whether a breathing device such as CPAP changes your risk. Keep following your prescribed sleep treatment. Tell your eye doctor about sleep apnea and ask how often you should be examined."
       },
       {
         "heading": "Protecting the vision you have",
@@ -597,6 +611,14 @@
       {
         "title": "National Eye Institute guide to glaucoma medicines",
         "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/glaucoma/glaucoma-medicines"
+      },
+      {
+        "title": "EyeWiki on sleep apnea and eye health",
+        "url": "https://eyewiki.org/Ophthalmologic_Manifestations_of_Obstructive_Sleep_Apnea"
+      },
+      {
+        "title": "2026 cohort study of sleep apnea, positive airway pressure and glaucoma",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42235822/"
       },
       {
         "title": "Systematic review of sleep apnea and glaucoma",
