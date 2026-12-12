@@ -390,8 +390,8 @@ summary::-webkit-details-marker {
   pointer-events: none;
 }
 .scenery {
-  filter: blur(3.3px) saturate(0.84);
-  transform: scale(1.012);
+  filter: blur(clamp(6px, 0.6vw, 10px)) saturate(0.84);
+  transform: scale(1.035);
 }
 .landscape:after {
   content: '';
@@ -1869,7 +1869,8 @@ html[data-size='2'] {
     background-position: 88% 50%;
   }
   .scenery {
-    filter: blur(1.8px);
+    filter: blur(4.5px);
+    transform: scale(1.06);
   }
   .grip {
     width: 2.45rem;
