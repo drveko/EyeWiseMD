@@ -1,15 +1,113 @@
-const menuButton = document.querySelector('[data-menu-toggle]');
-const menu = document.querySelector('[data-menu]');
-menuButton?.addEventListener('click', () => {
-  const open = menuButton.getAttribute('aria-expanded') !== 'true';
-  menuButton.setAttribute('aria-expanded', String(open));
-  menu?.classList.toggle('is-open', open);
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') {
-    menuButton.setAttribute('aria-expanded', 'false');menu?.classList.remove('is-open');menuButton.focus();
+const root = document.documentElement;
+const defaults = {size:0,contrast:false,still:false};
+let preferences = {...defaults};
+try {
+  const stored = JSON.parse(localStorage.getItem('eyewise-reading'));
+  if ([0,1,2].includes(stored?.size)) preferences = {size:stored.size,contrast:!!stored.contrast,still:!!stored.still};
+} catch { /* Preferences are optional in private browsing. */ }
+function applySettings(save=false) {
+  root.dataset.size = preferences.size;
+  for (const key of ['contrast','still']) {
+    root.classList.toggle(key,preferences[key]);
+    document.querySelector('[data-'+key+']').checked = preferences[key];
   }
+  document.querySelectorAll('button[data-size]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.size)===preferences.size)));
+  if (save) try { localStorage.setItem('eyewise-reading',JSON.stringify(preferences)); } catch {}
+}
+applySettings();
+window.addEventListener('pageshow',e=>{if (e.persisted) applySettings();});
+document.querySelectorAll('button[data-size]').forEach(b=>b.addEventListener('click',()=>{
+  preferences.size = Number(b.dataset.size);
+  applySettings(true);
+}));
+for (const key of ['contrast','still']) document.querySelector('[data-'+key+']').addEventListener('change',e=>{
+  preferences[key]=e.target.checked;
+  applySettings(true);
 });
+document.querySelector('[data-reset]').addEventListener('click',()=>{
+  preferences={...defaults};
+  try { localStorage.removeItem('eyewise-reading'); } catch {}
+  applySettings();
+});
+
+const menuButton=document.querySelector('[data-menu-toggle]');
+const menu=document.querySelector('[data-menu]');
+const topicsMenu=document.querySelector('.topics-menu');
+function setMenu(open) {
+  menuButton.setAttribute('aria-expanded',String(open));
+  menuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+  menu.classList.toggle('is-open',open);
+  if (!open) topicsMenu.open=false;
+}
+menuButton.addEventListener('click',()=>setMenu(!menu.classList.contains('is-open')));
+document.addEventListener('click',e=>{
+  if (!topicsMenu.contains(e.target)) topicsMenu.open=false;
+  if (!menu.contains(e.target) && !menuButton.contains(e.target)) setMenu(false);
+});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape'||document.querySelector('dialog[open]')) return;
+  if(topicsMenu.open) {topicsMenu.open=false; topicsMenu.querySelector('summary').focus();}
+  else if(menu.classList.contains('is-open')) {setMenu(false);menuButton.focus();}
+});
+const guide=document.getElementById('guide');
+function step(id) {
+  for(const panel of guide.querySelectorAll('[data-step]')) panel.hidden=panel.dataset.step!==id;
+  guide.scrollTop=0;
+  if(guide.open) guide.querySelector(id==='start'?'[data-show="topics"]':'[data-step]:not([hidden]) h3').focus({preventScroll:true});
+}
+guide.querySelectorAll('[data-show]').forEach(b=>b.addEventListener('click',()=>step(b.dataset.show)));
+const finder=document.getElementById('finder');
+const query=finder.querySelector('input');
+const matches=[...finder.querySelectorAll('[data-match]')];
+const terms=value=>value.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().split(/ +/);
+function find() {
+  const words=terms(query.value);
+  let count=0;
+  for (const item of matches) {
+    const text=terms(item.dataset.match).join(' ');
+    item.hidden=!words.every(word=>text.includes(word));
+    if(!item.hidden) count++;
+  }
+  document.getElementById('match-count').textContent=count?count+(count===1?' result':' results'):'No matches. Try a shorter phrase or a word like “eyelid”.';
+}
+query.addEventListener('input',find);
+query.addEventListener('keydown',e=>{
+  if (e.key==='Enter') finder.querySelector('[data-match]:not([hidden]) a')?.click();
+});
+for (const trigger of document.querySelectorAll('[data-open]')) trigger.addEventListener('click',()=>{
+  if (menu.contains(trigger)) menuButton.focus();
+  setMenu(false);
+  const dlg=document.getElementById(trigger.dataset.open);
+  if(dlg===finder){query.value='';find();}
+  if(dlg===guide)step('start');
+  dlg.showModal();
+  dlg.scrollTop=0;
+});
+for (const dlg of document.querySelectorAll('dialog')) {
+  dlg.querySelector('[data-close]').addEventListener('click',()=>dlg.close());
+  dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('a'))dlg.close();});
+}
+const lens=document.querySelector('.lens-control');
+if(lens) {
+  const scene=lens.parentElement;
+  function moveLens(){
+    scene.style.setProperty('--x',(lens.offsetLeft+lens.offsetWidth*lens.valueAsNumber/100)+'px');
+  }
+  lens.addEventListener('input', moveLens);
+  new ResizeObserver(moveLens).observe(scene);
+}
+const progress=document.querySelector('.read-progress');
+if (progress) {
+  const article=document.querySelector('.article-layout');
+  function mark(){
+    const rect=article.getBoundingClientRect();
+    progress.style.transform='scaleX('+Math.max(0,Math.min(1,(innerHeight-rect.top)/rect.height))+')';
+  }
+  window.addEventListener('scroll',mark,{passive:true});
+  window.addEventListener('resize',mark);
+  mark();
+}
+
 const search = document.querySelector('[data-search]');
 const cards = [...document.querySelectorAll('[data-topic-card]')];
 search?.addEventListener('input', () => {
@@ -152,3 +250,5 @@ function filterLibrary() {
 }
 librarySearch?.addEventListener('input', filterLibrary);
 libraryFilter?.addEventListener('change', filterLibrary);
+
+
