@@ -1,0 +1,110 @@
+{
+  "lid1": {
+    "url": "https://my.clevelandclinic.org/cosmetic-plastic-surgery/procedures/blepharoplasty-eyelid-surgery",
+    "title": "Cleveland Clinic · Eyelid surgery"
+  },
+  "mohs1": {
+    "url": "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/eyelid-surgery/",
+    "title": "NHS · Eyelid surgery"
+  },
+  "lid5": {
+    "url": "https://www.guysandstthomas.nhs.uk/health-information/ptosis-surgery",
+    "title": "Guy’s and St Thomas’ · Ptosis surgery"
+  },
+  "sling1": {
+    "url": "https://mft.nhs.uk/app/uploads/sites/2/2019/09/REH-013.pdf",
+    "title": "Manchester Royal Eye Hospital · Adult ptosis"
+  },
+  "brow1": {
+    "url": "https://www.uhd.nhs.uk/uploads/about/docs/our_publications/patient_information_leaflets/Eye_Department/Brow_ptosis_076-21.pdf",
+    "title": "University Hospitals Dorset · Brow ptosis"
+  },
+  "mal1": {
+    "url": "https://www.nnuh.nhs.uk/publication/download/entropion-v5/",
+    "title": "Norfolk and Norwich · Entropion"
+  },
+  "mal4": {
+    "url": "https://www.guysandstthomas.nhs.uk/health-information/eyelid-malposition-correction-surgery",
+    "title": "Guy’s and St Thomas’ · Eyelid malposition"
+  },
+  "mal0": {
+    "url": "https://www.nhs.uk/conditions/ectropion/",
+    "title": "NHS · Ectropion"
+  },
+  "fles0": {
+    "url": "https://my.clevelandclinic.org/health/diseases/floppy-eyelid-syndrome",
+    "title": "Cleveland Clinic · Floppy eyelid syndrome"
+  },
+  "mal2": {
+    "url": "https://www.uhs.nhs.uk/Media/UHS-website-2019/Patientinformation/Eyes/Facial-nerve-palsy-1912-PIL.pdf",
+    "title": "University Hospital Southampton · Facial nerve palsy"
+  },
+  "mal8": {
+    "url": "https://www.facialpalsy.org.uk/support/surgery/gold-and-platinum-eyelid-weight-surgery/",
+    "title": "Facial Palsy UK · Eyelid weights"
+  },
+  "tars0": {
+    "url": "https://www.uhcw.nhs.uk/download/clientfiles/files/Patient%20Information%20Leaflets/Surgical%20Services/Ophthalmology/Facial%20Nerve%20Paralysis.pdf",
+    "title": "University Hospitals Coventry and Warwickshire · Facial nerve paralysis"
+  },
+  "les2": {
+    "url": "https://www.cuh.nhs.uk/patient-information/minor-eyelid-surgery/",
+    "title": "Cambridge University Hospitals · Minor eyelid surgery"
+  },
+  "les3": {
+    "url": "https://www.moorfields.nhs.uk/mediaLocal/ulfj2swk/removing-eyelid-lesions_0.pdf",
+    "title": "Moorfields · Removing eyelid lesions"
+  },
+  "les0": {
+    "url": "https://www.moorfields.nhs.uk/eye-conditions/chalazion",
+    "title": "Moorfields · Chalazion"
+  },
+  "mohs0": {
+    "url": "https://www.chelwest.nhs.uk/your-visit/patient-leaflets/reconstruction-after-mohs-surgery-understanding-the-surgical-options",
+    "title": "Chelsea and Westminster · Reconstruction after Mohs surgery"
+  },
+  "temp0": {
+    "url": "https://www.nhs.uk/conditions/temporal-arteritis/",
+    "title": "NHS · Temporal arteritis"
+  },
+  "temp5": {
+    "url": "https://www.gloshospitals.nhs.uk/your-visit/patient-information-leaflets/temporal-artery-biopsy-ghpi1651/",
+    "title": "Gloucestershire Hospitals · Temporal artery biopsy"
+  },
+  "lac2": {
+    "url": "https://www.cuh.nhs.uk/patient-information/dacryocystorhinostomy-dcr/",
+    "title": "Cambridge University Hospitals · DCR"
+  },
+  "stent1": {
+    "url": "https://mft.nhs.uk/app/uploads/sites/2/2018/05/REH-010-External-dacryocystorhinostomy-DCR-and-stents-updated.pdf",
+    "title": "Manchester Royal Eye Hospital · DCR and stents"
+  },
+  "punct0": {
+    "url": "https://moorfields.nhs.uk/mediaLocal/ppmj235s/your-punctoplasty-surgery.pdf",
+    "title": "Moorfields · Punctoplasty"
+  },
+  "punct1": {
+    "url": "https://www.fhft.nhs.uk/patients-and-visitors/patient-information-library/puncto-canaliculoplasty",
+    "title": "Frimley Health · Tear drainage surgery"
+  },
+  "stent4": {
+    "url": "https://www.nuffieldhealth.com/treatments/nasolacrimal-stenting",
+    "title": "Nuffield Health · Tear duct stenting"
+  },
+  "orb0": {
+    "url": "https://www.uhd.nhs.uk/uploads/about/docs/our_publications/patient_information_leaflets/Eye_Department/Orbital_decompression_072-21.pdf",
+    "title": "University Hospitals Dorset · Orbital decompression"
+  },
+  "retr1": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9727317/",
+    "title": "American and European Thyroid Associations · Consensus statement"
+  },
+  "ted2": {
+    "url": "https://www.cuh.nhs.uk/patient-information/adult-squint-surgery/",
+    "title": "Cambridge University Hospitals · Eye muscle surgery"
+  },
+  "retr0": {
+    "url": "https://www.uhd.nhs.uk/uploads/about/docs/our_publications/patient_information_leaflets/Eye_Department/Eyelid_retraction_081-21.pdf",
+    "title": "University Hospitals Dorset · Eyelid retraction"
+  }
+}

@@ -1,0 +1,1161 @@
+[
+  {
+    "id": "upper",
+    "topics": [
+      "blepharoplasty"
+    ],
+    "title": "Upper eyelid surgery",
+    "refs": [
+      "lid1",
+      "mohs1"
+    ],
+    "scenes": [
+      [
+        "Upper eyelid surgery",
+        "Blepharoplasty",
+        "Is a fold of skin getting in the way when you look up?",
+        "Bring that example to your visit with Doctor V."
+      ],
+      [
+        "What feels heavy?",
+        "Skin, lid edge or brow",
+        "The exam can help separate extra skin from a low lid edge or a low brow.",
+        "Each has a different treatment."
+      ],
+      [
+        "Before deciding",
+        "Check how the eye closes",
+        "Tell the team about dryness and any previous surgery.",
+        "Photos or a side vision test may help document what you see."
+      ],
+      [
+        "The natural crease",
+        "A possible incision line",
+        "If you choose surgery, ask how the area will be numbed.",
+        "The surgeon often places the incision in the upper lid crease."
+      ],
+      [
+        "A measured change",
+        "Keep enough skin to blink",
+        "The surgeon removes a measured fold of skin and sometimes adjusts fat.",
+        "The edges come together with fine stitches."
+      ],
+      [
+        "While you heal",
+        "Ask about stitch removal",
+        "Expect some swelling or bruising. Dryness or uneven folds can persist.",
+        "Ask when to return and how to protect your eyes."
+      ],
+      [
+        "Will this help my view?",
+        "Ask Dr. V",
+        "Ask which part of your exam suggests a benefit, and what might stay the same.",
+        "Get emergency care for sudden vision loss or severe eye pain."
+      ]
+    ]
+  },
+  {
+    "id": "lower",
+    "topics": [
+      "blepharoplasty"
+    ],
+    "title": "Lower eyelid surgery",
+    "refs": [
+      "lid1",
+      "mohs1"
+    ],
+    "scenes": [
+      [
+        "Lower eyelid surgery",
+        "Blepharoplasty",
+        "What do you notice beneath your eyes? Fullness, loose skin, or a shadow?",
+        "These concerns can have different causes."
+      ],
+      [
+        "At your visit",
+        "Support and dryness",
+        "Doctor V can check how firmly the lower lid rests against the eye.",
+        "Mention watering, dryness and any earlier eyelid work."
+      ],
+      [
+        "Weigh your options",
+        "What matters to you?",
+        "Surgery may change fullness but may leave skin color or fine lines unchanged.",
+        "Choosing no procedure is also an option."
+      ],
+      [
+        "Two approaches",
+        "Inside or below the lid",
+        "Ask about anesthesia. An incision can sit just beneath the lashes or inside the lid.",
+        "The choice depends on which tissues need attention."
+      ],
+      [
+        "Changing the contour",
+        "Fat and lid support",
+        "The surgeon may move or remove some fat.",
+        "Loose skin and weak support may need separate attention to protect the lid position."
+      ],
+      [
+        "While you heal",
+        "Plan a follow-up",
+        "Bruising and swelling can hide the early contour.",
+        "Possible problems include dryness, asymmetry or a lid that pulls away."
+      ],
+      [
+        "What will stay the same?",
+        "Ask Dr. V",
+        "Ask what the operation could change in your case and when to call for help.",
+        "Sudden vision loss or severe eye pain needs emergency care."
+      ]
+    ]
+  },
+  {
+    "id": "levator",
+    "topics": [
+      "ptosis"
+    ],
+    "title": "Ptosis repair",
+    "refs": [
+      "lid5",
+      "sling1"
+    ],
+    "scenes": [
+      [
+        "Ptosis repair",
+        "Levator advancement",
+        "A drooping lid edge can block part of your view.",
+        "If the droop starts suddenly, seek urgent assessment before considering surgery."
+      ],
+      [
+        "Measuring the lift",
+        "Lid height and movement",
+        "Doctor V may ask you to look down and then up while your brow stays still.",
+        "This helps measure the lifting muscle."
+      ],
+      [
+        "Finding the cause",
+        "Is the attachment loose?",
+        "Sometimes the muscle still works, but its attachment has stretched.",
+        "Other causes, including nerve problems, need a different approach."
+      ],
+      [
+        "Inside the crease",
+        "The lifting attachment",
+        "In one common repair the surgeon reaches the attachment through the eyelid crease.",
+        "Ask if you might be awake with numbing medicine."
+      ],
+      [
+        "Adjusting the lift",
+        "The goal is a safer view",
+        "Stitches secure the lifting tissue in a new position.",
+        "If you are awake, the team may ask you to open your eyes to check the height."
+      ],
+      [
+        "While you heal",
+        "Watch how the lid closes",
+        "Swelling can change the early lid height. The lid may settle too high or too low.",
+        "Report trouble closing the eye promptly."
+      ],
+      [
+        "How will we check it?",
+        "Ask Dr. V",
+        "Ask how your surgeon will balance a clearer view with protecting the eye.",
+        "Get emergency care for sudden vision loss or severe pain."
+      ]
+    ]
+  },
+  {
+    "id": "sling",
+    "topics": [
+      "ptosis"
+    ],
+    "title": "Brow suspension",
+    "refs": [
+      "sling1",
+      "lid5"
+    ],
+    "scenes": [
+      [
+        "Brow suspension",
+        "Frontalis sling",
+        "When the muscle that lifts the upper lid is very weak, tightening it may not be enough.",
+        "Another option uses the forehead."
+      ],
+      [
+        "At your visit",
+        "Two different muscles",
+        "Doctor V can compare eyelid movement with the brow relaxed and raised.",
+        "Tell the team if you tilt your head back to see."
+      ],
+      [
+        "Protecting the eye",
+        "How well can you blink?",
+        "Your team will look at eye movements and how well the lids close.",
+        "A higher lid can leave the surface exposed."
+      ],
+      [
+        "A flexible link",
+        "From eyelid to brow",
+        "If a sling is appropriate, the surgeon places a strip of material beneath the skin.",
+        "It connects the upper lid to the forehead muscle."
+      ],
+      [
+        "Sharing the lift",
+        "The brow helps open the lid",
+        "Raising the brow can then help raise the lid.",
+        "Ask what material and anesthesia are planned, and how the movement may feel."
+      ],
+      [
+        "While you heal",
+        "Check for exposure",
+        "The eye may stay partly open during sleep. Ask about surface protection.",
+        "The sling may need adjusting or replacing later."
+      ],
+      [
+        "What about sleep?",
+        "Ask Dr. V",
+        "Ask how to spot dryness and who to contact if the eye gets red or sore.",
+        "Seek emergency care for severe pain or sudden vision loss."
+      ]
+    ]
+  },
+  {
+    "id": "brow",
+    "topics": [
+      "ptosis"
+    ],
+    "title": "Brow lift",
+    "refs": [
+      "brow1",
+      "lid1"
+    ],
+    "scenes": [
+      [
+        "Brow lift",
+        "When the brow sits low",
+        "A low eyebrow can crowd the upper eyelid.",
+        "Tell Doctor V if you often raise your forehead to see more clearly."
+      ],
+      [
+        "At your visit",
+        "Relax your forehead",
+        "The exam can compare brow height, eyelid height and the amount of loose skin.",
+        "Your clinician may lift the brow gently to see what changes."
+      ],
+      [
+        "Choosing a target",
+        "The brow or the lid?",
+        "A brow lift moves the brow itself.",
+        "It may leave a separate drooping eyelid or extra skin that needs its own discussion."
+      ],
+      [
+        "One approach",
+        "A direct brow lift",
+        "In a direct lift, the surgeon removes a strip of skin just above the brow.",
+        "Other approaches have different scar locations."
+      ],
+      [
+        "Supporting the brow",
+        "Discuss the scar",
+        "Bringing the edges together raises the brow.",
+        "Ask how much movement is realistic, where the scar may show and what anesthesia is planned."
+      ],
+      [
+        "While you heal",
+        "Sensation may change",
+        "Swelling or bruising may spread toward the eyelids.",
+        "Numbness, an uneven position or a visible scar can remain."
+      ],
+      [
+        "Why this approach?",
+        "Ask Dr. V",
+        "Ask to see where the incision would sit and how the team checks healing.",
+        "Get emergency care for sudden vision loss or severe eye pain."
+      ]
+    ]
+  },
+  {
+    "id": "entropion",
+    "topics": [
+      "eyelid-malposition"
+    ],
+    "title": "Entropion repair",
+    "refs": [
+      "mal1",
+      "mal4"
+    ],
+    "scenes": [
+      [
+        "Entropion repair",
+        "When lashes turn inward",
+        "A scratchy feeling can come from lashes rubbing the eye each time you blink.",
+        "Sometimes the whole lid edge turns inward."
+      ],
+      [
+        "At your visit",
+        "Check the eye surface",
+        "Doctor V can check for scratches and watch what the lower lid does when you blink.",
+        "Tell the team if the rubbing comes and goes."
+      ],
+      [
+        "Finding the cause",
+        "Loose tissue or scarring?",
+        "The team checks lid support and looks for scarring inside the lid.",
+        "Protection for the eye surface may be needed right away."
+      ],
+      [
+        "Turning the edge out",
+        "Redirecting the lashes",
+        "For some lids, stitches help rotate the edge away from the eye.",
+        "Other repairs adjust the tissue that pulls the lower lid down."
+      ],
+      [
+        "Adding support",
+        "The outer corner",
+        "The surgeon may also tighten a loose lid at its outer corner.",
+        "Ask which parts of the repair you need and how the area will be numbed."
+      ],
+      [
+        "While you heal",
+        "Does rubbing return?",
+        "Swelling, bruising and irritation can occur. The lid can turn inward again.",
+        "Report renewed rubbing or trouble closing the eye promptly."
+      ],
+      [
+        "How is the surface?",
+        "Ask Dr. V",
+        "Ask whether your cornea needs extra protection before or after repair.",
+        "Seek emergency care for severe pain or sudden vision loss."
+      ]
+    ]
+  },
+  {
+    "id": "ectropion",
+    "topics": [
+      "eyelid-malposition"
+    ],
+    "title": "Ectropion repair",
+    "refs": [
+      "mal0",
+      "mal4"
+    ],
+    "scenes": [
+      [
+        "Ectropion repair",
+        "When the lid turns out",
+        "Why can a watery eye also feel dry?",
+        "A lower lid that pulls away can expose the eye and move the tear opening out of place."
+      ],
+      [
+        "At your visit",
+        "Lid contact and drainage",
+        "Doctor V may gently test how the lower lid springs back.",
+        "The exam can also check skin tightness, facial movement and the drainage opening."
+      ],
+      [
+        "Choosing a repair",
+        "What pulls the lid away?",
+        "Loose support, scarring and muscle weakness call for different plans.",
+        "Ask what is driving the change in your case."
+      ],
+      [
+        "Restoring contact",
+        "Support at the corner",
+        "For a loose lid, the surgeon may shorten and reattach supporting tissue near the outer corner.",
+        "The aim is closer contact with the eye."
+      ],
+      [
+        "When skin is tight",
+        "A possible skin graft",
+        "If scar tissue has shortened the skin, releasing the scar may leave a gap.",
+        "A small skin graft from another site can add length."
+      ],
+      [
+        "While you heal",
+        "Check the new position",
+        "Ask about protecting stitches and when to return.",
+        "Swelling can affect the early position, and tearing may persist or return."
+      ],
+      [
+        "Will tearing improve?",
+        "Ask Dr. V",
+        "Ask if the drainage system itself also needs testing.",
+        "Sudden vision loss or severe eye pain calls for emergency care."
+      ]
+    ]
+  },
+  {
+    "id": "floppy",
+    "topics": [
+      "eyelid-malposition"
+    ],
+    "title": "Loose upper lid repair",
+    "refs": [
+      "fles0",
+      "mal4"
+    ],
+    "scenes": [
+      [
+        "Loose upper lid repair",
+        "Floppy eyelid syndrome",
+        "If one eye feels especially irritated when you wake up, mention that pattern.",
+        "A very loose upper lid may flip outward during sleep."
+      ],
+      [
+        "At your visit",
+        "What happens overnight?",
+        "Doctor V may check how easily the lid turns over and look at the surface beneath it.",
+        "Tell the team how you sleep and which eye bothers you."
+      ],
+      [
+        "Before surgery",
+        "Protecting the surface",
+        "Ask about lubrication, a nighttime shield and evaluation for sleep apnea.",
+        "Surgery may be discussed if protection alone is insufficient."
+      ],
+      [
+        "Supporting the lid",
+        "Tightening loose tissue",
+        "One approach shortens loose eyelid tissue.",
+        "The amount and location depend on where the lid has lost support."
+      ],
+      [
+        "A steadier edge",
+        "The goal during sleep",
+        "The surgeon secures the lid so it is less likely to roll outward.",
+        "Ask how this affects blinking and what anesthesia to expect."
+      ],
+      [
+        "While you heal",
+        "Follow-up still matters",
+        "You may notice bruising or swelling, and looseness can return.",
+        "Keep following the plan for eye protection and any sleep disorder."
+      ],
+      [
+        "What should I track?",
+        "Ask Dr. V",
+        "Ask which morning symptoms to track and when to have the lid checked again.",
+        "Sudden vision loss or severe pain needs emergency care."
+      ]
+    ]
+  },
+  {
+    "id": "weight",
+    "topics": [
+      "eyelid-malposition"
+    ],
+    "title": "Upper eyelid weight",
+    "refs": [
+      "mal2",
+      "mal8"
+    ],
+    "scenes": [
+      [
+        "Upper eyelid weight",
+        "Helping the eye close",
+        "With facial weakness, the eye may stay partly open even when you try to close it.",
+        "This can dry and damage its clear surface."
+      ],
+      [
+        "At your visit",
+        "Measure the gap",
+        "Doctor V can watch your blink and check the surface for damage.",
+        "Tell the team if you wake up with burning or blurred vision."
+      ],
+      [
+        "Trying a weight",
+        "Balance opening and closing",
+        "A trial weight taped onto the lid can help estimate what allows closure without excessive drooping.",
+        "Ask what other protection you need."
+      ],
+      [
+        "Beneath the skin",
+        "A small implant",
+        "If an implant is chosen, the surgeon places a small gold or platinum weight inside the upper lid.",
+        "Ask about material sensitivities."
+      ],
+      [
+        "Gravity helps",
+        "Closure can still vary",
+        "When you relax the muscle that opens the eye, gravity helps the weighted lid move down.",
+        "Lying flat may change the effect."
+      ],
+      [
+        "While you heal",
+        "Keep checking the surface",
+        "The weight may be visible, shift or make the lid too low.",
+        "Keep using the protection your clinician recommends and attend follow-up."
+      ],
+      [
+        "Will I need drops?",
+        "Ask Dr. V",
+        "Ask how to check closure at night and what to do if the eye stays open.",
+        "Get emergency care for severe pain or sudden vision loss."
+      ]
+    ]
+  },
+  {
+    "id": "closure",
+    "topics": [
+      "eyelid-malposition"
+    ],
+    "title": "Partial lid closure",
+    "refs": [
+      "mal2",
+      "tars0"
+    ],
+    "scenes": [
+      [
+        "Partial lid closure",
+        "Tarsorrhaphy",
+        "Sometimes the eyelids cannot cover the eye well enough to keep its surface safe.",
+        "A smaller opening may help protect it."
+      ],
+      [
+        "At your visit",
+        "Check the cornea",
+        "Doctor V can examine the clear front of the eye and see how much stays exposed.",
+        "The urgency depends on the condition of that surface."
+      ],
+      [
+        "Choosing protection",
+        "How much closure?",
+        "The team may discuss lubrication, a moisture shield or a procedure.",
+        "Ask whether the proposed closure would be temporary or longer lasting."
+      ],
+      [
+        "Bringing lids together",
+        "One possible location",
+        "The surgeon joins part of the upper and lower lids, sometimes near the outer corner.",
+        "Ask how the area will be numbed."
+      ],
+      [
+        "A smaller opening",
+        "Protection and side vision",
+        "Less surface is exposed as the eye heals.",
+        "How much of your side view changes depends on where and how far the lids are joined."
+      ],
+      [
+        "While you heal",
+        "Make a care plan",
+        "Ask how to apply prescribed medicine through the remaining opening.",
+        "Stitches can loosen or irritate the eye, so arrange a check."
+      ],
+      [
+        "When can it reopen?",
+        "Ask Dr. V",
+        "Ask what signs of healing would make it safe to adjust or reverse the closure.",
+        "Seek emergency care for severe pain or sudden vision loss."
+      ]
+    ]
+  },
+  {
+    "id": "lesion",
+    "topics": [
+      "eyelid-lesions"
+    ],
+    "title": "Eyelid biopsy and excision",
+    "refs": [
+      "les2",
+      "les3"
+    ],
+    "scenes": [
+      [
+        "Eyelid biopsy",
+        "Sampling or removal",
+        "A bump on the eyelid can have many causes.",
+        "An exam may suggest what it is, but sometimes the answer comes from a tissue sample."
+      ],
+      [
+        "At your visit",
+        "How has it changed?",
+        "Bring older photos if you have them. Mention growth, bleeding or missing lashes.",
+        "Doctor V can examine the edge and underside of the lid."
+      ],
+      [
+        "How much tissue?",
+        "A sample or the whole spot",
+        "A biopsy may take just part of the area.",
+        "An excision can remove the visible spot, but further treatment may still be needed."
+      ],
+      [
+        "On the day",
+        "Numbing the eyelid",
+        "A local anesthetic injection can sting briefly.",
+        "You may feel touch or pressure. Tell the team if you feel pain."
+      ],
+      [
+        "Checking the sample",
+        "The pathology lab",
+        "The surgeon removes the planned tissue and may close the area with stitches.",
+        "A specialist examines the sample under a microscope."
+      ],
+      [
+        "After your visit",
+        "Make a results plan",
+        "Ask about wound care, bruising and when to expect results.",
+        "Bleeding, infection and a change in lid shape are possible."
+      ],
+      [
+        "Who will call me?",
+        "Ask Dr. V",
+        "Ask whom to contact if results have not arrived by the agreed date.",
+        "Get emergency care for severe pain or sudden vision loss."
+      ]
+    ]
+  },
+  {
+    "id": "chalazion",
+    "topics": [
+      "eyelid-lesions"
+    ],
+    "title": "Chalazion drainage",
+    "refs": [
+      "les0",
+      "les2"
+    ],
+    "scenes": [
+      [
+        "Chalazion drainage",
+        "A persistent eyelid lump",
+        "A blocked oil gland can leave a firm lump in the eyelid.",
+        "Many settle over time, but some persist."
+      ],
+      [
+        "At your visit",
+        "Check the diagnosis",
+        "Doctor V may turn the lid gently to examine the inside.",
+        "Mention how long the lump has been there and whether it keeps coming back."
+      ],
+      [
+        "Before a procedure",
+        "What have you tried?",
+        "Tell the team if warm compresses have helped.",
+        "A persistent or unusual lump may need drainage or a sample for testing."
+      ],
+      [
+        "On the day",
+        "Numbing the lid",
+        "Numbing medicine may sting briefly. A small clamp can steady the lid.",
+        "You may feel pressure. Tell the team about pain."
+      ],
+      [
+        "Releasing the contents",
+        "Often inside the lid",
+        "The surgeon makes a small opening, often on the inner surface of the lid, and clears the contents.",
+        "Never try to drain it yourself."
+      ],
+      [
+        "While you heal",
+        "The lump may fade slowly",
+        "A pad may cover the eye briefly. Ask when to remove it.",
+        "Bruising and swelling can linger, and the lump can return."
+      ],
+      [
+        "What if it returns?",
+        "Ask Dr. V",
+        "Ask when to have a persistent lump checked again and whether testing is needed.",
+        "Get emergency care for severe pain or sudden vision loss."
+      ]
+    ]
+  },
+  {
+    "id": "mohs",
+    "topics": [
+      "eyelid-lesions"
+    ],
+    "title": "Mohs surgery near the eye",
+    "refs": [
+      "mohs0",
+      "les2"
+    ],
+    "scenes": [
+      [
+        "Mohs surgery",
+        "Skin cancer near the eye",
+        "For some skin cancers near the eyelid, a skin surgeon and an eyelid surgeon work together.",
+        "Their roles are different."
+      ],
+      [
+        "At your visit",
+        "Map the area",
+        "Bring the biopsy report and any photo of the original site.",
+        "Ask Doctor V how the location could affect blinking or tear drainage."
+      ],
+      [
+        "Planning the day",
+        "Removal and repair",
+        "The final size of the area needing repair may only be clear after the cancer is removed.",
+        "Ask where each part of care will happen."
+      ],
+      [
+        "One layer at a time",
+        "The Mohs surgeon",
+        "After numbing the area, the skin surgeon removes a thin layer of tissue.",
+        "The team maps the sample to its location on the skin."
+      ],
+      [
+        "Checking the edges",
+        "Time in the lab",
+        "While you wait, the margins are checked under a microscope.",
+        "If cancer remains at an edge, another layer may be taken from that area."
+      ],
+      [
+        "Planning the repair",
+        "After the margins are clear",
+        "The team can now discuss healing or reconstruction.",
+        "You may need stitches, a flap of nearby tissue or a graft."
+      ],
+      [
+        "Who handles each step?",
+        "Ask Dr. V",
+        "Confirm your dressing instructions and who to call between removal and repair.",
+        "Seek emergency care for severe pain or sudden vision loss."
+      ]
+    ]
+  },
+  {
+    "id": "rebuild",
+    "topics": [
+      "eyelid-lesions",
+      "eyelid-malposition"
+    ],
+    "title": "Eyelid reconstruction",
+    "refs": [
+      "mohs0",
+      "les2"
+    ],
+    "scenes": [
+      [
+        "Eyelid reconstruction",
+        "Restoring protection",
+        "After a skin cancer is removed, the eyelid still needs to blink and protect the eye.",
+        "The repair depends on what tissue is missing."
+      ],
+      [
+        "At your visit",
+        "Size, depth and location",
+        "Doctor V can explain whether the lid edge or tear drainage system is involved.",
+        "The final plan may change after removal."
+      ],
+      [
+        "Choosing the repair",
+        "Can the edges meet?",
+        "A small opening may close with stitches.",
+        "When that would create too much tension, the surgeon may bring in more tissue."
+      ],
+      [
+        "A flap",
+        "Moving nearby tissue",
+        "A flap moves nearby tissue into the opening while keeping a connection to its blood supply.",
+        "Some repairs take more than one operation."
+      ],
+      [
+        "A skin graft",
+        "From a separate site",
+        "A graft is tissue moved from another location.",
+        "It relies on the new site as it heals. Ask which approach fits your eyelid."
+      ],
+      [
+        "While you heal",
+        "Protect the repair",
+        "Ask how to care for the dressing and when it will be checked.",
+        "Problems can include bleeding, infection, poor healing or a change in lid position."
+      ],
+      [
+        "How will I blink?",
+        "Ask Dr. V",
+        "Ask whether the eye will be covered and how long you may need help at home.",
+        "Seek emergency care for sudden vision loss or severe pain."
+      ]
+    ]
+  },
+  {
+    "id": "artery",
+    "topics": [
+      "aion",
+      "neuro-ophthalmology"
+    ],
+    "title": "Temporal artery biopsy",
+    "refs": [
+      "temp0",
+      "temp5"
+    ],
+    "scenes": [
+      [
+        "Temporal artery biopsy",
+        "An urgent investigation",
+        "Sudden vision loss is an emergency. Seek help immediately.",
+        "One possible cause is inflammation of arteries, called giant cell arteritis."
+      ],
+      [
+        "Urgent assessment",
+        "Tell the team right away",
+        "Report a new headache, a sore scalp or jaw pain when chewing.",
+        "Blood tests, an eye exam and imaging may help guide care."
+      ],
+      [
+        "Treatment can start first",
+        "Do not wait for a biopsy",
+        "If this condition is suspected, urgent treatment may start before confirmation to protect vision.",
+        "Follow your medical team's instructions."
+      ],
+      [
+        "Near the temple",
+        "A small artery sample",
+        "The surgeon locates an artery near the temple and numbs the skin.",
+        "A short section of the vessel is removed through a small incision."
+      ],
+      [
+        "Looking for inflammation",
+        "The pathology lab",
+        "The skin is closed with stitches. A specialist examines the artery wall under a microscope.",
+        "A negative sample alone may not rule out disease."
+      ],
+      [
+        "After the biopsy",
+        "Follow the treatment plan",
+        "Ask about wound care, bleeding and who reviews the result.",
+        "Do not change your steroid treatment on your own."
+      ],
+      [
+        "Who coordinates care?",
+        "Ask Dr. V",
+        "Ask Doctor V how the result fits with the rest of your tests.",
+        "Any sudden change in vision needs immediate emergency care."
+      ]
+    ]
+  },
+  {
+    "id": "dcr",
+    "topics": [
+      "tearing-lacrimal"
+    ],
+    "title": "External DCR",
+    "refs": [
+      "lac2",
+      "stent1"
+    ],
+    "scenes": [
+      [
+        "External DCR",
+        "A bypass for tears",
+        "Tears usually drain from the inner corner of your eyelids into your nose.",
+        "A blockage farther down can leave tears spilling onto your cheek."
+      ],
+      [
+        "At your visit",
+        "Where is the blockage?",
+        "Doctor V may examine the openings and gently flush the drainage system.",
+        "Tell the team about infections, past nasal surgery and any blood thinners."
+      ],
+      [
+        "Choosing a route",
+        "What does DCR do?",
+        "If the duct below the tear sac is blocked, a bypass may help.",
+        "Ask about the external approach, alternatives through the nose and anesthesia."
+      ],
+      [
+        "An external approach",
+        "Beside the nose",
+        "Through a small skin incision near the nose, the surgeon makes an opening through a thin area of bone.",
+        "This connects the tear sac to the nose."
+      ],
+      [
+        "Bypassing the blockage",
+        "A new path for tears",
+        "Tears can now take a shorter path around the blocked duct.",
+        "A soft tube may hold the route open during healing."
+      ],
+      [
+        "While you heal",
+        "Ask about the tube",
+        "Ask about nose blowing, wound care and tube removal.",
+        "Bleeding, a scar or narrowing of the new route can occur, and watering can persist."
+      ],
+      [
+        "What if it still waters?",
+        "Ask Dr. V",
+        "Ask how drainage will be checked after healing.",
+        "Seek emergency care for heavy bleeding, severe eye pain or sudden vision loss."
+      ]
+    ]
+  },
+  {
+    "id": "punctum",
+    "topics": [
+      "tearing-lacrimal"
+    ],
+    "title": "Punctoplasty",
+    "refs": [
+      "punct0",
+      "punct1"
+    ],
+    "scenes": [
+      [
+        "Punctoplasty",
+        "Widening a tear opening",
+        "Look near the inner corner of the lower lid.",
+        "A tiny opening here collects tears, and it can become too narrow."
+      ],
+      [
+        "At your visit",
+        "Check the entrance",
+        "Doctor V can look closely at the opening and see whether it touches the eye.",
+        "Other causes of watering include irritation or a loose lid."
+      ],
+      [
+        "Finding the narrowing",
+        "What lies downstream?",
+        "Flushing may help assess drainage beyond the opening.",
+        "Widening the entrance alone may not solve a deeper blockage."
+      ],
+      [
+        "Opening the entrance",
+        "Numbing the area",
+        "If a procedure is planned, ask about numbing medicine and what you may feel.",
+        "The surgeon gently widens the small opening."
+      ],
+      [
+        "Making more room",
+        "A wider entry for tears",
+        "A small cut can enlarge the opening so tears can enter more easily.",
+        "In selected cases a temporary tube may help maintain the opening."
+      ],
+      [
+        "While you heal",
+        "Drainage can change",
+        "You may have some soreness or bruising. The opening can narrow again.",
+        "Ask about prescribed drops, return visits and any tube removal."
+      ],
+      [
+        "Is this the only cause?",
+        "Ask Dr. V",
+        "Ask which findings suggest the narrow entrance explains your watering.",
+        "Seek emergency care for severe pain or sudden vision loss."
+      ]
+    ]
+  },
+  {
+    "id": "stent",
+    "topics": [
+      "tearing-lacrimal"
+    ],
+    "title": "Tear duct stenting",
+    "refs": [
+      "stent4",
+      "stent1"
+    ],
+    "scenes": [
+      [
+        "Tear duct stenting",
+        "A soft temporary support",
+        "A tear drainage channel can become narrow.",
+        "In some cases a soft silicone tube can support the passage during healing."
+      ],
+      [
+        "At your visit",
+        "Map the drainage system",
+        "Doctor V can check where tears enter and may test the passage with fluid.",
+        "Mention earlier infections, injuries or procedures."
+      ],
+      [
+        "Why a tube?",
+        "Support or part of a repair",
+        "A stent may help with selected narrowings, or it may support a new surgical opening.",
+        "Ask which purpose applies to you."
+      ],
+      [
+        "Placing the stent",
+        "Through the tear opening",
+        "The surgeon guides a thin tube through a small opening on the eyelid.",
+        "The route depends on the blockage and the planned procedure."
+      ],
+      [
+        "What you may notice",
+        "Near the inner corner",
+        "With some tubes you may see a tiny loop near the corner of the eye.",
+        "Avoid pulling it. Call the team if it shifts or rubs."
+      ],
+      [
+        "While you heal",
+        "Plan the removal visit",
+        "Ask about irritation, cleaning and when the tube will come out.",
+        "The channel can narrow again, and watering may persist."
+      ],
+      [
+        "What if it moves?",
+        "Ask Dr. V",
+        "Ask whom to call if the tube slips before your next appointment.",
+        "Seek emergency care for severe eye pain or sudden vision loss."
+      ]
+    ]
+  },
+  {
+    "id": "orbit",
+    "topics": [
+      "thyroid-eye-disease"
+    ],
+    "title": "Orbital decompression",
+    "refs": [
+      "orb0",
+      "retr1"
+    ],
+    "scenes": [
+      [
+        "Orbital decompression",
+        "More room in the socket",
+        "In thyroid eye disease, enlarged muscles or fat can push the eye forward.",
+        "Sometimes crowding threatens the optic nerve."
+      ],
+      [
+        "At your visit",
+        "Vision comes first",
+        "Doctor V can check vision, color perception, eye movement and how far the eye projects.",
+        "A new drop in vision or color needs urgent assessment."
+      ],
+      [
+        "Timing matters",
+        "Urgent or planned?",
+        "Threatened sight can require urgent treatment.",
+        "Planned surgery for stable bulging usually waits until inflammation has settled."
+      ],
+      [
+        "Inside the socket",
+        "Making space",
+        "Under anesthesia, the surgeon may remove part of a bony wall of the socket, some fat, or both.",
+        "The approach depends on your scans."
+      ],
+      [
+        "A change in position",
+        "Room for soft tissue",
+        "Extra space allows tissue to expand away from the eye so it can sit farther back.",
+        "The amount of movement varies."
+      ],
+      [
+        "While you heal",
+        "Check alignment and vision",
+        "Bruising, cheek numbness, or new or worse double vision can occur.",
+        "Ask about restrictions, follow-up and the risk of vision loss."
+      ],
+      [
+        "What comes next?",
+        "Ask Dr. V",
+        "Ask whether eye alignment or lid position might need attention later.",
+        "Seek emergency care for sudden vision change or severe pain."
+      ]
+    ]
+  },
+  {
+    "id": "alignment",
+    "topics": [
+      "thyroid-eye-disease",
+      "neuro-ophthalmology"
+    ],
+    "title": "Eye muscle surgery",
+    "refs": [
+      "ted2",
+      "retr1"
+    ],
+    "scenes": [
+      [
+        "Eye muscle surgery",
+        "Changing alignment",
+        "Two eyes pointing in different directions can give you two images.",
+        "New double vision needs prompt medical assessment to find the cause."
+      ],
+      [
+        "At your visit",
+        "Look in several directions",
+        "Doctor V may check how the eyes move together and measure the difference with prisms.",
+        "Mention the direction that causes the most difficulty."
+      ],
+      [
+        "Before surgery",
+        "Is the angle stable?",
+        "Prism glasses may help some people. For thyroid eye disease, stability matters.",
+        "If socket surgery is needed, that usually comes first."
+      ],
+      [
+        "Outside the eyeball",
+        "Adjusting muscle pull",
+        "Under anesthesia, the surgeon reaches a muscle on the outside of the eye.",
+        "One approach changes where the muscle attaches."
+      ],
+      [
+        "Changing the balance",
+        "Aiming for one image",
+        "Moving the attachment changes the muscle's pull.",
+        "The goal may be single vision looking straight ahead, even if other directions remain difficult."
+      ],
+      [
+        "While you heal",
+        "Alignment can shift",
+        "Redness and a gritty feeling can follow surgery.",
+        "Double vision can persist or change, and you may need prisms or further treatment."
+      ],
+      [
+        "Which view matters most?",
+        "Ask Dr. V",
+        "Ask which everyday tasks are most likely to improve and when your alignment will be checked.",
+        "Severe pain or sudden vision loss needs emergency care."
+      ]
+    ]
+  },
+  {
+    "id": "retraction",
+    "topics": [
+      "thyroid-eye-disease",
+      "eyelid-malposition"
+    ],
+    "title": "Eyelid retraction repair",
+    "refs": [
+      "retr0",
+      "retr1"
+    ],
+    "scenes": [
+      [
+        "Eyelid retraction repair",
+        "When a lid sits too high",
+        "A high upper lid can expose more of the eye and make it difficult to close.",
+        "The surface can feel dry or gritty."
+      ],
+      [
+        "At your visit",
+        "Check coverage",
+        "Doctor V may measure both lid heights, watch your blink and check the eye surface.",
+        "Mention trouble closing your eyes during sleep."
+      ],
+      [
+        "Planning the order",
+        "What should come first?",
+        "With thyroid eye disease, changes in eye position or alignment can affect lid height.",
+        "Your team may address those problems first."
+      ],
+      [
+        "Lowering a high lid",
+        "Releasing the pull",
+        "For an upper lid that sits too high, the surgeon may loosen tissue that lifts it.",
+        "This allows the lid to rest lower."
+      ],
+      [
+        "A different repair",
+        "Supporting a low lower lid",
+        "A lower lid pulled down may need support or added tissue to raise it.",
+        "Ask which lid is involved and what approach fits."
+      ],
+      [
+        "While you heal",
+        "The position can settle",
+        "Expect some bruising or swelling. The correction may be too much or too little.",
+        "Ask about lubrication and when your lid height will be checked."
+      ],
+      [
+        "Will the eye close?",
+        "Ask Dr. V",
+        "Ask how the proposed change could affect comfort and closure at night.",
+        "Get emergency care for sudden vision loss or severe pain."
+      ]
+    ]
+  }
+]

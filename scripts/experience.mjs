@@ -1,3 +1,4 @@
+import { films, filmHref } from './films.mjs';
 import { topics, esc } from './lib.mjs';
 import { practiceVideos, duration, procedurePath } from './practice-videos.mjs';
 
@@ -71,7 +72,7 @@ function guide() {
           ? alertLink +
             topics.map((t) => row('/conditions/' + t.slug + '/', prompt(t), t.short)).join('')
           : i === 1
-            ? '<p>These videos may show graphic surgery. You can read a guide before choosing to play a video.</p>' +
+            ? row('/videos/#animations', 'Explore all patient animations', 'Non-graphic') + '<p>Practice videos below may show graphic surgery.</p>' +
               practiceVideos.map((v) => row(procedurePath(v), v.title, duration(v))).join('')
             : row('/visit-guide/', 'General visit checklist') +
               topics.map((t) => row('/handouts/' + t.slug + '-visit/', name(t))).join('')
@@ -92,6 +93,7 @@ function finder(articles) {
       '/articles/' + a.slug + '/',
       a.summary + ' ' + a.sections.map((s) => s.heading).join(' '),
     ]),
+    ...films.map(f => ['Animation', f.title, filmHref(f), f.scenes[0][1] + ' ' + f.topics.join(' ')]),
     ...practiceVideos.map((v) => ['Surgery video', v.title, procedurePath(v), v.description]),
     ...topics.map((t) => [
       'Handout',
@@ -208,9 +210,9 @@ export function homepage(urgent) {
     <div class="help-row"><span>Unsure where to start?</span><button class="text-link" data-open="guide">Find a guide by question ${glyph('next')}</button></div>
   </section>
   <section class="band"><div class="container feature section">
-    <div><p class="eyebrow">Surgery Theater</p><h2>See what a procedure involves.</h2><p>Explore five videos from Dr. Vekovius’s practice. Each includes a link to the condition guide and questions for your surgeon.</p>
-    <p class="muted">Videos may contain graphic surgical footage.</p><a class="button" href="/surgery/">Visit Surgery Theater ${glyph('next')}</a></div>
-    <div>${practiceVideos.map((v) => `<a class="resource" href="${procedurePath(v)}">${glyph('play')}<span>${esc(v.title)}</span><small>${duration(v)}</small></a>`).join('')}</div>
+    <div><p class="eyebrow">Patient animations</p><h2>See what a procedure involves.</h2><p>Watch short, non-graphic animations about the exam, surgery and recovery. Choose a topic to prepare for your visit with Dr. V.</p>
+    <a class="button" href="/videos/#animations">Explore all ${films.length} animations ${glyph('next')}</a></div>
+    <div>${['upper','levator','rebuild','dcr','orbit'].map(id=>films.find(f=>f.id===id)).map(f=>`<a class="resource" href="${filmHref(f)}">${glyph('play')}<span>${esc(f.title)}</span><small>${f.duration}</small></a>`).join('')}<a class="text-link" href="/surgery/">Surgery Theater · May show graphic footage ${glyph('next')}</a></div>
   </div></section>
   <section class="container feature section doctor"><img src="/assets/dr-bryan-vekovius.jpg" width="461" height="424" loading="lazy" alt="Dr. Bryan Vekovius">
     <div><p class="eyebrow">The physician behind EyeWiseMD</p><h2>Dr. Bryan Vekovius</h2><p>Dr. Vekovius is a board-certified ophthalmologist, fellowship-trained in Oculoplastic Surgery and Neuro-Ophthalmology.</p>

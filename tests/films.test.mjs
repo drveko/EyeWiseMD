@@ -1,0 +1,53 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile, stat } from 'node:fs/promises';
+import { films } from '../scripts/films.mjs';
+import { topics } from '../scripts/lib.mjs';
+const at = (path) => new URL('../dist/' + path, import.meta.url);
+const html = (route) => readFile(at(route + '/index.html'), 'utf8');
+
+test('All animation drafts are linked on their condition pages and in the local library', async () => {
+  const full = await html('videos');
+  assert.match(full, /Clinical review pending/);
+  assert.match(full, /synthetic narrator/);
+  assert.doesNotMatch(full, /<video[^>]*autoplay/i);
+  assert.equal(new Set(films.map((f) => f.id)).size, films.length);
+  assert.ok(films.length >= 21);
+  for (const f of films) {
+    assert.match(f.id, /^[a-z-]+$/);
+    assert.ok(f.refs.length);
+    assert.equal(f.scenes.length, 7);
+    assert.equal(f.timings.length, 14);
+    assert.ok(f.timings.every((t, i) => i === 0 || t > f.timings[i - 1]));
+    for (const slug of f.topics) {
+      assert.ok(topics.some((t) => t.slug === slug));
+      const page = await html('conditions/' + slug);
+      for (const doc of [page, full]) {
+        assert.ok(doc.includes('id="film-' + f.id + '"'));
+        assert.ok(doc.includes('src="/assets/films/' + f.id + '.mp4"'));
+        assert.ok(doc.includes('src="/assets/films/' + f.id + '.vtt" default'));
+        assert.ok(doc.includes('poster="/assets/films/' + f.id + '.jpg"'));
+      }
+    }
+  }
+});
+
+test('Patient films include valid caption timelines, poster art and web-ready MP4s', async () => {
+  for (const f of films) {
+    const prefix = 'assets/films/' + f.id;
+    const video = await readFile(at(prefix + '.mp4'));
+    assert.equal(video.toString('ascii', 4, 8), 'ftyp');
+    assert.ok(video.indexOf('moov') > 0 && video.indexOf('moov') < video.indexOf('mdat'));
+    assert.ok(video.includes('avc1') && video.includes('mp4a'));
+    assert.ok(video.length < 25 * 1024 * 1024);
+    assert.ok((await stat(at(prefix + '.jpg'))).size > 1000);
+    const vtt = await readFile(at(prefix + '.vtt'), 'utf8');
+    assert.match(vtt, /^WEBVTT/);
+    assert.equal(vtt.match(/ --> /g)?.length, f.scenes.length * 2);
+    let last = '';
+    for (const [, start, end] of vtt.matchAll(/^([\d:.]+) --> ([\d:.]+)/gm)) {
+      assert.ok(last <= start && start < end);
+      last = end;
+    }
+  }
+});

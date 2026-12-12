@@ -1,5 +1,6 @@
 import { createServer } from 'node:http';
-import { readFile, stat } from 'node:fs/promises';
+import { createReadStream } from 'node:fs';
+import { stat } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 const root = resolve(new URL('../dist', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
 const types = {
@@ -11,6 +12,8 @@ const types = {
   '.png': 'image/png',
   '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
+  '.mp4': 'video/mp4',
+  '.vtt': 'text/vtt; charset=utf-8',
   '.pdf': 'application/pdf',
   '.xml': 'application/xml',
   '.txt': 'text/plain',
@@ -32,12 +35,33 @@ createServer(async (req, res) => {
       file = resolve(root, '404.html');
       code = 404;
     }
-    const body = await readFile(file);
+    const { size } = await stat(file);
+    let start = 0,
+      end = size - 1;
+    if (code === 200 && req.headers.range) {
+      const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range);
+      if (range) {
+        start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+        if (range[1] && range[2]) end = Math.min(end, Number(range[2]));
+      }
+      if (!range || start > end) {
+        res.writeHead(416, { 'Content-Range': 'bytes */' + size });
+        res.end();
+        return;
+      }
+      code = 206;
+      res.setHeader('Content-Range', 'bytes ' + start + '-' + end + '/' + size);
+    }
     res.writeHead(code, {
       'Content-Type': types[extname(file)] || 'application/octet-stream',
       'X-Content-Type-Options': 'nosniff',
+      'Accept-Ranges': 'bytes',
+      'Content-Length': end - start + 1,
     });
-    res.end(body);
+    if (req.method === 'HEAD' || !size) return res.end();
+    const stream = createReadStream(file, { start, end });
+    res.on('close', () => stream.destroy());
+    stream.on('error', () => res.destroy()).pipe(res);
   } catch {
     res.writeHead(400);
     res.end('Bad request');

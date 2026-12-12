@@ -378,3 +378,107 @@ if (planner) {
   window.addEventListener('afterprint', () => root.classList.remove('print-selection'));
   updateSelection();
 }
+
+// A direct link selects the film but never starts playback. Leave each native
+// player and transcript available in document order if JavaScript is off.
+for (const library of document.querySelectorAll('[data-films]')) {
+  const panels = Array.from(library.querySelectorAll('[data-film]'));
+  const links = Array.from(library.querySelectorAll('[data-choose-film]'));
+  const select = library.querySelector('select');
+  function showFilm(id, reveal = false) {
+    const current = panels.find((panel) => panel.id === id);
+    if (!current) return false;
+    for (const panel of panels) {
+      panel.hidden = panel !== current;
+      if (panel.hidden) panel.querySelector('video').pause();
+    }
+    for (const link of links) {
+      if (link.getAttribute('href') === '#' + id) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+    if (select) select.value = id;
+    const active = library.querySelector('[aria-current]');
+    if (active) {
+      const queue = active.parentElement;
+      const top = active.offsetTop;
+      if (top < queue.scrollTop || top + active.offsetHeight > queue.scrollTop + queue.clientHeight)
+        queue.scrollTop = Math.max(0, top - queue.clientHeight / 3);
+    }
+    if (reveal) {
+      const target = select?.offsetWidth ? select.parentElement : current;
+      if (
+        target.getBoundingClientRect().top < 0 ||
+        current.getBoundingClientRect().top > innerHeight * 0.36
+      )
+        target.scrollIntoView({ block: 'start' });
+    }
+    return true;
+  }
+  function choose(id) {
+    if (!showFilm(id, true)) return;
+    if (location.protocol !== 'about:' && location.hash !== '#' + id)
+      history.replaceState(null, '', '#' + id);
+  }
+  for (const link of links)
+    link.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      choose(link.getAttribute('href').slice(1));
+    });
+  if (select) {
+    select.parentElement.hidden = false;
+    select.addEventListener('change', () => choose(select.value));
+  }
+  const smallScreen = matchMedia('(max-width: 640px)');
+  for (const panel of panels) {
+    const player = panel.querySelector('video');
+    // Use the same captions for a resizable text area outside the picture.
+    const readout = panel.querySelector('.film-readout');
+    const toggle = panel.querySelector('.film-large');
+    const captions = Array.from(panel.querySelectorAll('[data-line-start]'));
+    toggle.hidden = false;
+    toggle.setAttribute('aria-pressed', String(smallScreen.matches));
+    const updateCaption = () => {
+      const active = captions.findLast(
+        (line) => Number(line.dataset.lineStart) <= player.currentTime + 0.12,
+      );
+      readout.hidden =
+        toggle.getAttribute('aria-pressed') !== 'true' ||
+        player.ended ||
+        (!active && player.paused);
+      if (readout.hidden) return;
+      const words = (active || captions[0]).textContent;
+      if (readout.textContent !== words) readout.textContent = words;
+    };
+    function followScreen() {
+      toggle.setAttribute('aria-pressed', String(smallScreen.matches));
+      updateCaption();
+    }
+    smallScreen.addEventListener?.('change', followScreen);
+    toggle.addEventListener('click', () => {
+      smallScreen.removeEventListener?.('change', followScreen);
+      toggle.setAttribute('aria-pressed', String(toggle.getAttribute('aria-pressed') !== 'true'));
+      updateCaption();
+      if (toggle.getAttribute('aria-pressed') === 'true' && readout.hidden) {
+        readout.hidden = false;
+        readout.textContent = player.ended
+          ? 'Replay to follow the narration.'
+          : 'Press play to follow the narration here.';
+      }
+    });
+    for (const event of ['timeupdate', 'seeked', 'play', 'ended'])
+      player.addEventListener(event, updateCaption);
+    for (const button of panel.querySelectorAll('[data-seek]')) {
+      button.hidden = false;
+      button.setAttribute('aria-label', 'Play from ' + button.textContent);
+      button.addEventListener('click', () => {
+        player.currentTime = Number(button.dataset.seek);
+        player.scrollIntoView({ block: 'center' });
+        player.focus({ preventScroll: true });
+        player.play().catch(() => player.focus());
+      });
+    }
+  }
+  if (!showFilm(location.hash.slice(1), true)) showFilm(panels[0].id);
+  window.addEventListener('hashchange', () => showFilm(location.hash.slice(1), true));
+}
