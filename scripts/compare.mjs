@@ -29,10 +29,10 @@ export const comparisons = [
 ];
 
 const photos = {
-  id:'photos', label:'Photographs', focus:'Looking at the photographs',
+  id:'photos', label:'Photographs', focus:'One of Dr. Vekovius’s patients',
   before:'Before photograph showing both eyes and eyebrows.',
   after:'After photograph showing both eyes and eyebrows.',
-  note:'Look at one eyelid at a time as you slide. Lighting, makeup and head position differ between these photographs and can affect how the eyes appear.',
+  note:'Compare the same eyelid in both photos. Lighting, makeup and head position differ and can affect how the eyes appear.',
 };
 
 export function compareEyes(initial='upper', includePhotos=false) {
@@ -43,7 +43,7 @@ export function compareEyes(initial='upper', includePhotos=false) {
     <div class="comparison-intro">
       <p class="eyebrow">Before and after</p>
       <h2 id="compare-heading">What changes with eyelid surgery?</h2>
-      <p class="compare-tip" hidden>Slide right to see the after view. Slide left to see the before view.</p>
+      <p class="compare-tip" hidden>Choose Slider to drag right for After or left for Before.</p>
       ${includePhotos ? `<div class="compare-presets compare-modes" role="group" aria-label="Comparison type" hidden>
         <button type="button" data-mode="illustrations">Illustrations</button>
         <button type="button" data-mode="photos">Actual photos</button>
@@ -57,7 +57,13 @@ export function compareEyes(initial='upper', includePhotos=false) {
       const isPhoto = q === photos;
       return `<div class="comparison-example" data-eye="${q.id}">
         <figure>
-          <div class="compare-stage">
+          <div class="compare-presets compare-views" role="group" aria-label="Choose a view" hidden>
+            <button type="button" data-view="before">Before</button>
+            <button type="button" data-view="split">Split view</button>
+            <button type="button" data-view="slider">Slider</button>
+            <button type="button" data-view="after">After</button>
+          </div>
+          <div class="compare-stage side-by-side">
             ${['before','after'].map(side=>`<div class="comparison-layer ${side}">
               <img src="/assets/compare/${q.id}-${side}.webp" width="${isPhoto?640:820}" height="${isPhoto?448:620}" loading="lazy" alt="${esc(q[side])}">
               <span>${side==='before'?'Before':'After'}</span>
@@ -65,14 +71,11 @@ export function compareEyes(initial='upper', includePhotos=false) {
             <span class="eye-divider" aria-hidden="true" hidden><span>↔</span></span>
             <input hidden type="range" min="0" max="100" value="50" autocomplete="off" aria-label="${esc(q.label)} before and after divider" aria-describedby="note-${q.id}">
           </div>
-          <div class="compare-presets" role="group" aria-label="Choose a view" hidden>
-            <button data-position="0">Before</button><button data-position="50">Split view</button><button data-position="100">After</button>
-          </div>
           <figcaption>${isPhoto ? 'Actual photographs · Shared with permission · Results vary' : 'Illustration only · Results vary'}</figcaption>
         </figure>
         <div class="compare-description">
           <h3>${esc(q.focus)}</h3><p id="note-${q.id}">${esc(q.note)}</p>
-          ${isPhoto ? '<small>These photos show one person. The procedure and time between photos have not been specified.</small>' :
+          ${isPhoto ? '<small>The procedure and time between photos have not been specified.</small>' :
           `<a class="text-link" href="${filmHref(film)}">Watch the ${esc(q.label.toLowerCase())} animation →</a>
           <small>Clinical review pending</small>`}
         </div>

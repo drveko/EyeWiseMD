@@ -2583,13 +2583,18 @@ button:disabled:hover {
 .compare-description h3 {margin:.2rem 0 .55rem; font-size:clamp(1.65rem,2vw,2.1rem)}
 .compare-description .text-link {margin:1rem 0 .65rem}
 .compare-description small {display:block;font-size:.91rem;color:var(--muted)}
-.eye-compare:not(.interactive) .compare-stage {display:grid;grid-template-columns:1fr 1fr}
+.compare-stage.side-by-side {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;background:var(--paper)
+}
+.side-by-side .comparison-layer span {top:auto;bottom:4%;padding:.12rem .6rem}
+.side-by-side .comparison-layer.before span {left:5%}
+.side-by-side .comparison-layer.after span {right:5%}
 .eye-compare:not(.interactive) .comparison-example {margin:2rem 0}
 .interactive .compare-stage {--split:50%; isolation:isolate}
-.interactive .comparison-layer.after {position:absolute; inset:0; clip-path:inset(0 calc(100% - var(--split)) 0 0)}
-.interactive .comparison-layer.before {clip-path:inset(0 0 0 var(--split))}
-.interactive .comparison-layer.after span {left:3%; right:auto}
-.interactive .comparison-layer.before span {right:3%; left:auto}
+.compare-stage:not(.side-by-side) .comparison-layer.after {position:absolute; inset:0; clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.compare-stage:not(.side-by-side) .comparison-layer.before {clip-path:inset(0 0 0 var(--split))}
+.compare-stage:not(.side-by-side) .comparison-layer.after span {left:3%; right:auto}
+.compare-stage:not(.side-by-side) .comparison-layer.before span {right:3%; left:auto}
 .compare-stage input {
   appearance:none; position:absolute; inset:0; width:100%; height:100%; opacity:0;
   cursor:ew-resize; margin:0; padding:0; touch-action:pan-y;
@@ -2613,7 +2618,9 @@ button:disabled:hover {
 .compare-presets button {border-radius:2rem; min-height:44px; padding:.32rem clamp(.52rem,2vw,1.4rem); color:var(--teal); font-weight:650; font-size:.97rem}
 .compare-presets button[aria-pressed=true] {background:var(--teal); color:white}
 .compare-presets button:hover {text-decoration:underline;text-underline-offset:.2em}
-.eye-compare figcaption {font-size:.9rem; text-align:center; color:var(--muted)}
+.compare-views {margin:0 auto 1rem;flex-wrap:wrap;justify-content:center}
+.compare-views button {padding-inline:clamp(.45rem,1.5vw,1.3rem)}
+.eye-compare figcaption {margin-top:.7rem;font-size:.9rem; text-align:center; color:var(--muted)}
 @media (min-width: 901px) {
   .eye-compare.interactive {
     display:grid; grid-template-columns:minmax(0, .86fr) minmax(0,1.14fr);
@@ -2621,7 +2628,7 @@ button:disabled:hover {
   }
   .interactive .comparison-example {display:contents}
   .interactive .comparison-intro {grid-area:1/1;align-self:end}
-  .interactive .comparison-example figure {grid-area:1/2/3/3; align-self:center}
+  .interactive .comparison-example figure {grid-area:1/2/3/3; align-self:start}
   .interactive .compare-description {grid-area:2/1; padding-top:1.65rem}
 }
 @media (max-width: 900px) {

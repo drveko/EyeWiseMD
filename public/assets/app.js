@@ -608,7 +608,7 @@ if (answerLibrary) {
   });
 }
 
-// The frame is fixed. Only the dividing line and clipping boundary move.
+// Split view shows two complete images. Slider mode overlays them in one frame.
 for (const section of document.querySelectorAll('.eye-compare')) {
   const choice = section.querySelector('[data-eye-choice]');
   const pairs = [...section.querySelectorAll('[data-eye]')];
@@ -640,25 +640,28 @@ for (const section of document.querySelectorAll('.eye-compare')) {
   for (const pair of pairs) {
     const range = pair.querySelector('input[type=range]');
     const stage = pair.querySelector('.compare-stage');
-    const buttons = [...pair.querySelectorAll('[data-position]')];
-    function draw() {
+    const buttons = [...pair.querySelectorAll('[data-view]')];
+    const divider = pair.querySelector('.eye-divider');
+    function draw(view) {
+      const split = view === 'split';
+      stage.classList.toggle('side-by-side', split);
+      range.hidden = divider.hidden = split;
       const p = range.valueAsNumber;
       stage.style.setProperty('--split', p + '%');
       stage.classList.toggle('single-view', p === 0 || p === 100);
       range.setAttribute('aria-valuetext', (100-p) + '% before, ' + p + '% after');
       for (const button of buttons) {
-        button.setAttribute('aria-pressed',String(button.dataset.position === range.value));
+        button.setAttribute('aria-pressed', String(button.dataset.view === view));
       }
     }
-    range.addEventListener('input', draw);
+    range.addEventListener('input', () => draw(range.value === '0' ? 'before' : range.value === '100' ? 'after' : 'slider'));
     for (const button of buttons) button.addEventListener('click', () => {
-      range.value = button.dataset.position;
-      draw();
+      const view = button.dataset.view;
+      range.value = view === 'before' ? 0 : view === 'after' ? 100 : 50;
+      draw(view);
     });
-    draw();
-    range.hidden = false;
-    pair.querySelector('.eye-divider').hidden = false;
-    pair.querySelector('.compare-presets').hidden = false;
+    draw('split');
+    pair.querySelector('.compare-views').hidden = false;
   }
   choice.addEventListener('change', select);
   select();

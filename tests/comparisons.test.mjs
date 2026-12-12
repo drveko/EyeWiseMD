@@ -26,6 +26,7 @@ test('Each comparison uses distinct local illustrations and links to the matchin
     if (hasPhotos) {
       const photo = gallery.split('data-eye="photos"')[1];
       assert.match(photo,/Shared with permission/);
+      assert.match(photo,/One of Dr. Vekovius’s patients/);
       assert.doesNotMatch(photo,/film-|\.mp4/);
       for (const side of ['before','after']) {
         const file = 'assets/compare/photos-'+side+'.webp';
@@ -35,11 +36,12 @@ test('Each comparison uses distinct local illustrations and links to the matchin
         assert.ok(!bytes.includes('EXIF') && !bytes.includes('XMP '));
       }
     }
-    for (const controls of gallery.split('class="compare-presets"').slice(1)) {
-      const group = controls.split('</div>')[0];
-      assert.match(group,/data-position="0">Before/);
-      assert.match(group,/data-position="50">Split view/);
-      assert.match(group,/data-position="100">After/);
+    const views = gallery.split('class="compare-presets compare-views"').slice(1);
+    assert.equal(views.length, comparisons.length + Number(hasPhotos));
+    for (const view of views) {
+      assert.deepEqual([...view.matchAll(/data-view="(\w+)">([^<]+)/g)].map(m=>m.slice(1)),
+        [['before','Before'],['split','Split view'],['slider','Slider'],['after','After']]);
+      assert.match(view,/compare-stage side-by-side[\s\S]*comparison-layer before[\s\S]*comparison-layer after/);
     }
     assert.match(gallery,/Clinical review pending/);
     assert.equal(gallery.match(/data-eye="([^"]+)"/)[1],route==='conditions/ptosis/'?'levator':'upper');
@@ -49,7 +51,7 @@ test('Each comparison uses distinct local illustrations and links to the matchin
       assert.ok(pair.includes('/assets/compare/'+id+'-after.webp'));
       assert.ok(pair.includes('href="/videos/#film-'+id+'"'));
       assert.ok(pair.includes('aria-describedby="note-'+id+'"'));
-      assert.equal((pair.match(/data-position=/g)||[]).length,3);
+      assert.equal((pair.match(/data-view=/g)||[]).length,4);
     }
   }
 });
