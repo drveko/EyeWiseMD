@@ -18,7 +18,8 @@ Open http://127.0.0.1:4173. The build itself needs no dependencies. Install the 
 
 - `content/articles.json`: starter dry-eye articles and their sources.
 - `content/collections.json`: nine additional condition guides, questions, urgent symptoms, and sources.
-- `content/videos.json`: reviewed YouTube and TikTok videos. Empty until actual media is supplied.
+- `scripts/practice-videos.mjs` contains the five existing procedure videos from the practice website, their Vimeo references and running times.
+- `content/videos.json` is for new YouTube and TikTok recordings.
 - `content/site.json`: canonical URL, date, clinical-review and indexing settings.
 - `scripts/lib.mjs`: condition library and validation rules.
 - `scripts/build.mjs`: page templates.
@@ -26,7 +27,9 @@ Open http://127.0.0.1:4173. The build itself needs no dependencies. Install the 
 - `docs/PUBLISHING.md`: video, clinical review, permissions and privacy workflow.
 - `docs/DEPLOYMENT.md`: existing Cloudflare/GitHub connection and domain setup.
 
-Each of ten conditions has a permanent `/conditions/<slug>/` page, an illustrated collection, reading material, and a printable PDF visit companion with a QR link. The searchable article library contains three dry-eye articles and nine additional condition guides. The 47 generated pages also include visit preparation, editorial standards, and clinical-practice information. Surgical videos require an explicit warning acknowledgment and an additional action to load the external player. Third-party players and their thumbnails do not load automatically. Videos require clinical, rights, privacy and caption approval before the build allows publication. The existing practice surgical-video collection is linked externally behind the warning.
+Each of ten conditions has a permanent `/conditions/<slug>/` page, an illustrated collection, reading material, and a printable PDF visit companion with a QR link. The searchable article library contains three dry-eye articles and nine additional condition guides. The 47 generated pages also include visit preparation, editorial standards, and clinical-practice information.
+
+The video library and related guides link to a selected procedure in Surgery Theater. Visitors acknowledge a warning and choose whether to load the original Vimeo player. Only one practice video loads at a time. The site uses local illustrations and sends no automatic thumbnail requests. The build checks new recordings in `content/videos.json` for clinical, rights, privacy and caption approvals.
 
 Search stays in the browser; there are no patient submission forms, analytics scripts, marketing pixels, visitor accounts or checkout. Cloudflare still processes connection data, and providers receive information when external links or players are opened. The privacy notice must be revisited whenever collection or integrations change.
 

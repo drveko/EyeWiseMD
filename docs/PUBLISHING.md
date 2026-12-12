@@ -2,7 +2,13 @@
 
 Keep public content separate from private clinical records. All files committed to this public repository can be read by others, including old versions. Do not place patient identifiers, release forms, consultation details, or credentials in the repository, even in draft records.
 
-## Add a video
+## Existing practice collection
+
+The five Vimeo references in `scripts/practice-videos.mjs` mirror the [practice surgery library](https://www.drveko.com/surgeries-videos/). The titles and durations are displayed on EyeWiseMD. Each topic link selects an entry in Surgery Theater. Selection alone does not load Vimeo. The patient can review the notice, load a player, close it or switch procedures. Switching removes the previous player.
+
+If a practice video changes, check the original iframe ID and retain any [unlisted video hash](https://help.vimeo.com/hc/en-us/articles/12426470858001-Embedded-player-displays-This-video-does-not-exist-message). Verify the running time, topic and credits. Use the ordinary embed URL without temporary browser verification parameters. The player requests [Vimeo’s Do Not Track setting](https://help.vimeo.com/hc/en-us/articles/12426260232977-About-Player-Parameters) and disables autoplay. Do not place account credentials, patient details or copies of the media here. A guide is a reading companion, not a verbatim transcript.
+
+## Add a new YouTube or TikTok video
 
 Edit `content/videos.json`. Each entry uses these fields:
 

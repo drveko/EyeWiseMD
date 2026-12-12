@@ -30,11 +30,81 @@ filter?.addEventListener('change', () => {
   if(result) result.textContent=count ? `${count} ${count===1?'video':'videos'} found` : 'No published videos in this topic yet.';
 });
 document.querySelectorAll('[data-print]').forEach(button=>button.addEventListener('click',()=>window.print()));
-document.querySelectorAll('[data-surgery-accept]').forEach(button=>button.addEventListener('click',()=>{
-  const content=document.querySelector('[data-surgery-content]');
-  if(content) {content.hidden=false;content.setAttribute('tabindex','-1');content.focus();}
-  button.hidden=true;
-}));
+const theater = document.querySelector('[data-theater]');
+if (theater) {
+  const warning = theater.querySelector('[data-surgery-warning]');
+  const choices = [...theater.querySelectorAll('[data-procedure-choice]')];
+  const players = [...theater.querySelectorAll('[data-procedure-player]')];
+  const details = [...theater.querySelectorAll('[data-procedure-detail]')];
+  const selected = () => players.find(panel => !panel.hidden);
+  function closePlayer(panel) {
+    panel.querySelector('[data-procedure-frame]').replaceChildren();
+    panel.querySelector('[data-player-prompt]').hidden = false;
+    panel.querySelector('[data-close-procedure]').hidden = true;
+  }
+  function selectProcedure(hash) {
+    const choice = choices.find(link => link.hash === hash) || choices[0];
+    const category = choice.hash.slice('#video-'.length);
+    for (const link of choices) {
+      if (link === choice) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+    for (const panel of players) {
+      panel.hidden = panel.dataset.procedurePlayer !== category;
+      if (panel.hidden) closePlayer(panel);
+    }
+    for (const detail of details) detail.hidden = detail.dataset.procedureDetail !== category;
+  }
+  function focusScreen() {
+    const screen = warning.hidden
+      ? selected().querySelector('iframe') || selected().querySelector('[data-load-procedure]')
+      : warning.querySelector('[data-surgery-accept]');
+    screen.focus({ preventScroll: true });
+    if (theater.getBoundingClientRect().top < 0 || screen.getBoundingClientRect().bottom > innerHeight) {
+      theater.scrollIntoView({ block: 'start' });
+    }
+  }
+  selectProcedure(location.hash);
+  window.addEventListener('hashchange', () => {
+    if (location.hash.startsWith('#video-')) selectProcedure(location.hash);
+  });
+  for (const choice of choices) choice.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    if (choice.hash !== location.hash) history.replaceState(null, '', choice.hash);
+    selectProcedure(choice.hash);
+    focusScreen();
+  });
+  warning.querySelector('[data-surgery-accept]').addEventListener('click', () => {
+    warning.hidden = true;
+    document.querySelectorAll('[data-surgery-content]').forEach(section => section.hidden = false);
+    focusScreen();
+  });
+  for (const panel of players) {
+    const load = panel.querySelector('[data-load-procedure]');
+    const close = panel.querySelector('[data-close-procedure]');
+    const target = panel.querySelector('[data-procedure-frame]');
+    load.addEventListener('click', () => {
+      if (!warning.hidden || panel.closest('[hidden]') || target.childElementCount) return;
+      const src = load.dataset.loadProcedure;
+      if (!/^https:\/\/player\.vimeo\.com\/video\/\d{1,12}\?(?:h=[a-f0-9]{10}&)?dnt=1&autoplay=0$/.test(src)) return;
+      const frame = document.createElement('iframe');
+      frame.src = src;
+      frame.title = panel.querySelector('h2').textContent + ' — Vimeo';
+      frame.allow = 'fullscreen; picture-in-picture; encrypted-media';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      panel.querySelector('[data-player-prompt]').hidden = true;
+      target.replaceChildren(frame);
+      close.hidden = false;
+      frame.focus({ preventScroll: true });
+    });
+    close.addEventListener('click', () => {
+      closePlayer(panel);
+      load.focus();
+    });
+  }
+}
 document.querySelectorAll('[data-load-video]').forEach(button=>button.addEventListener('click',()=>{
   const card=button.closest('[data-video-card]');
   if(!card || card.closest('[hidden]')) return;

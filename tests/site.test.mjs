@@ -4,6 +4,7 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve, relative, dirname, sep } from 'node:path';
 import { parseVideoUrl, validateVideos, esc } from '../scripts/lib.mjs';
+import { practiceVideos, vimeoPlayer } from '../scripts/practice-videos.mjs';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const distRoot = resolve(projectRoot, 'dist');
@@ -161,6 +162,40 @@ test('each condition guide links to its own printable companion and retains draf
     assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
     for (const source of item.sources) assert.equal(new URL(source.url).protocol, 'https:');
   }
+});
+
+test('practice videos are confined to the surgery warning and linked to matching guides', async () => {
+  const theater = await readFile(resolve(distRoot, 'surgery/index.html'), 'utf8');
+  const library = await readFile(resolve(distRoot, 'videos/index.html'), 'utf8');
+  const headers = await readFile(resolve(distRoot, '_headers'), 'utf8');
+  assert.match(headers, /frame-src [^;]*https:\/\/player\.vimeo\.com[ ;]/);
+  assert.match(theater, /data-surgery-warning[\s\S]*data-surgery-accept[\s\S]*data-surgery-content hidden/);
+  const embedded = tags(theater).filter(t => 'data-load-procedure' in t.attributes);
+  assert.equal(embedded.length, practiceVideos.length);
+  assert.equal(new Set(practiceVideos.map(v => v.id)).size, practiceVideos.length);
+  assert.equal(new Set(practiceVideos.map(v => v.category)).size, practiceVideos.length);
+  for (const video of practiceVideos) {
+    const url = new URL(embedded.find(t => t.attributes['data-load-procedure'].includes('/video/' + video.id + '?')).attributes['data-load-procedure']);
+    assert.equal(url.origin, 'https://player.vimeo.com');
+    assert.equal(url.searchParams.get('autoplay'), '0');
+    assert.equal(url.searchParams.get('dnt'), '1');
+    if (video.hash) assert.equal(url.searchParams.get('h'), video.hash);
+    const link = 'href="/surgery/#video-' + video.category + '"';
+    assert.ok(library.includes(link), video.title);
+    for (const page of ['conditions/' + video.category, 'handouts/' + video.category + '-visit', 'articles/understanding-' + video.category]) {
+      assert.ok((await readFile(resolve(distRoot, page, 'index.html'), 'utf8')).includes(link), page);
+    }
+  }
+  for (const file of await htmlFiles()) {
+    if (pageRoute(file) !== '/surgery/') assert.doesNotMatch(await readFile(file, 'utf8'), /player\.vimeo\.com\/video\//);
+  }
+});
+
+test('Vimeo references keep the unlisted playback code and reject extra URL parameters', () => {
+  const ptosis = practiceVideos.find(v => v.category === 'ptosis');
+  assert.match(vimeoPlayer(ptosis), /\/1074328726\?h=544e7a1efd&dnt=1&autoplay=0$/);
+  assert.throws(() => vimeoPlayer({id: '123?autoplay=1'}));
+  assert.throws(() => vimeoPlayer({id: '123', hash: '544e7a1efd&autoplay=1'}));
 });
 
 test('built site has working local navigation and asset references, including fragment targets', async () => {

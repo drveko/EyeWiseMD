@@ -242,8 +242,50 @@ details[open] summary { margin-bottom: .7rem; }
 .handout .qr-block { display: flex; align-items: center; gap: 1.5rem; text-align: left; margin-block: 2rem; padding-block: 1.5rem; border-block: 1px solid var(--line); }
 .handout .qr-block img { flex: 0 0 112px; width: 112px; height: 112px; }
 .handout .qr-block h2 { margin-bottom: .5rem; }
-.surgery-notice { max-width: 800px; margin-inline: auto; padding: 2rem; }
-.surgery-notice > .button { margin-block: .5rem 1rem; }
+.theater-heading { position: relative; padding-block: .4rem 2rem; }
+.theater-jump.text-link { display: none; }
+.theater-heading h1 { font-size: clamp(2.6rem, 5vw, 4rem); margin-bottom: .8rem; }
+.theater-heading > p { font-size: 1.15rem; color: var(--muted); margin-bottom: 0; }
+.theater { position: relative; display: grid; grid-template-columns: minmax(0,1.86fr) minmax(340px,1fr); gap: clamp(1.4rem,3vw,2.8rem); align-items: start; }
+.procedure-anchor { position: absolute; top: 0; left: 0; }
+.theater-screen, .library-intro { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: var(--pale); padding: clamp(1.4rem,3vw,3rem); border-radius: var(--radius); }
+.theater-screen { width: 100%; aspect-ratio: 16 / 9; }
+.theater-screen h2, .library-intro h2 { font-size: clamp(1.75rem, 3vw, 2.45rem); }
+.theater-screen p, .library-intro p { max-width: 29rem; font-size: 1rem; }
+.theater-symbol { display: inline-flex; color: var(--teal); background: var(--white); border-radius: 50%; padding: .85rem; margin-bottom: 1.25rem; }
+.theater-symbol svg { width: 32px; height: 32px; }
+.theater-main .video-frame iframe { display: block; }
+.theater-main .video-frame { border-radius: .85rem; }
+.player-actions, .procedure-resources { display: flex; align-items: center; gap: .45rem 1.45rem; flex-wrap: wrap; }
+.player-actions { margin-top: .65rem; justify-content: space-between; }
+.player-actions .button { padding: .6rem .9rem; min-height: 44px; }
+.procedure-detail { padding: 1.75rem 0 1.25rem; }
+.procedure-detail h2 { font-size: clamp(1.65rem, 2.7vw, 2.25rem); margin-bottom: .7rem; }
+.procedure-detail p { margin-bottom: .65rem; }
+.procedure-list { background: white; border: 1px solid var(--line); border-radius: 1rem; overflow: hidden; }
+.procedure-list h2, .procedure-list a { display: flex; align-items: center; padding: 1rem 1.1rem; gap: .85rem; }
+.procedure-list h2 { font: 600 1.1rem var(--sans); margin: 0; justify-content: space-between; }
+.procedure-list h2 span { border-radius: 50%; background: var(--pale); color: var(--teal); font-size: .88rem; padding: .3rem .6rem; }
+.procedure-list a { border-top: 1px solid var(--line); text-decoration: none; font-weight: 600; color: var(--ink); font-size: .97rem; line-height: 1.35; }
+.procedure-list a:focus-visible { outline-offset: -4px; }
+.procedure-list a:hover { background: #f6faf9; }
+.procedure-list a[aria-current] { background: var(--pale); box-shadow: inset 4px 0 var(--teal); color: var(--teal); }
+.procedure-list img { flex-shrink: 0; width: 21%; border-radius: .4rem; }
+.procedure-list .runtime { margin-left: auto; font-weight: 500; font-variant-numeric: tabular-nums; font-size: .87rem; color: var(--muted); }
+.procedure-link.text-link { display: inline-flex; gap: .55rem; align-items: center; }
+.procedure-link svg { flex-shrink: 0; }
+.theater-credit { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: 1rem; font-size: .92rem; color: var(--muted); }
+.library-intro { align-self: stretch; }
+@media (max-width: 870px) {
+  .theater-jump.text-link { display: inline-block; margin-top: .4rem; }
+  .theater-heading { padding-bottom: 1rem; }
+  .theater-heading > p { font-size: 1rem; }
+  .theater { grid-template-columns: minmax(0,1fr); gap: .8rem; }
+  .procedure-list img { max-width: 86px; }
+  .theater-screen { aspect-ratio: auto; min-height: min(22rem, 60vw); }
+  .procedure-list a { padding: .8rem; gap: .75rem; }
+  .procedure-list h2 { padding: 1rem; }
+}
 .print-only { display: none; }
 table { width: 100%; border-collapse: collapse; margin-block: 1.5rem; font-size: .95rem; }
 th, td { text-align: left; padding: .85rem; border-bottom: 1px solid var(--line); vertical-align: top; }
