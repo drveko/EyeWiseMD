@@ -51,7 +51,7 @@ export function questionPage(crumb, review, urgent) {
     <h1>Ask the Eye Surgeon</h1>
     <p>Find a short answer, watch an illustration or choose questions to bring to your next eye exam.</p>
     <p class="muted">General education only. This library does not send questions to Dr. Vekovius.</p>${review}</div>
-    <img src="/assets/mark.svg" alt="" width="64" height="44">
+    <img src="/assets/eyewisemd-600.webp" alt="EyeWiseMD — See Better. Live Better." width="600" height="450">
   </div></div>
   <section class="container section collection-details ask-layout" data-answers>
    <div class="answer-index">

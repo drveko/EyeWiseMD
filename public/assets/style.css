@@ -255,6 +255,17 @@ a:hover .text-link svg,
 .brand img {
   width: 3rem;
 }
+.footer .brand-full {
+  display: block;
+  width: min(100%, 14rem);
+  margin: 0;
+}
+.brand-full img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6%;
+}
 .brand-name {
   font-size: 1.94rem;
   line-height: 1;
@@ -1358,19 +1369,6 @@ th {
     margin: 0.58rem 0;
     font-size: 1rem;
   }
-  .footer .brand {
-    display: flex;
-    width: fit-content;
-    margin: 0 0 1.6rem;
-  }
-  .footer .brand-name span {
-    color: #81d3bf;
-  }
-  .footer .brand img {
-    background: var(--pale);
-    border-radius: 50%;
-    padding: 3px;
-  }
   .footer h2 {
     font: 650 1.08rem/1.4 var(--sans);
     color: #a5d9d1;
@@ -1590,6 +1588,11 @@ fieldset {
   .article-layout .prose > section:first-of-type h2 {
     margin-top: 1.6rem;
   }
+  .about-lockup {
+    width: min(100%, 20rem);
+    margin: 2.5rem auto;
+    border-radius: 1rem;
+  }
   .article-layout .prose > section:target h2 {
     color: var(--teal);
   }
@@ -1600,9 +1603,6 @@ fieldset {
   }
   html:not([data-size='0']) .intro .button {
     flex: 1 1 100%;
-  }
-  .footer .brand-name {
-    font-size: 1.5rem;
   }
   .article-card,
   .card,
@@ -1729,9 +1729,6 @@ html[data-size='2'] {
   }
   .footer-grid > div:first-child {
     grid-column: 1/-1;
-  }
-  .footer .brand {
-    margin-bottom: 0.75rem;
   }
   .landscape {
     --diam: 36vw;
@@ -2497,7 +2494,7 @@ button:disabled:hover {
 .ask-intro h1 {font-size: clamp(2.65rem,5.2vw,5.4rem); margin-block: 1.2rem .7rem}
 .ask-intro p:not(.review-label) {max-width: 40rem; margin-block: .5rem}
 .ask-intro .muted {font-size: .95rem}
-.ask-intro img {width: min(100%, 13rem); justify-self: center}
+.ask-intro img {width: 100%; height: auto; border-radius: 6%}
 .ask-layout {grid-template-columns: minmax(0,1fr) minmax(17rem,31%); gap: clamp(2rem,5vw,5rem); padding-block: clamp(2rem,4vw,4rem)}
 .answer-filter {
   display: grid;

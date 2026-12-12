@@ -184,7 +184,7 @@ export function footer() {
     ],
   ];
   return `<footer class="footer"><div class="container footer-grid">
-  <div>${brand}<p>Clarity for your eye health.<br>Backed by experience.</p></div>
+  <div><a class="brand-full" href="/" aria-label="EyeWiseMD home"><img src="/assets/eyewisemd-600.webp" width="600" height="450" alt="EyeWiseMD — See Better. Live Better." loading="lazy"></a></div>
   ${cols.map(([h, ...links]) => `<div><h2>${h}</h2>${links.map(([l, p]) => `<a href="/${p}/">${l}</a>`).join('')}</div>`).join('')}
   </div><div class="container footer-bottom"><span>© 2026 EyeWiseMD</span><a href="/privacy/">Privacy</a><a href="/terms/">Terms &amp; medical information</a>
   <p>General education only. This site cannot diagnose a condition, provide individual care or respond to emergencies.</p></div></footer>`;

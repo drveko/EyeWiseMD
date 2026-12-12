@@ -134,17 +134,13 @@ async function targetFile(pathname) {
   return info.isDirectory() ? resolve(candidate, 'index.html') : candidate;
 }
 
-test('Every page uses the Clear Horizon eye and wordmark, keeping video branding separate', async () => {
-  const mark = /<a class="brand" href="\/"[^>]*><img src="\/assets\/mark\.svg"[^>]*><span class="brand-name">Eye<span>Wise<\/span>MD<\/span>/;
+test('The mockup header uses the original eye and wordmark while the footer keeps the supplied logo', async () => {
   for (const file of await htmlFiles()) {
     const page = await readFile(file, 'utf8');
-    assert.match(page.split('</header>')[0], mark, file);
-    assert.match(page.split('<footer')[1], mark, file);
-    assert.doesNotMatch(page, /eyewisemd-(?:brand\.png|600\.webp)/, file);
+    const header = page.split('</header>')[0];
+    assert.match(header, /<a class="brand" href="\/"[^>]*><img src="\/assets\/mark\.svg"[^>]*><span class="brand-name">Eye<span>Wise<\/span>MD<\/span>/, file);
+    assert.match(page.split('<footer')[1], /class="brand-full"[^>]*><img src="\/assets\/eyewisemd-600\.webp"/, file);
   }
-  const assets = await readdir(resolve(distRoot, 'assets'));
-  assert.ok(assets.includes('mark.svg'));
-  assert.ok(!assets.includes('eyewisemd-brand.png') && !assets.includes('eyewisemd-600.webp'));
 });
 
 test('built site includes all thirteen intended condition routes', async () => {
