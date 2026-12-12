@@ -5,8 +5,8 @@ const upper = films.find((f) => f.id === 'upper');
 const examples = [
   [
     'fold',
-    'A fold of upper eyelid skin covers the outer lashes while the pupil stays clear.',
-    'The fold hangs over the lashes. Watch it lift away and notice that the eyelid edge stays above the pupil.',
+    'A heavy fold of extra skin drapes over the upper lashes, especially at the outer corner.',
+    'Extra skin can rest on the lashes or hang over them. Watch the outer corner as the fold lifts and the lashes come back into view.',
   ],
   [
     'low',

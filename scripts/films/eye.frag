@@ -1,7 +1,7 @@
 #version 330 core
 // Orthographic macro camera. The cornea and iris use separate spherical and
 // recessed surfaces. The moving lids occlude both and cast an upper shadow.
-uniform vec4 camera;  // width in model units, camera centre xy, time
+uniform vec4 camera;  // width in model units, camera centre xy, lateral hood view
 uniform vec4 shape;   // top, bottom, blink, fold
 uniform vec4 detail;  // bags, brow displacement, complexion, iris
 uniform vec4 gaze;    // gaze x/y, lash direction, outer closure
@@ -149,6 +149,12 @@ vec3 globe(vec2 p, float dt, float db){
  color+=.31*g(db-.135,.049)*(.72+sin(x*2.)*.3);
  return color;
 }
+// The skin hangs independently from the lid margin, particularly at the temple.
+float lateralFold(float x,float hood){
+ float resting=-4.7+1.65*S(-9.,1.,x)+3.55*S(-1.,11.5,x)
+               +.016*(x-2.)*(x-2.)*S(1.,-10.,x)-.16*cos(.59*x);
+ return mix(top(x)-4.,resting,hood);
+}
 void main(){
  vec2 p=(gl_FragCoord.xy-vec2(410.,310.))*(camera.x/820.)+camera.yz;
  float x=p.x,y=p.y;
@@ -163,6 +169,7 @@ void main(){
  color=mix(color,vec3(.788,.379,.353),moist*.74);
  color+=.19*lim*g(db+.34,.067)*(1.-shape.z);
  color=mix(color,vec3(.15,.082,.063),.91*g(dt+.02,.216)*lim);
+ float hood=skin.w*(1.-shape.z);
  // Tapered lashes grow from the lid rim. They move as each eyelid closes.
  if(abs(x)<15.&&abs(edge)<5.){
    for(int k=0;k<2;k++){
@@ -177,8 +184,16 @@ void main(){
        float root=(h+.83*seed)*pitch;
        float start=mix(top(root),bottom(root)+.52,row);
        float length=(.97+2.04*seed)*(1.+root*.027)*mix(1.,.53,row)*S(14.3,11.,abs(root));
-       length*=1.-.48*skin.w*(1.-row)*g(root-9.,5.6);
-       float u=(y-start)/(length*dir+.0001);
+       float direction=dir;
+       if(camera.w>.5 && k==0){
+         // The fold presses the outer lashes down. Only their tips project past it.
+         float lip=lateralFold(root,hood);
+         float contact=S(-.98,.35,lip-start)*S(-12.,-5.,root);
+         start+=max(0.,lip-start-.15)*contact;
+         direction=mix(dir,.38+.22*seed,contact);
+         length*=1.-(.19+.38*S(8.,13.,root))*contact;
+       }else length*=1.-.48*skin.w*(1.-row)*g(root-9.,5.6);
+       float u=(y-start)/(length*direction+.0001);
        if(u<0.||u>1.)continue;
        float position=root+u*length*(root*.026+.16+hash(vec2(h,4.))*.31-.21)+.58*u*u;
        float lash=g(x-position,(wid+.018*seed)*(1.-.7*u)+.39*aa);
@@ -189,19 +204,28 @@ void main(){
  }
  // The loose fold sits in front of the lashes and is fullest on the outer lid.
  // Its shadow and texture travel with the skin as the fold is lifted.
- float hood=skin.w*(1.-shape.z);
  if(hood>.001){
    float span=S(-13.,-6.,x)*S(14.8,11.8,x);
    float rim=t-3.6+hood*(2.92+1.35*g(x-7.,5.7)+.12*cos(x*.68));
+   if(camera.w>.5){
+     span=S(-13.,-7.,x)*S(18.8,13.3,x);
+     rim=lateralFold(x,hood);
+   }
    float d=rim-y;
-   float weight=span*S(.03,.63,hood)*S(1.1,3.6,y-brow(x));
+   float weight=span*S(.03,camera.w>.5?.39:.63,hood)*S(1.1,3.6,y-brow(x));
    vec2 uv=vec2(x,d);
    vec3 fold=complexion(detail.z)*(.82+.11*g(d-1.76,1.49)-.27*g(d,.58));
    fold*=1.-.075*g(d-2.83-.21*cos(.52*x),.23);
+   if(camera.w>.5){
+     float roll=hood*S(-7.,5.,x);
+     float crease=d-4.05-.62*sin(.31*x-1.3);
+     fold*=1.+roll*(.085*g(d-2.25,1.32)-.18*g(d-.27,.65)-.115*g(crease,.48));
+   }
    fold+=vec3(.038,.052,.052)*fb(uv*1.07)+.035*fb(uv*2.37)+.052*fb(uv*6.3);
    fold+=vec3(.045,-.004,-.02)*fb(uv*.4);
    color*=1.-weight*(.42*g(d+.10,.25)+.18*g(d+.29,.64));
-   color=mix(color,fold,weight*S(-.06,.12,d)*S(4.5+1.6*hood,1.6+2.42*hood*hood,d));
+   float fullness=camera.w*hood*S(-8.,6.,x);
+   color=mix(color,fold,weight*S(-.06,.12,d)*S(4.5+1.6*hood+2.*fullness,1.6+2.42*hood*hood+1.28*fullness,d));
  }
  frag=vec4(clamp(color,0.,1.),1.);
 }

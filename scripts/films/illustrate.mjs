@@ -109,7 +109,8 @@ function set(film, times, time, poster = false) {
   if (a === 'fold') {
     if (id === 'upper') {
       // Lift the overhanging skin without moving the actual lash line.
-      hood = 1 - step(0.26, 0.47) + step(0.79, 0.97);
+      // Show the resting fold throughout the description, then reveal the lashes.
+      hood = 1 - step(0.665, 0.89);
       fold = 0.12 + 0.88 * hood;
       top = 3.65;
     } else {
@@ -301,7 +302,7 @@ function set(film, times, time, poster = false) {
     width,
     x,
     y,
-    0,
+    id === 'upper' && (a === 'intro' || a === 'fold') ? 1 : 0,
     top,
     bottom,
     blink,
@@ -1821,8 +1822,8 @@ function illustrate() {
   if (a === 'exam') halo(-1 + 7 * sin(t * 0.74), bottom(-1 + 7 * sin(t * 0.74)) - 0.3, 1.05);
   if (a === 'fold') {
     if (id === 'upper') {
-      const y = top(6.9) - 3.6 + 4.28 * params[19];
-      arrow(6.9, y - 4.35, 6.9, y - 0.25);
+      const y = mix(top(8.5) - 4, -0.06, params[19]);
+      arrow(8.5, y - 4.7, 8.5, y - 0.55);
     } else arrow(6.9, -4.78, 6.9, -8.28);
   }
   if (a === 'low') arrow(0, top(0) - 4.2, 0, top(0) - 0.22);
