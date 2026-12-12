@@ -5,7 +5,7 @@ uniform vec4 camera;  // width in model units, camera centre xy, time
 uniform vec4 shape;   // top, bottom, blink, fold
 uniform vec4 detail;  // bags, brow displacement, complexion, iris
 uniform vec4 gaze;    // gaze x/y, lash direction, outer closure
-uniform vec4 skin;    // upper swelling, lower swelling, motion, stretch
+uniform vec4 skin;    // upper swelling, lower swelling, corner height, skin overhang
 out vec4 frag;
 float sat(float x){return clamp(x,0.,1.);}
 float S(float a,float b,float x){return smoothstep(0.,1.,(x-a)/(b-a));}
@@ -23,13 +23,16 @@ float N(vec2 p){return noise(p)-.5;}
 float fb(vec2 p){return N(p)+.47*N(p*2.117)+.24*N(p*4.07)+.12*N(p*9.1);}
 float top(float x){
  float m=clamp(x/14.0,-1.,1.),arc=pow(max(.0,1.-m*m),.76);
- return mix(-shape.x*(1.-.11*m),2.85,shape.z)*arc-.67*m;
+ return mix(-shape.x*(1.-.11*m),2.85,shape.z)*arc-.67*m+skin.z*1.24*m*m;
 }
 float bottom(float x){
  float m=clamp(x/14.,-1.,1.);
- return mix(shape.y,2.85,shape.z)*pow(max(0.,1.-m*m),.84)-.67*m;
+ return mix(shape.y,2.85,shape.z)*pow(max(0.,1.-m*m),.84)-.67*m+skin.z*1.24*m*m;
 }
-float brow(float x){return -13.4+detail.y+.025*(x-4.)*(x-4.)+1.2*S(10.,17.,x);}
+float brow(float x){
+ float medial=skin.w*detail.y*S(1.,-11.,x);
+ return -13.4+detail.y-.82*medial+.025*(x-4.)*(x-4.)+1.2*S(10.,17.,x);
+}
 float profile(vec2 p){
  float x=p.x,y=p.y;
  float a=top(x)-y, b=y-bottom(x), f=shape.w;
@@ -174,6 +177,7 @@ void main(){
        float root=(h+.83*seed)*pitch;
        float start=mix(top(root),bottom(root)+.52,row);
        float length=(.97+2.04*seed)*(1.+root*.027)*mix(1.,.53,row)*S(14.3,11.,abs(root));
+       length*=1.-.48*skin.w*(1.-row)*g(root-9.,5.6);
        float u=(y-start)/(length*dir+.0001);
        if(u<0.||u>1.)continue;
        float position=root+u*length*(root*.026+.16+hash(vec2(h,4.))*.31-.21)+.58*u*u;
@@ -182,6 +186,22 @@ void main(){
      }
      color=mix(color,vec3(.13,.071,.061),strand*(row>.5?.51:.81));
    }
+ }
+ // The loose fold sits in front of the lashes and is fullest on the outer lid.
+ // Its shadow and texture travel with the skin as the fold is lifted.
+ float hood=skin.w*(1.-shape.z);
+ if(hood>.001){
+   float span=S(-13.,-6.,x)*S(14.8,11.8,x);
+   float rim=t-3.6+hood*(2.92+1.35*g(x-7.,5.7)+.12*cos(x*.68));
+   float d=rim-y;
+   float weight=span*S(.03,.63,hood)*S(1.1,3.6,y-brow(x));
+   vec2 uv=vec2(x,d);
+   vec3 fold=complexion(detail.z)*(.82+.11*g(d-1.76,1.49)-.27*g(d,.58));
+   fold*=1.-.075*g(d-2.83-.21*cos(.52*x),.23);
+   fold+=vec3(.038,.052,.052)*fb(uv*1.07)+.035*fb(uv*2.37)+.052*fb(uv*6.3);
+   fold+=vec3(.045,-.004,-.02)*fb(uv*.4);
+   color*=1.-weight*(.42*g(d+.10,.25)+.18*g(d+.29,.64));
+   color=mix(color,fold,weight*S(-.06,.12,d)*S(4.5+1.6*hood,1.6+2.42*hood*hood,d));
  }
  frag=vec4(clamp(color,0.,1.),1.);
 }

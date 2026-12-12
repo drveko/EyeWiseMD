@@ -2438,7 +2438,30 @@ button:disabled:hover {
   border-radius:1rem;
   display:block;
 }
-.anatomy-link h3 { margin:1rem 0 .3rem; }
+.anatomy-link h3 {
+  margin:1rem 0 .25rem;
+  font-size:clamp(1.5rem,2.3vw,2.1rem);
+  overflow-wrap:anywhere;
+}
+.anatomy-link strong {
+  display:block;
+  font-size:1.05rem;
+  font-weight:600;
+  line-height:1.35;
+  margin-bottom:.55rem;
+  text-wrap:balance;
+}
+@media(min-width:791px) {
+  .anatomy-options article {
+    display:grid;
+    grid-row:span 2;
+    grid-template-rows:subgrid;
+    row-gap:0;
+  }
+  .anatomy-options { row-gap:0; }
+  .anatomy-link { display:flex; flex-direction:column; }
+  .anatomy-link span { margin-top:auto; }
+}
 .planning-copy {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:2.8rem}
 .planning article p,.planning-copy p {margin:.8rem 0 1rem}
 .planning details {padding:1rem 0;border-top:1px solid var(--line)}

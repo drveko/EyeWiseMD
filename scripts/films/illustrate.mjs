@@ -46,6 +46,7 @@ function set(film, times, time, poster = false) {
   let top = 5.13,
     bottom = 4.35,
     fold = 0.28,
+    hood = 0,
     brow = 0,
     bags = 0.27,
     drop = 0,
@@ -101,20 +102,36 @@ function set(film, times, time, poster = false) {
   }
   if (id === 'ectropion') bottom = 6.57;
   if (inList('weight', 'closure')) blink *= 0.46;
+  if (id === 'upper' && ['fold', 'low', 'lowbrow'].includes(a)) {
+    // Hold the gaze steady so patients can compare the margin with the pupil.
+    blink = look = gaze = 0;
+  }
   if (a === 'fold') {
-    fold = (id === 'upper' ? 1.51 : 0.97) - (id === 'upper' ? 1.49 : 0.95) * wave(0.19, 0.94);
-    top = lowid ? 1.24 : 5.05;
+    if (id === 'upper') {
+      // Lift the overhanging skin without moving the actual lash line.
+      hood = 1 - step(0.26, 0.47) + step(0.79, 0.97);
+      fold = 0.12 + 0.88 * hood;
+      top = 3.65;
+    } else {
+      fold = 0.97 - 0.95 * wave(0.19, 0.94);
+      top = lowid ? 1.24 : 5.05;
+    }
   }
   if (a === 'low') {
-    top = 1.3;
-    fold = 0.9 - 0.84 * wave(0.15, 0.87);
+    // Keep the upper margin across the pupil even after the fold lifts.
+    top = 0.05;
+    fold = 0.98 - 0.92 * (step(0.55, 0.75) - step(0.87, 0.99));
   }
   if (a === 'lowbrow') {
-    width = 44;
-    y = -2;
-    top = 5.2;
-    fold = 0.97 - 0.71 * wave(0.17, 0.91);
-    brow = 3.24 - 3.31 * wave(0.17, 0.91);
+    if (id !== 'upper') {
+      width = 44;
+      y = -2;
+    }
+    const lowered = id === 'upper' ? 1 - step(0.26, 0.5) + step(0.76, 0.97) : 1 - wave(0.17, 0.91);
+    top = id === 'upper' ? 3.65 : 5.2;
+    fold = 0.26 + 0.71 * lowered;
+    brow = (id === 'upper' ? 4.25 : 3.31) * lowered - 0.07;
+    if (id === 'upper') hood = 0.63 * lowered;
   }
   if (a === 'measure') {
     gaze = 2.89 * cos(p * tau);
@@ -122,7 +139,11 @@ function set(film, times, time, poster = false) {
     look = 0;
   }
   if (a === 'blink') blink = wave(0.19, 0.56) + wave(0.67, 0.99);
-  if (a === 'intro' && id === 'upper') fold = 1.48;
+  if (a === 'intro' && id === 'upper') {
+    fold = 1;
+    hood = 1;
+    top = 3.65;
+  }
   if (a === 'support') {
     bottom += 2.01 * wave(0.2, 0.78);
     blink = 0;
@@ -295,8 +316,8 @@ function set(film, times, time, poster = false) {
     drop,
     upper,
     lower,
-    0,
-    0,
+    a === 'low' ? 1 : 0,
+    hood,
   ];
   return params;
 }
@@ -1798,9 +1819,19 @@ function illustrate() {
     );
   }
   if (a === 'exam') halo(-1 + 7 * sin(t * 0.74), bottom(-1 + 7 * sin(t * 0.74)) - 0.3, 1.05);
-  if (a === 'fold') arrow(6.9, -4.78, 6.9, -8.28);
-  if (a === 'low') halo(0.23, top(0), 1.08);
-  if (a === 'lowbrow') arrow(2, -7.65, 2, -11.84);
+  if (a === 'fold') {
+    if (id === 'upper') {
+      const y = top(6.9) - 3.6 + 4.28 * params[19];
+      arrow(6.9, y - 4.35, 6.9, y - 0.25);
+    } else arrow(6.9, -4.78, 6.9, -8.28);
+  }
+  if (a === 'low') arrow(0, top(0) - 4.2, 0, top(0) - 0.22);
+  if (a === 'lowbrow') {
+    if (id === 'upper') {
+      const y = -13.4 + params[9];
+      arrow(2, y - 2.5 - 1.9 * clamp(params[9] / 4.18), 2, y - 0.3);
+    } else arrow(2, -7.65, 2, -11.84);
+  }
   if (a === 'support') arrow(3, 4, 3, 7.4);
   if (a === 'heal' && inList('upper', 'levator', 'weight', 'retraction', 'brow')) {
     const fn = id === 'brow' ? (x) => -14 + 0.024 * (x - 4) ** 2 : (x) => top(x) - 2.49;

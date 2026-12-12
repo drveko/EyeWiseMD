@@ -68,6 +68,19 @@ test('Surgery Theater shows matched patient animations outside the Vimeo notice'
 test('Blepharoplasty planning links to the matching scenes and discloses evidence limits', async () => {
   const page = await html('conditions/blepharoplasty');
   const upper = films.find((f) => f.id === 'upper');
+  for (const [key, term, meaning] of [
+    ['fold', 'Dermatochalasis', 'Extra upper eyelid skin'],
+    ['low', 'Ptosis', 'Low upper eyelid or lash line'],
+    ['lowbrow', 'Brow ptosis', 'Low eyebrow'],
+  ]) {
+    const chapter = upper.actions.indexOf(key);
+    assert.deepEqual(upper.scenes[chapter].slice(0, 2), [term, meaning]);
+    const card = page.split('data-planning-chapter="' + chapter + '"')[1].split('</a>')[0];
+    const image = 'assets/films/upper-' + key + '.jpg';
+    assert.ok(card.includes('src="/' + image + '"'));
+    assert.ok((await stat(at(image))).size > 1000);
+    assert.ok(card.includes('<h3>' + term + '</h3><strong>' + meaning + '</strong>'));
+  }
   for (const key of ['fold', 'low', 'lowbrow', 'skinplan']) {
     const index = upper.actions.indexOf(key);
     assert.ok(index >= 0 && page.includes('data-planning-chapter="' + index + '"'));

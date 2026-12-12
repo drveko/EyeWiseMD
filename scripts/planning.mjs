@@ -5,35 +5,34 @@ const upper = films.find((f) => f.id === 'upper');
 const examples = [
   [
     'fold',
-    'Extra skin',
-    'A fold near the lashes with the lid edge above the pupil',
-    'A fold can hang over the lashes even when the lid edge sits at a healthy height. The surgeon checks how much skin is needed for a comfortable blink.',
+    'A fold of upper eyelid skin covers the outer lashes while the pupil stays clear.',
+    'The fold hangs over the lashes. Watch it lift away and notice that the eyelid edge stays above the pupil.',
   ],
   [
     'low',
-    'A low lid edge',
-    'The upper lid edge covers part of the pupil',
-    'If the edge stays low when the fold is lifted, the lifting mechanism may need attention. Removing skin alone does not repair ptosis.',
+    'The upper lash line crosses the middle of the pupil.',
+    'Here the eyelid edge covers part of the pupil even when the skin fold lifts. Removing extra skin alone does not correct ptosis.',
   ],
   [
     'lowbrow',
-    'A low brow',
-    'The brow rests closer to the upper eyelid',
-    'The brow can push tissue toward the lashes. Checking it with the forehead relaxed can change the plan, especially when one side sits lower.',
+    'The eyebrow sits close to the lashes with little space above the upper eyelid.',
+    'A low eyebrow can push skin toward the lashes. Watch how the skin moves as the brow lifts while the eyelid edge stays in place.',
   ],
 ];
 
 export const blephPlanning = `<section class="container planning" id="planning" aria-labelledby="planning-title">
  <p class="eyebrow">Planning upper eyelid surgery</p>
  <h2 id="planning-title">What makes an eyelid feel heavy?</h2>
- <p class="lead">The same concern can come from the skin, the lid edge, the brow or a combination. Even your left and right eyelids may need different plans.</p>
+ <p class="lead">Compare the skin fold, the upper lash line and the eyebrow. More than one can contribute to heaviness, and each eye may need a different plan.</p>
  <div class="anatomy-options">${examples
-   .map(([key, title, alt, body]) => {
+   .map(([key, alt, body]) => {
      const chapter = upper.actions.indexOf(key);
      if (chapter < 0) throw Error('No matching anatomy chapter');
+     const [title, meaning] = upper.scenes[chapter];
      return `<article><a class="anatomy-link" href="#film-upper" data-planning-chapter="${chapter}">
     <img loading="lazy" width="810" height="594" src="/assets/films/upper-${key}.jpg" alt="${esc(alt)}">
-    <h3>${esc(title)}</h3><span>▶ Play this chapter</span></a>
+    <h3>${esc(title)}</h3><strong>${esc(meaning)}</strong>
+    <span>▶ Play this chapter</span></a>
     <p>${esc(body)}</p></article>`;
    })
    .join('')}</div>
@@ -58,6 +57,7 @@ export const blephPlanning = `<section class="container planning" id="planning" 
  </div>
  <details class="planning-sources"><summary>Sources on treatment and training</summary>
    <ul>
+    <li><a href="https://www.asoprs.org/assets/docs/1%20-%20FINAL%20ASOPRS%20White%20Paper%20January%202015.pdf">ASOPRS guide to excess skin, eyelid ptosis and brow ptosis (PDF)</a></li>
     <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5330792/">Clinical review of upper eyelid surgery and planning</a></li>
     <li><a href="https://www.asoprs.org/why-choose-an-asoprs-surgeon">ASOPRS overview of specialty training</a></li>
     <li><a href="https://providers.ziplyft.com/physician-faqs/">Ziplyft physician FAQ from the manufacturer</a></li>
