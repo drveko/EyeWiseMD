@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 756 500" width="756" height="500">
+<defs>
+<linearGradient id="paper" x2=".45" y2="1"><stop stop-color="#e2f1ec"/><stop offset="1" stop-color="#9bccc8"/></linearGradient>
+<radialGradient id="lid" cy=".8"><stop stop-color="#bc7563"/><stop offset=".5" stop-color="#f2bca0"/><stop offset="1" stop-color="#ffddbc"/></radialGradient>
+</defs>
+<rect width="756" height="500" fill="url(#paper)"/>
+<path d="M-25 330Q106 240 90 145T144-12H766V500H-25Z" fill="#f6ceaa"/>
+<path d="M598-15Q647 11 689 128T775 301V-15Z" fill="#344553"/>
+<path d="M723 246Q695 72 646 28" fill="none" stroke="#7d5f56" stroke-width="3"/>
+<path d="M171 218Q366 36 607 200Q354 402 171 218" fill="url(#lid)"/>
+<g stroke="#3c3d40" fill="none" stroke-linecap="round">
+<path d="M175 162Q339 15 569 121Q349 64 175 162Z" fill="#4b3b38"/>
+<path d="M193 203Q353 72 563 180" stroke="#a46858" stroke-width="4"/>
+<path d="M158 202Q350 385 596 207Q363 410 158 202" fill="#2b383e"/>
+<path stroke-width="5" d="M202 242q-17 7-32 2m58 14q-17 12-34 7m58 5q-14 14-28 10m54 0q-11 15-30 14m57-7q-7 18-24 17m54-12q-4 13-14 19m44-18-2 17m34-18 2 14m33-19 6 13m24-20 11 14m16-23 17 15m14-27 19 8m5-23 23 6"/>
+<path d="M84 418Q301 252 535 345T826 281L803 522H-48L-20 401Z" fill="#f6fbf6" stroke="#70aba9" stroke-width="3"/>
+<path d="M115 461Q298 309 535 389T799 338" stroke="#90bbb7" stroke-width="4" stroke-dasharray="9 12"/>
+</g>
+<path d="M222 291C219 311 199 325 199 341a23 23 0 0 0 46 0c0-16-20-31-23-50Z" fill="#339aab"/>
+<path d="M210 338q-1 9 8 14" fill="none" stroke="#dffaf8" stroke-width="5" stroke-linecap="round"/>
+</svg>

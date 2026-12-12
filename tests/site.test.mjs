@@ -134,14 +134,45 @@ async function targetFile(pathname) {
   return info.isDirectory() ? resolve(candidate, 'index.html') : candidate;
 }
 
-test('built site includes all ten intended condition routes', async () => {
+test('The mockup header uses the original eye and wordmark while the footer keeps the supplied logo', async () => {
+  for (const file of await htmlFiles()) {
+    const page = await readFile(file, 'utf8');
+    const header = page.split('</header>')[0];
+    assert.match(header, /<a class="brand" href="\/"[^>]*><img src="\/assets\/mark\.svg"[^>]*><span class="brand-name">Eye<span>Wise<\/span>MD<\/span>/, file);
+    assert.match(page.split('<footer')[1], /class="brand-full"[^>]*><img src="\/assets\/eyewisemd-600\.webp"/, file);
+  }
+});
+
+test('built site includes all thirteen intended condition routes', async () => {
   for (const slug of [
     'dry-eye', 'thyroid-eye-disease', 'ptosis', 'blepharoplasty', 'eyelid-lesions',
     'botox', 'aion', 'neuro-ophthalmology', 'eyelid-malposition', 'tearing-lacrimal',
+    'sleep-apnea', 'floppy-eyelid-syndrome', 'glaucoma',
   ]) {
     const html = await readFile(resolve(distRoot, 'conditions', slug, 'index.html'), 'utf8');
     assert.match(html, /<h1\b/i, `${slug} needs a page heading`);
     assert.match(html, /<main\b/i, `${slug} needs its main content landmark`);
+  }
+});
+
+test('sleep and eye guides connect symptoms, examination and care without collecting data', async () => {
+  const trio = ['floppy-eyelid-syndrome', 'sleep-apnea', 'glaucoma'];
+  const read = async (path) => readFile(resolve(distRoot, path, 'index.html'), 'utf8');
+  const home = (await read('.')).split('<main')[1].split('</main>')[0];
+  for (const topic of trio) {
+    const page = (await read('conditions/' + topic)).split('<main')[1].split('</main>')[0];
+    assert.ok(home.includes('href="/conditions/' + topic + '/"'));
+    for (const other of trio.filter(s => s !== topic)) {
+      assert.ok(page.includes('href="/articles/understanding-' + other + '/"'));
+    }
+    if (topic === 'floppy-eyelid-syndrome') assert.match(page, /id="film-floppy"/);
+    const article = await read('articles/understanding-' + topic);
+    assert.match(article, /obstructive sleep apnea/i);
+    assert.match(article, /emergency/i);
+  }
+  const lid = await read('articles/understanding-ptosis');
+  for (const term of ['congenital ptosis', 'levator aponeurosis', 'fatty infiltration', 'corneal procedure', 'prostaglandin analogs']) {
+    assert.ok(lid.toLowerCase().includes(term));
   }
 });
 

@@ -1,0 +1,143 @@
+[
+  {
+    "id": "skin",
+    "topic": "blepharoplasty",
+    "title": "Why is skin resting on my eyelashes?",
+    "answer": "An extra fold of upper eyelid skin can hang over the lashes, especially at the outer corner. Doctors call this dermatochalasis. A heavy fold can also push the lid edge down. During an exam, the surgeon can support the fold and check where the lashes sit.",
+    "ask": "How much of the droop comes from the weight of the skin?",
+    "film": "upper"
+  },
+  {
+    "id": "morning",
+    "topic": "floppy-eyelid-syndrome",
+    "title": "Why do I wake up with a sore, sticky eye?",
+    "answer": "One possibility is floppy eyelid syndrome. A loose lid can flip outward during sleep. Friction against the pillow can inflame the exposed lining. You might notice mucus or a wet pillowcase. Tell your clinician which side you sleep on. Seek emergency care for severe pain or sudden vision loss.",
+    "ask": "Could my lid be turning outward while I sleep?",
+    "film": "floppy"
+  },
+  {
+    "id": "tears",
+    "topic": "tearing-lacrimal",
+    "title": "Can my eyes be dry if tears run down my cheeks?",
+    "answer": "Yes. An irritated, dry surface can trigger a rush of tears. Tears can also spill over if a lid sits away from the eye or if the drainage pathway is narrow or blocked. An exam can check both the surface and the drainage system.",
+    "ask": "Are my eyes making extra tears, or are the tears draining slowly?",
+    "film": "dcr",
+    "source": "https://www.mayoclinic.org/symptoms/watery-eyes/basics/causes/sym-20050821",
+    "label": "Mayo Clinic on watery eyes"
+  },
+  {
+    "id": "margin",
+    "topic": "ptosis",
+    "title": "What does a low lash line tell my surgeon?",
+    "answer": "If the upper lid edge sits low, you may have ptosis. Your surgeon can check how far the lid moves while holding the brow still and see where the edge sits when extra skin is supported. Skin, brow position and the lifting muscle can all play a role.",
+    "ask": "How well does my lifting muscle work on each side?",
+    "film": "upper"
+  },
+  {
+    "id": "brow",
+    "topic": "ptosis",
+    "title": "Can a low eyebrow pull my eyelid down too?",
+    "answer": "Yes. A low eyebrow, called brow ptosis, can push tissue toward the lashes. Supporting the brow may let the lid edge rise a little. If the edge remains low, the surgeon checks for other causes of ptosis too.",
+    "ask": "What changes when you support my eyebrow?",
+    "film": "upper"
+  },
+  {
+    "id": "planning",
+    "topic": "blepharoplasty",
+    "title": "What should I ask an eyelid surgeon before a blepharoplasty?",
+    "answer": "Ask how the surgeon checks your brow, eyelid height, blink and eye surface. An oculoplastic surgeon has additional training in eyelid surgery. Explain any dryness or past eye operations and ask how those details affect the plan for each eye.",
+    "ask": "How will you protect my ability to blink and close each eye comfortably?",
+    "film": "upper"
+  },
+  {
+    "id": "tool",
+    "topic": "blepharoplasty",
+    "title": "Is Ziplyft an option for every heavy eyelid?",
+    "answer": "Ziplyft removes excess upper eyelid skin. If the brow or the muscle that lifts the lid contributes to the droop, removing skin alone may leave part of the problem untreated. A small preliminary study excluded patients with ptosis. Ask which part of your anatomy each proposed step would address.",
+    "ask": "What could skin removal alone change, and what might it leave unchanged?",
+    "film": "upper",
+    "source": "https://www.medrxiv.org/content/10.64898/2026.10.02.26364300v1.full",
+    "label": "Ziplyft pilot study · preprint"
+  },
+  {
+    "id": "lump",
+    "topic": "eyelid-lesions",
+    "title": "When should I have an eyelid bump checked?",
+    "answer": "Arrange a prompt exam if a spot grows, bleeds, fails to heal or leaves a gap in the lashes. An older photo may help show how it has changed. Sometimes a clinician needs a small tissue sample, called a biopsy, to identify it.",
+    "ask": "Would you recommend watching this spot or taking a biopsy?",
+    "film": "lesion"
+  },
+  {
+    "id": "thyroid",
+    "topic": "thyroid-eye-disease",
+    "title": "Why does my doctor check color vision in thyroid eye disease?",
+    "answer": "Swelling behind the eye can crowd the optic nerve. Colors that suddenly look faded or a new drop in vision can signal a threat to sight. Seek emergency eye care right away if either happens, even if your next appointment is soon.",
+    "ask": "How do you check whether my optic nerve is affected?",
+    "film": "orbit",
+    "source": "https://eyewiki.org/Thyroid_Ophthalmopathy",
+    "label": "EyeWiki on thyroid eye disease"
+  },
+  {
+    "id": "lashes",
+    "topic": "eyelid-malposition",
+    "title": "Why does it feel like my lashes scratch when I blink?",
+    "answer": "When the eyelid rolls inward, the lashes can rub the cornea, the clear front of the eye. This is called entropion. Get the eye examined promptly because rubbing can damage the surface. Severe pain or a sudden change in vision needs emergency care.",
+    "ask": "Is my whole lid turning inward, or are individual lashes pointing the wrong way?",
+    "film": "entropion"
+  },
+  {
+    "id": "screens",
+    "topic": "dry-eye",
+    "title": "Why do my eyes feel gritty after screen time?",
+    "answer": "Long stretches of screen use can make dry eye symptoms more noticeable. Try taking regular breaks and blinking fully. Note when the discomfort starts and whether it improves when you step away. Bring that pattern to your eye exam.",
+    "ask": "What could be making my eyes uncomfortable during near work?"
+  },
+  {
+    "id": "apnea",
+    "topic": "sleep-apnea",
+    "title": "Why would my eye doctor ask about snoring?",
+    "answer": "Floppy eyelid syndrome and glaucoma are both associated with obstructive sleep apnea. An eye exam cannot diagnose a sleep disorder. Mention loud snoring, pauses in breathing during sleep or daytime sleepiness to your primary care clinician.",
+    "ask": "Should I ask my primary care clinician about a sleep evaluation?",
+    "source": "https://www.nature.com/articles/s41433-023-02471-6",
+    "label": "Sleep apnea and glaucoma review"
+  },
+  {
+    "id": "pressure",
+    "topic": "glaucoma",
+    "title": "Can I have glaucoma if I still see clearly?",
+    "answer": "Yes. The most common type often has no early symptoms. Slow changes in side vision can be hard to notice. A dilated exam lets your clinician look at the optic nerve. Your doctor may also measure eye pressure and test your visual field.",
+    "ask": "How often should my optic nerves and visual fields be checked?"
+  },
+  {
+    "id": "drops",
+    "topic": "ptosis",
+    "title": "Could glaucoma drops change how my eyelids look?",
+    "answer": "Some drops in the prostaglandin family are linked to changes around the eye, including a deeper crease or a drooping upper eyelid. Bring the bottle and the date you noticed the change. Keep using prescribed drops unless your clinician advises a change.",
+    "ask": "Could my medication be contributing to this change around my eye?"
+  },
+  {
+    "id": "spasms",
+    "topic": "botox",
+    "title": "Why might someone get Botox for involuntary eyelid squeezing?",
+    "answer": "In a condition called blepharospasm, muscles around the eyes can squeeze the lids shut without warning. A specialist may offer botulinum toxin injections to temporarily reduce the squeezing. An exam helps distinguish this from an occasional eyelid twitch.",
+    "ask": "What kind of spasm do I have, and what are the benefits and risks of treatment?"
+  },
+  {
+    "id": "double",
+    "topic": "neuro-ophthalmology",
+    "title": "Can sudden double vision wait for a routine visit?",
+    "answer": "Get urgent medical assessment right away for sudden double vision. Call emergency services if it comes with a severe headache, weakness, trouble speaking, a newly enlarged pupil or a head injury. Do not drive yourself.",
+    "ask": "After urgent assessment, what follow-up do I need for double vision?",
+    "source": "https://www.nhs.uk/symptoms/double-vision/",
+    "label": "NHS guidance on double vision"
+  },
+  {
+    "id": "shadow",
+    "topic": "aion",
+    "title": "Is a sudden painless shadow in one eye urgent?",
+    "answer": "Yes. Seek emergency care immediately for sudden vision loss, even if the eye feels fine. A loss of blood flow to the front of the optic nerve is one possible cause, called AION. Other urgent conditions can look similar. Do not wait for a scheduled visit.",
+    "ask": "After emergency evaluation, what do we know about the cause of my vision loss?",
+    "source": "https://www.nanosweb.org/patient-brochures/",
+    "label": "NANOS patient guidance"
+  }
+]

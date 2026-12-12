@@ -1,9 +1,13 @@
 # Asset and content provenance
 
-Updated December 11, 2026.
+Updated December 12, 2026.
+
+- The owner supplied the two photographs in the interactive comparison and confirmed authorization for public use on EyeWiseMD. The two WebP assets contain only the eye regions without original metadata. The originals and permission paperwork belong outside the repository. Do not attribute a procedure, date, or surgeon without confirmation. The four surgical illustrations are separate model renderings.
 
 - `public/assets/eyewisemd-brand.png`: exact owner-supplied EyeWiseMD logo, copied without redrawing or alteration. Navy/teal wordmark, original eye graphic, and “See Better. • Live Better.” tagline.
 - `public/assets/dr-bryan-vekovius.jpg`: unedited physician portrait from https://www.drveko.com/wp-content/uploads/2025/08/slice-1drveko_40.jpg, identified on https://www.drveko.com/about/. The owner authorized using his practice website's material.
+- `public/assets/art/*.webp` contains an AI-generated landscape and ten AI-generated watercolor illustrations. They are conceptual artwork and do not document individual conditions, surgical outcomes or patients. The landscape is also used behind the viewing notice. The original logo remains intact on About and in social metadata. `mark.svg` is a compact navigation symbol for comparison.
+- Locally hosted DM Sans and Newsreader variable fonts were obtained from Fontsource. Their SIL Open Font Licenses accompany the WOFF2 files in `public/assets/fonts/`.
 - `public/assets/topics/*.svg`: original repository-native conceptual topic illustrations using the existing EyeWiseMD visual language. They do not depict real patients or diagnose conditions. See their directory README.
 - Practice biography, fellowship context, address, telephone, and service links were checked against https://www.drveko.com/about/, https://www.drveko.com/contact/, https://www.drveko.com/eye-surgery/, and https://www.drveko.com/surgery-instructions-forms/. Board certification and fellowship wording were also supplied directly by the owner. Historical procedure counts and promotional superiority claims were omitted.
 - At the practice owner’s direction, Surgery Theater embeds the five existing Vimeo players from https://www.drveko.com/surgeries-videos/. The procedure headings were matched to the player IDs, account attribution and running times on December 11, 2026. The original credits remain in the source videos. The practice library includes American Academy of Ophthalmology branding. The videos are presented as patient education without claiming Dr. Vekovius personally performed or narrated the procedures. There are no local copies of video files or still frames.

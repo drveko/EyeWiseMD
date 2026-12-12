@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 756 500" width="756" height="500">
+<defs>
+<radialGradient id="retina" cx=".43" cy=".49"><stop stop-color="#f7be84"/><stop offset=".72" stop-color="#d27b59"/><stop offset="1" stop-color="#954338"/></radialGradient>
+<radialGradient id="disc"><stop offset=".4" stop-color="#ffefc5"/><stop offset="1" stop-color="#f9b483"/></radialGradient>
+<clipPath id="circle"><circle cx="378" cy="250" r="210"/></clipPath>
+</defs>
+<rect width="756" height="500" fill="#123d51"/>
+<g stroke="#77b4ac" fill="none" opacity=".6"><circle cx="378" cy="250" r="227"/><circle cx="378" cy="250" r="270"/><circle cx="378" cy="250" r="313" stroke-dasharray="3 8"/></g>
+<circle cx="378" cy="250" r="210" fill="url(#retina)"/>
+<ellipse cx="321" cy="250" rx="64" ry="71" fill="url(#disc)"/>
+<circle cx="490" cy="266" r="49" fill="#993f35" opacity=".32"/>
+<g clip-path="url(#circle)" stroke="#912f2b" fill="none" stroke-linecap="round">
+<path stroke-width="8" d="M307 262C277 168 354 122 435 133S553 139 623 116M317 252C283 352 381 389 448 374S580 334 609 374M304 229C279 187 219 219 135 163"/>
+<path stroke-width="5" stroke="#b54838" d="M326 264C283 132 411 127 485 155S540 164 568 156M329 247Q306 357 417 357T567 307M300 276Q240 276 155 382M305 208Q258 119 198 131"/>
+<path stroke-width="3" d="M376 137Q390 68 483 25M390 110l-12-87M269 203Q253 189 206 173M311 309Q256 337 235 418M350 354Q347 412 379 490M423 379Q479 427 570 403M493 361Q543 310 612 292M270 291Q232 278 168 280M464 135Q518 92 559 105M317 180Q329 121 281 85"/>
+</g>
+</svg>

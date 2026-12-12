@@ -1,0 +1,5 @@
+<svg viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="iris"><stop stop-color="#173d47"/><stop offset=".52" stop-color="#115c60"/><stop offset=".74" stop-color="#61b3a0"/><stop offset="1" stop-color="#126e6b"/></radialGradient></defs>
+<path d="M2 22Q31 -13 62 22Q32 57 2 22Z" stroke="#146e68" stroke-width="2.6"/>
+<circle cx="32" cy="22" r="14" fill="url(#iris)"/><circle cx="32" cy="22" r="9.8" stroke="#f3ce8a"/><circle cx="32" cy="22" r="6.7" fill="#082f40"/><circle cx="28" cy="18" r="2.4" fill="white"/>
+</svg>

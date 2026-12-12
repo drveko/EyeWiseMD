@@ -1,6 +1,7 @@
 """Generate the checked-in printable visit companions (optional ReportLab/pypdf tooling)."""
 from pathlib import Path
-import json, html, shutil
+import json, html, shutil, sys
+from datetime import date
 from reportlab.pdfgen import canvas
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import letter
@@ -19,10 +20,13 @@ collections=json.loads((ROOT/'content/collections.json').read_text(encoding='utf
 collections.insert(0,dict(slug='dry-eye', title='Dry eye', summary='Make a note of your symptoms, eye drops, and daily patterns before your eye appointment.', questions=['What may be causing my symptoms?', 'Are my eyelids or tear glands contributing?', 'Which options fit my situation?', 'When should I return, and which changes need urgent attention?'], urgent='Sudden vision loss, severe eye pain, new flashes, a sudden increase in floaters, or a curtain or shadow over vision need urgent eye care. Do not assume a sudden change is simply dry eye.', sources=[dict(title='National Eye Institute: Dry Eye',url='https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/dry-eye')]))
 labels={'dry-eye':'Dry eye','thyroid-eye-disease':'Thyroid eye disease','ptosis':'Ptosis','blepharoplasty':'Blepharoplasty','eyelid-lesions':'Eyelid lesions & cancers','botox':'Botox','aion':'AION','neuro-ophthalmology':'Neuro-ophthalmology','eyelid-malposition':'Eyelid position & reconstruction','tearing-lacrimal':'Tearing & tear drainage'}
 font_dir=Path('C:/Windows/Fonts')
+labels.update({'floppy-eyelid-syndrome':'Floppy eyelid syndrome','sleep-apnea':'Sleep apnea and your eyes','glaucoma':'Glaucoma'})
+selected=set(sys.argv[1:])
 pdfmetrics.registerFont(TTFont('Body',str(font_dir/'calibri.ttf')))
 pdfmetrics.registerFont(TTFont('Bold',str(font_dir/'calibrib.ttf')))
 INK=HexColor('#103b4c'); TEAL=HexColor('#176f64'); PALE=HexColor('#eff8f5'); MUTED=HexColor('#526b71'); LINE=HexColor('#c5d9d2')
 for item in collections:
+ if selected and item['slug'] not in selected: continue
  slug=item['slug']; url=f'https://eyewisemd.com/conditions/{slug}/'; output=DEST/f'{slug}-visit.pdf'
  c=canvas.Canvas(str(output),pagesize=letter,pageCompression=1)
  c.setTitle(f"EyeWiseMD — {labels[slug]} visit companion")
@@ -45,10 +49,10 @@ for item in collections:
  y=para(42,710,528,html.escape(labels[slug]),25,True)
  y=para(42,y-10,528,html.escape(item['summary']),11,color=MUTED)
  text(42,610,'VISIT COMPANION · CLINICAL REVIEW PENDING',9,True,TEAL)
- text(395,610,'December 11, 2026',9,color=MUTED)
+ text(395,610,date.fromisoformat(item.get('contentDate','2026-12-11')).strftime('%B %d, %Y'),9,color=MUTED)
  assert y>620,(slug,'title/summary too tall',y)
  text(42,580,'Bring the details',16,True); text(318,580,'Ask your clinician',16,True)
- left=checks(42,557,244,['When did the change start? Sudden or gradual?', 'One eye or both? Constant or intermittent?', 'How does it affect your vision or daily activities?', 'Bring your medication list and prior eye records.'])
+ left=checks(42,557,244,item.get('history',['When did the change start? Sudden or gradual?', 'One eye or both? Constant or intermittent?', 'How does it affect your vision or daily activities?', 'Bring your medication list and prior eye records.']))
  right=checks(318,557,252,item['questions'])
  assert min(left,right)>365,(slug,'checklist too tall',left,right)
  text(42,361,'My questions and next steps',11,True)
@@ -73,7 +77,8 @@ for item in collections:
  assert 'CLINICAL REVIEW PENDING' in reader.pages[0].extract_text()
  print(slug,'one-page PDF + QR ready')
 # Preserve the existing PDF URL and original handout landing page.
-shutil.copyfile(DEST/'dry-eye-visit.pdf',ROOT/'public/assets/dry-eye-visit-checklist.pdf')
+if not selected or 'dry-eye' in selected:
+ shutil.copyfile(DEST/'dry-eye-visit.pdf',ROOT/'public/assets/dry-eye-visit-checklist.pdf')
 """
 Regenerate with Python + reportlab + pypdf; these are build-time tools only.
 The website serves the checked-in PDFs and SVGs without Python at runtime.
