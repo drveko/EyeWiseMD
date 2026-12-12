@@ -498,3 +498,112 @@ for (const library of document.querySelectorAll('[data-films]')) {
   if (!showFilm(location.hash.slice(1), true)) showFilm(panels[0].id);
   window.addEventListener('hashchange', () => showFilm(location.hash.slice(1), true));
 }
+
+const answerLibrary = document.querySelector('[data-answers]');
+if (answerLibrary) {
+  const get = selector => answerLibrary.querySelector(selector);
+  const search = get('#question-search');
+  const topic = get('#question-topic');
+  const clips = get('#only-clips');
+  const results = get('[data-count]');
+  const jump = get('.ask-skip');
+  const list = get('.question-list');
+  const clearList = get('[data-empty]');
+  const answers = [...answerLibrary.querySelectorAll('.answer')];
+  const saved = new Map();
+  get('.answer-filter').hidden = planner.hidden = false;
+  const searchable = answers.map(item => {
+    const video = item.querySelector('video');
+    item.addEventListener('toggle', () => {
+      if (!item.open) video?.pause();
+    });
+    video?.addEventListener('play', () => {
+      for (const other of answerLibrary.querySelectorAll('video')) if (other !== video) other.pause();
+    });
+    const text = [item.dataset.subject, item.querySelector('summary').textContent,
+      item.querySelector('.answer-body > p').textContent, item.querySelector('.visit-prompt p').textContent];
+    return {item, video, words:terms(text.join(' ')).join(' ')};
+  });
+  function filterAnswers() {
+    const searchWords = terms(search.value);
+    let count = 0;
+    for (const {item, video, words} of searchable) {
+      item.hidden = !!((topic.value && item.dataset.subject !== topic.value) ||
+        (clips.checked && !video) || !searchWords.every(word => words.includes(word)));
+      if (item.hidden) video?.pause();
+      else count++;
+    }
+    results.textContent = count ? count + (count === 1 ? ' question' : ' questions') :
+      'No matches. Try a shorter word or clear the filters.';
+  }
+  function resetFilters() {
+    search.value = topic.value = '';
+    clips.checked = false;
+    filterAnswers();
+  }
+  function openLinkedAnswer() {
+    const item = document.getElementById(location.hash.slice(1));
+    if (!answers.includes(item)) return;
+    if (item.hidden) resetFilters();
+    item.open = true;
+    item.scrollIntoView({block:'start'});
+  }
+  for (const input of [search,topic,clips]) input.addEventListener('input',filterAnswers);
+  get('[data-clear]').addEventListener('click', () => {resetFilters(); search.focus();});
+  window.addEventListener('hashchange',openLinkedAnswer);
+  window.addEventListener('pageshow',filterAnswers);
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if (a && a.pathname === location.pathname && a.hash.startsWith('#answer-') && a.hash === location.hash)
+      openLinkedAnswer();
+  });
+  filterAnswers();
+  openLinkedAnswer();
+
+  function updateList() {
+    jump.hidden = clearList.hidden = !saved.size;
+    jump.textContent = 'My visit list (' + saved.size + ') ↓';
+    get('[data-list-note]').textContent = saved.size
+      ? 'Uncheck a question to remove it. Reloading clears this list.'
+      : 'Open an answer and add a question to print. Your list stays on this page and clears when you reload.';
+    planner.dispatchEvent(new Event('change'));
+  }
+  function removeQuestion(button) {
+    saved.get(button).remove();
+    saved.delete(button);
+    button.textContent = '+ Add to my visit list';
+    button.setAttribute('aria-pressed','false');
+    updateList();
+  }
+  for (const button of answerLibrary.querySelectorAll('[data-save-question]')) {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      if (saved.has(button)) return removeQuestion(button);
+      const row = document.createElement('li');
+      const label = document.createElement('label');
+      const box = document.createElement('input');
+      const text = document.createElement('span');
+      text.textContent = button.previousElementSibling.textContent;
+      box.type = 'checkbox';
+      box.autocomplete = 'off';
+      box.checked = true;
+      box.addEventListener('change', () => {
+        const next = (row.nextElementSibling || row.previousElementSibling)?.querySelector('input');
+        removeQuestion(button);
+        (next || planner).focus();
+      });
+      label.append(box,text);
+      row.append(label);
+      list.append(row);
+      saved.set(button,row);
+      button.textContent = '✓ Added to visit list · Remove';
+      button.setAttribute('aria-pressed','true');
+      updateList();
+    });
+  }
+  planner.tabIndex = -1;
+  clearList.addEventListener('click', () => {
+    for (const button of saved.keys()) removeQuestion(button);
+    planner.focus();
+  });
+}

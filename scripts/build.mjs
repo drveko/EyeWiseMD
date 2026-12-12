@@ -1,4 +1,5 @@
 import { blephPlanning } from './planning.mjs';
+import { questions, questionPage } from './questions.mjs';
 import { films, filmHref, filmLibrary, filmLink, forTopic } from './films.mjs';
 import { header, footer, homepage, topicCard, articleCard, art as topicImage, glyph } from './experience.mjs';
 import { readFile, writeFile, mkdir, cp, rm } from 'node:fs/promises';
@@ -166,6 +167,9 @@ await save('/', 'Clarity for your eye health. Backed by experience.', homepage(u
 
 await save('/conditions/', 'Eye health topics', `${head('Eye health topics', 'Eye health topics', 'Everyday eye health, eyelid concerns, and the connection between your eyes and brain. Read a guide, collect your questions, and bring a printable companion to your appointment.')}<section class="container section">${search}<div class="grid topic-grid">${topics.map(topicCard).join('')}</div></section><div class="container section">${urgent}</div>`);
 
+await save('/questions/', 'Ask the Eye Surgeon', questionPage(crumb, review, urgent),
+  'Explore short answers and captioned eye health animations. Create a printable question list for your eye appointment.');
+
 for (const topic of topics) {
   const collection = collectionFor(topic.slug);
   const related = articles.filter(a => a.category === topic.slug);
@@ -191,6 +195,10 @@ for (const topic of topics) {
     </section>
     <div class="container">${collection?.urgent ? `<aside class="urgent-note"><h2>When not to wait</h2><p>${esc(collection.urgent)}</p></aside>` : urgent}</div>
     <div class="container">${relatedReading(topic.slug)}</div>
+    <section class="container quick-answers no-print"><div><p class="eyebrow">Short answers</p>
+      <h2>Ask the Eye Surgeon</h2><a class="text-link" href="/questions/">All questions ${glyph('next')}</a></div>
+      <div>${questions.filter(q=>q.topic===topic.slug).map(q=>`<a class="resource" href="${q.href}">${glyph(q.clip?'play':'book')}<span>${esc(q.title)}</span>${glyph('next')}</a>`).join('')}</div>
+    </section>
     ${filmLibrary(topic.slug)}
     ${topic.slug==='blepharoplasty'?blephPlanning:''}
     <section class="container section collection-details">
@@ -243,8 +251,9 @@ await save('/videos/', 'Video library', `<div class="container theater-heading">
     ${procedureList()}
   </section>
   <section class="container section">
-    <div class="section-heading"><div><p class="eyebrow">Ask the Eye Surgeon</p><h2>Eye health questions</h2></div></div>
-    ${normalVideos.length ? `<div class="video-filters"><label for="video-category">Filter by topic</label><select id="video-category" data-video-filter><option value="all">All topics</option>${topics.map(topic => `<option value="${esc(topic.slug)}">${esc(topic.short || topic.title)}</option>`).join('')}</select></div><div class="grid video-grid">${normalVideos.map(videoCard).join('')}</div><p data-video-results role="status" aria-live="polite"></p>` : '<p>More video explanations are coming. In the meantime, <a href="/articles/">browse patient education articles</a> or <a href="/handouts/">find a visit handout</a>.</p>'}
+    <div class="section-heading"><div><p class="eyebrow">Short answers</p><h2>Ask the Eye Surgeon</h2></div></div>
+    <p><a class="text-link" href="/questions/">Browse ${questions.length} questions and ${questions.filter(q=>q.clip).length} short animations ${glyph('next')}</a></p>
+    ${normalVideos.length ? `<div class="video-filters"><label for="video-category">Filter by topic</label><select id="video-category" data-video-filter><option value="all">All topics</option>${topics.map(topic => `<option value="${esc(topic.slug)}">${esc(topic.short || topic.title)}</option>`).join('')}</select></div><div class="grid video-grid">${normalVideos.map(videoCard).join('')}</div><p data-video-results role="status" aria-live="polite"></p>` : ''}
     <div class="notice"><h2>Your choice to press play</h2><p>In Surgery Theater, you accept the viewing notice once per tab. Videos load paused as you select them. Vimeo, YouTube, or TikTok may then receive information about your visit. See our <a href="/privacy/">privacy notice</a> for details.</p></div>
   </section>`, 'Watch surgery education videos about eyelid lesions, tear duct surgery, eyelid position, blepharoplasty, and ptosis.');
 

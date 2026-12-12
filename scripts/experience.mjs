@@ -1,4 +1,5 @@
 import { films, filmHref } from './films.mjs';
+import { questions } from './questions.mjs';
 import { topics, esc } from './lib.mjs';
 import { practiceVideos, duration, procedurePath } from './practice-videos.mjs';
 
@@ -18,7 +19,7 @@ const paths = {
 };
 export const glyph = (key) =>
   `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[key]}"/></svg>`;
-const brand = `<a class="brand" href="/" aria-label="EyeWiseMD home"><img src="/assets/mark.svg" width="60" height="42" alt=""><span class="brand-name">Eye<span>Wise</span>MD</span></a>`;
+const brand = `<a class="brand" href="/" aria-label="EyeWiseMD home"><span class="brand-eye" aria-hidden="true"></span><span class="brand-name">Eye<span>Wise</span>MD</span></a>`;
 export const art = (t) =>
   `<img class="topic-illustration" loading="lazy" width="756" height="500" alt="" src="/assets/art/${t.slug}.${t.art || 'webp'}">`;
 const guideEntries = {
@@ -63,6 +64,7 @@ function guide() {
     <section data-step="start">
       <p>Choose a starting point. You won’t need to enter any personal details.</p>
       ${options.map(([key, label, id]) => `<button class="resource" data-show="${id}">${glyph(key)}<span>${label}</span>${glyph('next')}</button>`).join('')}
+      ${row('/questions/', 'Ask the Eye Surgeon', 'Short answers and animations')}
       ${alertLink}
     </section>
     ${options
@@ -90,6 +92,8 @@ function guide() {
 function finder(articles) {
   const entries = [
     ...topics.map((t) => ['Topic', name(t), '/conditions/' + t.slug + '/', keywords(t)]),
+    ['Questions', 'Ask the Eye Surgeon', '/questions/', 'answers animation visit list'],
+    ...questions.map(q => ['Question', q.title, q.href, q.labelTopic + ' ' + q.answer]),
     ...articles.map((a) => [
       'Article',
       a.title,
@@ -133,6 +137,7 @@ export function header(path, articles) {
    <nav aria-label="Main navigation" id="site-nav" data-menu>
      <details class="topics-menu"><summary>Eye health ${glyph('down')}</summary><div>
       <a href="/conditions/">All topics ${glyph('next')}</a><a href="/articles/">All articles ${glyph('next')}</a>
+      <a href="/questions/">Ask the Eye Surgeon ${glyph('next')}</a>
       ${topics.map((t) => `<a href="/conditions/${t.slug}/">${esc(name(t))}</a>`).join('')}
      </div></details>
      ${links.map(([href, label]) => `<a href="${href}"${path.startsWith(href) ? ' aria-current="page"' : ''}>${label}</a>`).join('')}
@@ -159,6 +164,7 @@ export function footer() {
     [
       'Learn',
       ['Eye health topics', 'conditions'],
+      ['Ask the Eye Surgeon', 'questions'],
       ['Articles', 'articles'],
       ['Video library', 'videos'],
       ['Surgery Theater', 'surgery'],
@@ -178,7 +184,7 @@ export function footer() {
     ],
   ];
   return `<footer class="footer"><div class="container footer-grid">
-  <div>${brand}<p>Clarity for your eye health.<br>Backed by experience.</p></div>
+  <div><a class="brand-full" href="/" aria-label="EyeWiseMD home"><img src="/assets/eyewisemd-600.webp" width="600" height="450" alt="EyeWiseMD — See Better. Live Better." loading="lazy"></a></div>
   ${cols.map(([h, ...links]) => `<div><h2>${h}</h2>${links.map(([l, p]) => `<a href="/${p}/">${l}</a>`).join('')}</div>`).join('')}
   </div><div class="container footer-bottom"><span>© 2026 EyeWiseMD</span><a href="/privacy/">Privacy</a><a href="/terms/">Terms &amp; medical information</a>
   <p>General education only. This site cannot diagnose a condition, provide individual care or respond to emergencies.</p></div></footer>`;
@@ -206,11 +212,15 @@ export function homepage(urgent) {
     <h1>See better.<br><em>Live better.</em></h1>
     <p>Eye conditions, treatments, and surgery explained in plain language.</p>
     <div class="hero-actions"><a class="button" href="/conditions/">Explore topics ${glyph('next')}</a><a class="button secondary" href="/videos/">${glyph('play')}Watch videos</a></div>
-    <a class="byline" href="/about/"><img src="/assets/dr-bryan-vekovius.jpg" alt="" width="54" height="54"><span><strong>Dr. Bryan Vekovius</strong><small>Board-certified ophthalmologist</small></span></a>
+    <a class="byline" href="/about/"><img src="/assets/dr-bryan-vekovius.jpg" alt="" width="54" height="54"><span><strong>Dr. Bryan Vekovius</strong><small>Board-certified ophthalmologist</small><small>Fellowship-trained oculoplastic surgeon and neuro-ophthalmologist</small></span></a>
   </div></section>
   <section class="container section favorites" id="topics"><div class="section-heading"><h2>Explore by topic</h2><a class="text-link" href="/conditions/">View all topics ${glyph('next')}</a></div>
     <div class="grid topic-grid">${featured.map(topicCard).join('')}</div>
-    <div class="help-row"><span>Unsure where to start?</span><button class="text-link" data-open="guide">Find a guide by question ${glyph('next')}</button></div>
+    <div class="quick-answers">
+      <div><p class="eyebrow">Short answers</p><h2>Ask the Eye Surgeon</h2>
+      <a class="text-link" href="/questions/">See all ${questions.length} questions ${glyph('next')}</a></div>
+      <div>${questions.slice(0,3).map(q => `<a class="resource" href="${q.href}">${glyph('play')}<span>${esc(q.title)}</span><small>${q.clip.seconds} sec</small></a>`).join('')}</div>
+    </div>
   </section>
   <section class="band"><div class="container feature section">
     <div><p class="eyebrow">Patient animations</p><h2>See what a procedure involves.</h2><p>Follow each operation step by step, from the first exam through recovery. Choose a topic to prepare for your visit with Dr. V.</p>
