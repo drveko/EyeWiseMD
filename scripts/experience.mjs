@@ -233,7 +233,7 @@ export function homepage(urgent) {
     <a class="button" href="/videos/#animations">Explore all ${films.length} animations ${glyph('next')}</a></div>
     <div>${['upper','levator','rebuild','dcr','orbit'].map(id=>films.find(f=>f.id===id)).map(f=>`<a class="resource" href="${filmHref(f)}">${glyph('play')}<span>${esc(f.title)}</span><small>${f.duration}</small></a>`).join('')}<a class="text-link" href="/surgery/">Surgery Theater · May show graphic footage ${glyph('next')}</a></div>
   </div></section>
-  ${compareEyes()}
+  ${compareEyes('upper', true)}
   <section class="container feature section doctor"><img src="/assets/dr-bryan-vekovius.jpg" width="461" height="424" loading="lazy" alt="Dr. Bryan Vekovius">
     <div><p class="eyebrow">The physician behind EyeWiseMD</p><h2>Dr. Bryan Vekovius</h2><p>Dr. Vekovius is a board-certified ophthalmologist, fellowship-trained in Oculoplastic Surgery and Neuro-Ophthalmology.</p>
     <p>Each guide links to its sources and shows its clinical review status. You can print a one-page checklist to take to your own eye doctor.</p>

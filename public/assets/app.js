@@ -612,9 +612,31 @@ if (answerLibrary) {
 for (const section of document.querySelectorAll('.eye-compare')) {
   const choice = section.querySelector('[data-eye-choice]');
   const pairs = [...section.querySelectorAll('[data-eye]')];
+  const modes = section.querySelector('.compare-modes');
+  let photos = !!modes && location.hash === '#photos';
   const select = () => {
-    for (const pair of pairs) pair.hidden = pair.dataset.eye !== choice.value;
+    const selected = photos ? 'photos' : choice.value;
+    for (const pair of pairs) pair.hidden = pair.dataset.eye !== selected;
+    choice.parentElement.hidden = photos;
+    for (const button of section.querySelectorAll('[data-mode]'))
+      button.setAttribute('aria-pressed', String((button.dataset.mode === 'photos') === photos));
   };
+  if (modes) {
+    modes.hidden = false;
+    for (const button of modes.querySelectorAll('[data-mode]')) {
+      button.addEventListener('click', () => {
+        photos = button.dataset.mode === 'photos';
+        select();
+        if (location.protocol !== 'about:')
+          history.replaceState(null, '', photos ? '#photos' : '#compare');
+      });
+    }
+    window.addEventListener('hashchange', () => {
+      if (!['#compare','#photos'].includes(location.hash)) return;
+      photos = location.hash === '#photos';
+      select();
+    });
+  }
   for (const pair of pairs) {
     const range = pair.querySelector('input[type=range]');
     const stage = pair.querySelector('.compare-stage');
@@ -623,7 +645,7 @@ for (const section of document.querySelectorAll('.eye-compare')) {
       const p = range.valueAsNumber;
       stage.style.setProperty('--split', p + '%');
       stage.classList.toggle('single-view', p === 0 || p === 100);
-      range.setAttribute('aria-valuetext', p + '% before, ' + (100-p) + '% after');
+      range.setAttribute('aria-valuetext', (100-p) + '% before, ' + p + '% after');
       for (const button of buttons) {
         button.setAttribute('aria-pressed',String(button.dataset.position === range.value));
       }
@@ -640,6 +662,6 @@ for (const section of document.querySelectorAll('.eye-compare')) {
   }
   choice.addEventListener('change', select);
   select();
-  choice.parentElement.hidden = section.querySelector('.compare-tip').hidden = false;
+  section.querySelector('.compare-tip').hidden = false;
   section.classList.add('interactive');
 }

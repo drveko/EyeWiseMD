@@ -19,7 +19,28 @@ test('Each comparison uses distinct local illustrations and links to the matchin
   for (const route of ['', 'surgery/', 'conditions/ptosis/', 'conditions/blepharoplasty/']) {
     const page = await readFile(dist(route+'index.html'), 'utf8');
     const gallery = page.split('id="compare"')[1].split('</section>')[0];
-    assert.match(gallery,/Illustration only · No patient photos · Results vary/);
+    assert.match(gallery,/Illustration only · Results vary/);
+    const hasPhotos = route === '' || route === 'surgery/';
+    assert.equal(gallery.includes('data-mode="photos"'),hasPhotos);
+    assert.equal(gallery.includes('data-eye="photos"'),hasPhotos);
+    if (hasPhotos) {
+      const photo = gallery.split('data-eye="photos"')[1];
+      assert.match(photo,/Shared with permission/);
+      assert.doesNotMatch(photo,/film-|\.mp4/);
+      for (const side of ['before','after']) {
+        const file = 'assets/compare/photos-'+side+'.webp';
+        assert.ok(photo.includes('/'+file));
+        const bytes = await readFile(dist(file));
+        assert.equal(bytes.toString('ascii',8,12),'WEBP');
+        assert.ok(!bytes.includes('EXIF') && !bytes.includes('XMP '));
+      }
+    }
+    for (const controls of gallery.split('class="compare-presets"').slice(1)) {
+      const group = controls.split('</div>')[0];
+      assert.match(group,/data-position="0">Before/);
+      assert.match(group,/data-position="50">Split view/);
+      assert.match(group,/data-position="100">After/);
+    }
     assert.match(gallery,/Clinical review pending/);
     assert.equal(gallery.match(/data-eye="([^"]+)"/)[1],route==='conditions/ptosis/'?'levator':'upper');
     for (const {id} of comparisons) {

@@ -1,6 +1,8 @@
 # Asset and content provenance
 
-Updated December 11, 2026.
+Updated December 12, 2026.
+
+- The owner supplied the two photographs in the interactive comparison and confirmed authorization for public use on EyeWiseMD. The two WebP assets contain only the eye regions without original metadata. The originals and permission paperwork belong outside the repository. Do not attribute a procedure, date, or surgeon without confirmation. The four surgical illustrations are separate model renderings.
 
 - `public/assets/eyewisemd-brand.png`: exact owner-supplied EyeWiseMD logo, copied without redrawing or alteration. Navy/teal wordmark, original eye graphic, and “See Better. • Live Better.” tagline.
 - `public/assets/dr-bryan-vekovius.jpg`: unedited physician portrait from https://www.drveko.com/wp-content/uploads/2025/08/slice-1drveko_40.jpg, identified on https://www.drveko.com/about/. The owner authorized using his practice website's material.

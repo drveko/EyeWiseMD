@@ -2565,7 +2565,9 @@ button:disabled:hover {
 }
 
 /* Matched surgical illustrations. Both views remain readable without scripting. */
-.eye-compare {border-block:1px solid var(--line); scroll-margin-top:1rem}
+.eye-compare {position:relative; border-block:1px solid var(--line); scroll-margin-top:1rem}
+.eye-compare #photos {position:absolute; top:0; scroll-margin-top:1rem}
+.eye-compare .compare-modes {margin:1.2rem 0 .5rem}
 .eye-compare h2 {font-size:clamp(2.25rem,3.9vw,4rem);margin:.8rem 0}
 .eye-compare select {display:block; margin-top:.45rem; font-weight:500; font-size:1.05rem}
 .eye-compare label {display:block; font-size:.96rem; margin-top:1.35rem}
@@ -2584,8 +2586,10 @@ button:disabled:hover {
 .eye-compare:not(.interactive) .compare-stage {display:grid;grid-template-columns:1fr 1fr}
 .eye-compare:not(.interactive) .comparison-example {margin:2rem 0}
 .interactive .compare-stage {--split:50%; isolation:isolate}
-.interactive .comparison-layer.after {position:absolute; inset:0; clip-path:inset(0 0 0 var(--split))}
-.interactive .comparison-layer.before {clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.interactive .comparison-layer.after {position:absolute; inset:0; clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.interactive .comparison-layer.before {clip-path:inset(0 0 0 var(--split))}
+.interactive .comparison-layer.after span {left:3%; right:auto}
+.interactive .comparison-layer.before span {right:3%; left:auto}
 .compare-stage input {
   appearance:none; position:absolute; inset:0; width:100%; height:100%; opacity:0;
   cursor:ew-resize; margin:0; padding:0; touch-action:pan-y;
