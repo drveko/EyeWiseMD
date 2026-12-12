@@ -2,9 +2,9 @@
 
 Updated December 11, 2026.
 
-- `public/assets/eyewisemd-brand.png`: exact owner-supplied EyeWiseMD logo, copied without redrawing or alteration. Navy/teal wordmark, original eye graphic, and “See Better. • Live Better.” tagline.
+- The owner-supplied logo and its smaller copy are kept in `scripts/films/branding/` for video production only. The original PNG is unchanged.
 - `public/assets/dr-bryan-vekovius.jpg`: unedited physician portrait from https://www.drveko.com/wp-content/uploads/2025/08/slice-1drveko_40.jpg, identified on https://www.drveko.com/about/. The owner authorized using his practice website's material.
-- `public/assets/art/*.webp` contains an AI-generated landscape and ten AI-generated watercolor illustrations. They are conceptual artwork and do not document individual conditions, surgical outcomes or patients. The landscape is also used behind the viewing notice. The original logo remains intact on About and in social metadata. `mark.svg` is a compact navigation symbol for comparison.
+- `public/assets/art/*.webp` contains an AI-generated landscape and ten AI-generated watercolor illustrations. They are conceptual artwork and do not document individual conditions, surgical outcomes or patients. The landscape is also used behind the viewing notice. Website link previews use the lake. The header, footer, and browser icon use the original Clear Horizon eye in `public/assets/mark.svg`.
 - Locally hosted DM Sans and Newsreader variable fonts were obtained from Fontsource. Their SIL Open Font Licenses accompany the WOFF2 files in `public/assets/fonts/`.
 - `public/assets/topics/*.svg`: original repository-native conceptual topic illustrations using the existing EyeWiseMD visual language. They do not depict real patients or diagnose conditions. See their directory README.
 - Practice biography, fellowship context, address, telephone, and service links were checked against https://www.drveko.com/about/, https://www.drveko.com/contact/, https://www.drveko.com/eye-surgery/, and https://www.drveko.com/surgery-instructions-forms/. Board certification and fellowship wording were also supplied directly by the owner. Historical procedure counts and promotional superiority claims were omitted.

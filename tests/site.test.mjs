@@ -134,6 +134,19 @@ async function targetFile(pathname) {
   return info.isDirectory() ? resolve(candidate, 'index.html') : candidate;
 }
 
+test('Every page uses the Clear Horizon eye and wordmark, keeping video branding separate', async () => {
+  const mark = /<a class="brand" href="\/"[^>]*><img src="\/assets\/mark\.svg"[^>]*><span class="brand-name">Eye<span>Wise<\/span>MD<\/span>/;
+  for (const file of await htmlFiles()) {
+    const page = await readFile(file, 'utf8');
+    assert.match(page.split('</header>')[0], mark, file);
+    assert.match(page.split('<footer')[1], mark, file);
+    assert.doesNotMatch(page, /eyewisemd-(?:brand\.png|600\.webp)/, file);
+  }
+  const assets = await readdir(resolve(distRoot, 'assets'));
+  assert.ok(assets.includes('mark.svg'));
+  assert.ok(!assets.includes('eyewisemd-brand.png') && !assets.includes('eyewisemd-600.webp'));
+});
+
 test('built site includes all thirteen intended condition routes', async () => {
   for (const slug of [
     'dry-eye', 'thyroid-eye-disease', 'ptosis', 'blepharoplasty', 'eyelid-lesions',

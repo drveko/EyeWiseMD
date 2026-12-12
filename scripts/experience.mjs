@@ -19,7 +19,7 @@ const paths = {
 };
 export const glyph = (key) =>
   `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[key]}"/></svg>`;
-const brand = `<a class="brand" href="/" aria-label="EyeWiseMD home"><span class="brand-eye" aria-hidden="true"></span><span class="brand-name">Eye<span>Wise</span>MD</span></a>`;
+const brand = `<a class="brand" href="/" aria-label="EyeWiseMD home"><img src="/assets/mark.svg" width="60" height="42" alt=""><span class="brand-name">Eye<span>Wise</span>MD</span></a>`;
 export const art = (t) =>
   `<img class="topic-illustration" loading="lazy" width="756" height="500" alt="" src="/assets/art/${t.slug}.${t.art || 'webp'}">`;
 const guideEntries = {
@@ -184,7 +184,7 @@ export function footer() {
     ],
   ];
   return `<footer class="footer"><div class="container footer-grid">
-  <div><a class="brand-full" href="/" aria-label="EyeWiseMD home"><img src="/assets/eyewisemd-600.webp" width="600" height="450" alt="EyeWiseMD — See Better. Live Better." loading="lazy"></a></div>
+  <div>${brand}<p>Clarity for your eye health.<br>Backed by experience.</p></div>
   ${cols.map(([h, ...links]) => `<div><h2>${h}</h2>${links.map(([l, p]) => `<a href="/${p}/">${l}</a>`).join('')}</div>`).join('')}
   </div><div class="container footer-bottom"><span>© 2026 EyeWiseMD</span><a href="/privacy/">Privacy</a><a href="/terms/">Terms &amp; medical information</a>
   <p>General education only. This site cannot diagnose a condition, provide individual care or respond to emergencies.</p></div></footer>`;

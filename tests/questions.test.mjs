@@ -46,9 +46,7 @@ test('Question excerpts stay local, captioned, paused, and linked to full animat
   }
 });
 
-test('Homepage uses the original brand artwork and both fellowship disciplines', async () => {
+test('Homepage identifies both fellowship disciplines', async () => {
   const page = await html('');
-  assert.match(page, /class="brand-eye"/);
-  assert.match(page, /eyewisemd-600.webp/);
   assert.match(page, /Fellowship-trained oculoplastic surgeon and neuro-ophthalmologist/);
 });
