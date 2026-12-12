@@ -34,13 +34,32 @@ const theater = document.querySelector('[data-theater]');
 if (theater) {
   const warning = theater.querySelector('[data-surgery-warning]');
   const choices = [...theater.querySelectorAll('[data-procedure-choice]')];
-  const players = [...theater.querySelectorAll('[data-procedure-player]')];
+  const sources = [...theater.querySelectorAll('[data-procedure-source]')];
   const details = [...theater.querySelectorAll('[data-procedure-detail]')];
-  const selected = () => players.find(panel => !panel.hidden);
-  function closePlayer(panel) {
-    panel.querySelector('[data-procedure-frame]').replaceChildren();
-    panel.querySelector('[data-player-prompt]').hidden = false;
-    panel.querySelector('[data-close-procedure]').hidden = true;
+  const target = theater.querySelector('[data-procedure-frame]');
+  const accept = warning.querySelector('[data-surgery-accept]');
+  const close = theater.querySelector('[data-close-procedure]');
+  const consentKey = 'eyewisemd.surgery.vimeo';
+  function consentInTab() {
+    try { return sessionStorage.getItem(consentKey) === 'yes'; }
+    catch { return false; }
+  }
+  function loadSelection() {
+    if (!warning.hidden) return;
+    const source = sources.find(link => !link.hidden);
+    const src = source?.href;
+    if (!/^https:\/\/player\.vimeo\.com\/video\/\d{1,12}\?(?:h=[a-f0-9]{10}&)?dnt=1&autoplay=0$/.test(src || '')) {
+      target.replaceChildren();
+      return;
+    }
+    if (target.firstElementChild?.src === src) return;
+    const frame = document.createElement('iframe');
+    frame.src = src;
+    frame.title = details.find(detail => !detail.hidden).querySelector('h2').textContent + ' — Vimeo';
+    frame.allow = 'fullscreen; picture-in-picture; encrypted-media';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    target.replaceChildren(frame);
   }
   function selectProcedure(hash) {
     const choice = choices.find(link => link.hash === hash) || choices[0];
@@ -49,22 +68,28 @@ if (theater) {
       if (link === choice) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     }
-    for (const panel of players) {
-      panel.hidden = panel.dataset.procedurePlayer !== category;
-      if (panel.hidden) closePlayer(panel);
-    }
+    for (const source of sources) source.hidden = source.dataset.procedureSource !== category;
     for (const detail of details) detail.hidden = detail.dataset.procedureDetail !== category;
+    loadSelection();
+  }
+  function showPlaylist(enabled) {
+    warning.hidden = enabled;
+    document.querySelectorAll('[data-surgery-content]').forEach(section => section.hidden = !enabled);
+    if (enabled) loadSelection();
+    else target.replaceChildren();
   }
   function focusScreen() {
-    const screen = warning.hidden
-      ? selected().querySelector('iframe') || selected().querySelector('[data-load-procedure]')
-      : warning.querySelector('[data-surgery-accept]');
+    const screen = warning.hidden ? target.firstElementChild || close : accept;
     screen.focus({ preventScroll: true });
     if (theater.getBoundingClientRect().top < 0 || screen.getBoundingClientRect().bottom > innerHeight) {
       theater.scrollIntoView({ block: 'start' });
     }
   }
   selectProcedure(location.hash);
+  if (consentInTab()) showPlaylist(true);
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) showPlaylist(consentInTab());
+  });
   window.addEventListener('hashchange', () => {
     if (location.hash.startsWith('#video-')) selectProcedure(location.hash);
   });
@@ -75,35 +100,16 @@ if (theater) {
     selectProcedure(choice.hash);
     focusScreen();
   });
-  warning.querySelector('[data-surgery-accept]').addEventListener('click', () => {
-    warning.hidden = true;
-    document.querySelectorAll('[data-surgery-content]').forEach(section => section.hidden = false);
+  accept.addEventListener('click', () => {
+    try { sessionStorage.setItem(consentKey, 'yes'); } catch { /* Page-only consent when storage is blocked. */ }
+    showPlaylist(true);
     focusScreen();
   });
-  for (const panel of players) {
-    const load = panel.querySelector('[data-load-procedure]');
-    const close = panel.querySelector('[data-close-procedure]');
-    const target = panel.querySelector('[data-procedure-frame]');
-    load.addEventListener('click', () => {
-      if (!warning.hidden || panel.closest('[hidden]') || target.childElementCount) return;
-      const src = load.dataset.loadProcedure;
-      if (!/^https:\/\/player\.vimeo\.com\/video\/\d{1,12}\?(?:h=[a-f0-9]{10}&)?dnt=1&autoplay=0$/.test(src)) return;
-      const frame = document.createElement('iframe');
-      frame.src = src;
-      frame.title = panel.querySelector('h2').textContent + ' — Vimeo';
-      frame.allow = 'fullscreen; picture-in-picture; encrypted-media';
-      frame.allowFullscreen = true;
-      frame.referrerPolicy = 'strict-origin-when-cross-origin';
-      panel.querySelector('[data-player-prompt]').hidden = true;
-      target.replaceChildren(frame);
-      close.hidden = false;
-      frame.focus({ preventScroll: true });
-    });
-    close.addEventListener('click', () => {
-      closePlayer(panel);
-      load.focus();
-    });
-  }
+  close.addEventListener('click', () => {
+    try { sessionStorage.removeItem(consentKey); } catch { /* No stored choice. */ }
+    showPlaylist(false);
+    focusScreen();
+  });
 }
 document.querySelectorAll('[data-load-video]').forEach(button=>button.addEventListener('click',()=>{
   const card=button.closest('[data-video-card]');

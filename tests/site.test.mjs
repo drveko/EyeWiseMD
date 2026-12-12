@@ -170,12 +170,13 @@ test('practice videos are confined to the surgery warning and linked to matching
   const headers = await readFile(resolve(distRoot, '_headers'), 'utf8');
   assert.match(headers, /frame-src [^;]*https:\/\/player\.vimeo\.com[ ;]/);
   assert.match(theater, /data-surgery-warning[\s\S]*data-surgery-accept[\s\S]*data-surgery-content hidden/);
-  const embedded = tags(theater).filter(t => 'data-load-procedure' in t.attributes);
+  const embedded = tags(theater).filter(t => 'data-procedure-source' in t.attributes);
   assert.equal(embedded.length, practiceVideos.length);
   assert.equal(new Set(practiceVideos.map(v => v.id)).size, practiceVideos.length);
   assert.equal(new Set(practiceVideos.map(v => v.category)).size, practiceVideos.length);
   for (const video of practiceVideos) {
-    const url = new URL(embedded.find(t => t.attributes['data-load-procedure'].includes('/video/' + video.id + '?')).attributes['data-load-procedure']);
+    const url = new URL(embedded.find(t => t.attributes['data-procedure-source'] === video.category).attributes.href);
+    assert.equal(url.pathname, '/video/' + video.id);
     assert.equal(url.origin, 'https://player.vimeo.com');
     assert.equal(url.searchParams.get('autoplay'), '0');
     assert.equal(url.searchParams.get('dnt'), '1');

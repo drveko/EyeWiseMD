@@ -4,7 +4,7 @@ Keep public content separate from private clinical records. All files committed 
 
 ## Existing practice collection
 
-The five Vimeo references in `scripts/practice-videos.mjs` mirror the [practice surgery library](https://www.drveko.com/surgeries-videos/). The titles and durations are displayed on EyeWiseMD. Each topic link selects an entry in Surgery Theater. Selection alone does not load Vimeo. The patient can review the notice, load a player, close it or switch procedures. Switching removes the previous player.
+The five Vimeo references in `scripts/practice-videos.mjs` mirror the [practice surgery library](https://www.drveko.com/surgeries-videos/). The titles and durations are displayed on EyeWiseMD. Each topic link selects an entry in Surgery Theater. One acknowledgment enables Vimeo playback for the current tab. Each procedure selection replaces the previous player with a paused video. Closing the player clears that choice. When session storage is unavailable, acknowledgment lasts only for the current page.
 
 If a practice video changes, check the original iframe ID and retain any [unlisted video hash](https://help.vimeo.com/hc/en-us/articles/12426470858001-Embedded-player-displays-This-video-does-not-exist-message). Verify the running time, topic and credits. Use the ordinary embed URL without temporary browser verification parameters. The player requests [Vimeo’s Do Not Track setting](https://help.vimeo.com/hc/en-us/articles/12426260232977-About-Player-Parameters) and disables autoplay. Do not place account credentials, patient details or copies of the media here. A guide is a reading companion, not a verbatim transcript.
 
@@ -71,7 +71,7 @@ Preview on desktop and phone-sized screens. Confirm that the title, provider, tr
 
 ## Visitor privacy and playback
 
-The page should show its own local placeholder until the visitor explicitly chooses to load an external player. Do not load third-party thumbnails, scripts, preconnect hints, or iframes before that action. Explain that loading a player connects to the named provider, whose own privacy practices apply. Consent should be specific to loading the chosen video; avoid autoplay.
+The page should show its own local placeholder until the visitor explicitly chooses to load an external player. Do not load third-party thumbnails, scripts, preconnect hints, or iframes before that action. Explain that loading a player connects to the named provider, whose own privacy practices apply. In Surgery Theater, the viewing notice covers the Vimeo playlist for the current tab. Keep other providers opt-in for each video and avoid autoplay.
 
 Use YouTube's privacy-enhanced iframe host, `https://www.youtube-nocookie.com/embed/VIDEO_ID`. It is not a promise of anonymous viewing or zero data collection. Use TikTok's current iframe player, `https://www.tiktok.com/player/v1/POST_ID`, instead of copying the older script-based embed. Do not inject arbitrary HTML from a content record. Keep source-platform links available if playback is unavailable.
 
