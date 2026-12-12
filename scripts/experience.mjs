@@ -1,5 +1,6 @@
 import { films, filmHref } from './films.mjs';
 import { questions } from './questions.mjs';
+import { compareEyes } from './compare.mjs';
 import { topics, esc } from './lib.mjs';
 import { practiceVideos, duration, procedurePath } from './practice-videos.mjs';
 
@@ -20,8 +21,13 @@ const paths = {
 export const glyph = (key) =>
   `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[key]}"/></svg>`;
 const brand = `<a class="brand" href="/" aria-label="EyeWiseMD home"><img src="/assets/mark.svg" width="60" height="42" alt=""><span class="brand-name">Eye<span>Wise</span>MD</span></a>`;
-export const art = (t) =>
-  `<img class="topic-illustration" loading="lazy" width="756" height="500" alt="" src="/assets/art/${t.slug}.${t.art || 'webp'}">`;
+const imageDescriptions = {
+  'dry-eye': 'Mild redness and tears pooling along the lower eyelid.',
+  'thyroid-eye-disease': 'Both eyes project forward, with white visible above and below each iris.',
+  ptosis: 'The upper lid edge droops over part of the pupil while the eye is open.',
+};
+export const art = (t, describe = true) =>
+  `<img class="topic-illustration" loading="lazy" width="756" height="500" alt="${describe ? esc(imageDescriptions[t.slug] || '') : ''}" src="/assets/art/${t.slug}.${t.art || 'webp'}">`;
 const guideEntries = {
   'dry-eye': ['Dry eye', 'My eyes feel dry or gritty'],
   'thyroid-eye-disease': ['Thyroid eye disease', 'I have questions about Graves’ disease'],
@@ -190,7 +196,7 @@ export function footer() {
   <p>General education only. This site cannot diagnose a condition, provide individual care or respond to emergencies.</p></div></footer>`;
 }
 export function topicCard(t) {
-  return `<a href="/conditions/${t.slug}/" class="topic-card" data-topic-card data-search-text="${esc(keywords(t))}"><div class="painting">${art(t)}</div><h3>${esc(name(t))}${glyph('next')}</h3></a>`;
+  return `<a href="/conditions/${t.slug}/" class="topic-card" data-topic-card data-search-text="${esc(keywords(t))}"><div class="painting">${art(t, false)}</div><h3>${esc(name(t))}${glyph('next')}</h3></a>`;
 }
 export function articleCard(a) {
   const topic = topics.find((t) => t.slug === a.category);
@@ -227,6 +233,7 @@ export function homepage(urgent) {
     <a class="button" href="/videos/#animations">Explore all ${films.length} animations ${glyph('next')}</a></div>
     <div>${['upper','levator','rebuild','dcr','orbit'].map(id=>films.find(f=>f.id===id)).map(f=>`<a class="resource" href="${filmHref(f)}">${glyph('play')}<span>${esc(f.title)}</span><small>${f.duration}</small></a>`).join('')}<a class="text-link" href="/surgery/">Surgery Theater · May show graphic footage ${glyph('next')}</a></div>
   </div></section>
+  ${compareEyes()}
   <section class="container feature section doctor"><img src="/assets/dr-bryan-vekovius.jpg" width="461" height="424" loading="lazy" alt="Dr. Bryan Vekovius">
     <div><p class="eyebrow">The physician behind EyeWiseMD</p><h2>Dr. Bryan Vekovius</h2><p>Dr. Vekovius is a board-certified ophthalmologist, fellowship-trained in Oculoplastic Surgery and Neuro-Ophthalmology.</p>
     <p>Each guide links to its sources and shows its clinical review status. You can print a one-page checklist to take to your own eye doctor.</p>

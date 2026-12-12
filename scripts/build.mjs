@@ -1,4 +1,5 @@
 import { blephPlanning } from './planning.mjs';
+import { compareEyes } from './compare.mjs';
 import { questions, questionPage } from './questions.mjs';
 import { films, filmHref, filmLibrary, filmLink, forTopic } from './films.mjs';
 import { header, footer, homepage, topicCard, articleCard, art as topicImage, glyph } from './experience.mjs';
@@ -175,6 +176,7 @@ for (const topic of topics) {
   const related = articles.filter(a => a.category === topic.slug);
   const topicVideos = videos.filter(v => v.category === topic.slug && !v.surgery);
   const overview = related[0];
+  const comparison = ['ptosis','blepharoplasty'].includes(topic.slug);
   await save(`/conditions/${topic.slug}/`, topic.title, `
     <section class="container topic-head">
       ${crumb(topic.short, ['/conditions/', 'Eye health topics'])}
@@ -188,6 +190,7 @@ for (const topic of topics) {
             <a class="button secondary" href="${handoutPath(topic.slug)}">${glyph('paper')} Get the handout</a>
           </div>
           ${filmLink(topic)||procedureLink(topic)}
+          ${comparison ? '<a class="text-link planning-link" href="#compare">Slide between before and after illustrations →</a>' : ''}
           ${topic.slug==='blepharoplasty'?'<a class="text-link planning-link" href="#planning">Compare eyelid concerns and explore Ziplyft →</a>':''}
         </div>
         <figure>${topicImage(topic)}<figcaption>Conceptual illustration for patient education</figcaption></figure>
@@ -199,6 +202,7 @@ for (const topic of topics) {
       <h2>Ask the Eye Surgeon</h2><a class="text-link" href="/questions/">All questions ${glyph('next')}</a></div>
       <div>${questions.filter(q=>q.topic===topic.slug).map(q=>`<a class="resource" href="${q.href}">${glyph(q.clip?'play':'book')}<span>${esc(q.title)}</span>${glyph('next')}</a>`).join('')}</div>
     </section>
+    ${comparison ? compareEyes(topic.slug==='ptosis'?'levator':'upper') : ''}
     ${filmLibrary(topic.slug)}
     ${topic.slug==='blepharoplasty'?blephPlanning:''}
     <section class="container section collection-details">
@@ -266,6 +270,7 @@ await save('/surgery/', 'Surgery Theater', `<div class="container theater-headin
     ${crumb('Surgery Theater', ['/videos/', 'Video library'])}
     <h1>Surgery Theater</h1>
     <p>Explore eyelid and tear duct procedures from Dr. Vekovius’s patient education library.</p>
+    <a class="text-link planning-link" href="#compare">Compare eyelid surgery illustrations · Before and after →</a>
     <aside class="companion-films" aria-label="Patient animations">
       ${companionFilms}
       <a class="button" href="/videos/#animations">See all ${films.length} animations →</a>
@@ -273,6 +278,7 @@ await save('/surgery/', 'Surgery Theater', `<div class="container theater-headin
     <a class="text-link theater-jump" href="#procedure-list">Choose from ${practiceVideos.length} videos ↓</a>
   </div>
   ${theater}
+  ${compareEyes()}
   ${surgicalVideos.length ? `<section class="container section" data-surgery-content hidden><h2>More surgery videos</h2><div class="grid video-grid">${surgicalVideos.map(videoCard).join('')}</div></section>` : ''}
   <div class="container theater-credit"><p>Videos from Dr. Vekovius’s practice library are hosted on Vimeo. <a href="/privacy/">Video privacy</a><span data-surgery-content hidden> · <a href="https://www.drveko.com/surgeries-videos/" target="_blank" rel="noopener noreferrer">Original practice collection</a> (loads Vimeo players)</span></p></div>
   ${surgeryIntro}`, 'Patient education videos on eyelid lesion surgery, external DCR, entropion and ectropion repair, blepharoplasty, and ptosis repair.');

@@ -390,8 +390,8 @@ summary::-webkit-details-marker {
   pointer-events: none;
 }
 .scenery {
-  filter: blur(clamp(6px, 0.6vw, 10px)) saturate(0.84);
-  transform: scale(1.035);
+  filter: blur(clamp(4.25px, 0.4vw, 5.75px)) saturate(0.84);
+  transform: scale(1.022);
 }
 .landscape:after {
   content: '';
@@ -1869,8 +1869,8 @@ html[data-size='2'] {
     background-position: 88% 50%;
   }
   .scenery {
-    filter: blur(4.5px);
-    transform: scale(1.06);
+    filter: blur(2.8px);
+    transform: scale(1.04);
   }
   .grip {
     width: 2.45rem;
@@ -1908,6 +1908,9 @@ html[data-size='2'] {
   }
   .painting img {
     aspect-ratio: 1.3;
+  }
+  .painting img[src$="/thyroid-eye-disease.webp"] {
+    object-position: 26% center;
   }
   .footer-grid {
     grid-template-columns: 1fr 1fr;
@@ -2559,4 +2562,70 @@ button:disabled:hover {
   .visit-list {position:static; max-height:none; overflow:visible; padding:0; background:none}
   .visit-list li {break-inside:avoid}
   .ask-layout {display:block}
+}
+
+/* Matched surgical illustrations. Both views remain readable without scripting. */
+.eye-compare {border-block:1px solid var(--line); scroll-margin-top:1rem}
+.eye-compare h2 {font-size:clamp(2.25rem,3.9vw,4rem);margin:.8rem 0}
+.eye-compare select {display:block; margin-top:.45rem; font-weight:500; font-size:1.05rem}
+.eye-compare label {display:block; font-size:.96rem; margin-top:1.35rem}
+.compare-stage {position:relative; overflow:hidden; border-radius:var(--radius); background:var(--pale)}
+.comparison-layer {position:relative}
+.comparison-layer img {display:block; width:100%; height:auto}
+.comparison-layer span {
+  position:absolute; top:3.5%; color:white; font-weight:600; font-size:.9rem;
+  padding:.22rem .82rem; background:#102f40e8; border-radius:1.5rem;
+}
+.comparison-layer.before span {left:3%}
+.comparison-layer.after span {right:3%}
+.compare-description h3 {margin:.2rem 0 .55rem; font-size:clamp(1.65rem,2vw,2.1rem)}
+.compare-description .text-link {margin:1rem 0 .65rem}
+.compare-description small {display:block;font-size:.91rem;color:var(--muted)}
+.eye-compare:not(.interactive) .compare-stage {display:grid;grid-template-columns:1fr 1fr}
+.eye-compare:not(.interactive) .comparison-example {margin:2rem 0}
+.interactive .compare-stage {--split:50%; isolation:isolate}
+.interactive .comparison-layer.after {position:absolute; inset:0; clip-path:inset(0 0 0 var(--split))}
+.interactive .comparison-layer.before {clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.compare-stage input {
+  appearance:none; position:absolute; inset:0; width:100%; height:100%; opacity:0;
+  cursor:ew-resize; margin:0; padding:0; touch-action:pan-y;
+}
+.compare-stage input::-webkit-slider-thumb {-webkit-appearance:none; width:1px; height:100%}
+.compare-stage input::-moz-range-thumb {width:1px;height:100%;border:0}
+.compare-stage:focus-within {outline:3px solid #ba620c;outline-offset:4px}
+.eye-divider {position:absolute; top:0; bottom:0; width:3px; left:var(--split); transform:translateX(-50%);
+  background:white;box-shadow:0 0 5px #102f4066;pointer-events:none}
+.eye-divider span {
+  position:absolute; top:83%; left:50%; transform:translate(-50%,-50%);
+  background:var(--white); color:var(--teal); display:grid; place-items:center;
+  font:600 1.65rem/1 var(--sans); border-radius:50%; width:2.8rem; height:2.8rem;
+  box-shadow:0 2px 9px #102f4052;
+}
+.compare-stage.single-view .eye-divider {visibility:hidden}
+.compare-presets {
+  margin:1rem auto .5rem; display:flex; width:fit-content; max-width:100%; padding:.22rem;
+  background:var(--pale); border:1px solid var(--line); border-radius:2rem;
+}
+.compare-presets button {border-radius:2rem; min-height:44px; padding:.32rem clamp(.52rem,2vw,1.4rem); color:var(--teal); font-weight:650; font-size:.97rem}
+.compare-presets button[aria-pressed=true] {background:var(--teal); color:white}
+.compare-presets button:hover {text-decoration:underline;text-underline-offset:.2em}
+.eye-compare figcaption {font-size:.9rem; text-align:center; color:var(--muted)}
+@media (min-width: 901px) {
+  .eye-compare.interactive {
+    display:grid; grid-template-columns:minmax(0, .86fr) minmax(0,1.14fr);
+    column-gap:clamp(2.5rem,6vw,6.3rem); grid-template-rows:auto auto;
+  }
+  .interactive .comparison-example {display:contents}
+  .interactive .comparison-intro {grid-area:1/1;align-self:end}
+  .interactive .comparison-example figure {grid-area:1/2/3/3; align-self:center}
+  .interactive .compare-description {grid-area:2/1; padding-top:1.65rem}
+}
+@media (max-width: 900px) {
+  .eye-compare.interactive {max-width:min(40rem,100% - 2 * var(--side))}
+  .comparison-example figure {margin:1.25rem 0}
+  .comparison-layer span {font-size:.78rem}
+  .eye-divider span {width:2.2rem;height:2.2rem}
+}
+@media(max-width: 400px) {
+  .compare-presets button {font-size:.88rem}
 }

@@ -607,3 +607,39 @@ if (answerLibrary) {
     planner.focus();
   });
 }
+
+// The frame is fixed. Only the dividing line and clipping boundary move.
+for (const section of document.querySelectorAll('.eye-compare')) {
+  const choice = section.querySelector('[data-eye-choice]');
+  const pairs = [...section.querySelectorAll('[data-eye]')];
+  const select = () => {
+    for (const pair of pairs) pair.hidden = pair.dataset.eye !== choice.value;
+  };
+  for (const pair of pairs) {
+    const range = pair.querySelector('input[type=range]');
+    const stage = pair.querySelector('.compare-stage');
+    const buttons = [...pair.querySelectorAll('[data-position]')];
+    function draw() {
+      const p = range.valueAsNumber;
+      stage.style.setProperty('--split', p + '%');
+      stage.classList.toggle('single-view', p === 0 || p === 100);
+      range.setAttribute('aria-valuetext', p + '% before, ' + (100-p) + '% after');
+      for (const button of buttons) {
+        button.setAttribute('aria-pressed',String(button.dataset.position === range.value));
+      }
+    }
+    range.addEventListener('input', draw);
+    for (const button of buttons) button.addEventListener('click', () => {
+      range.value = button.dataset.position;
+      draw();
+    });
+    draw();
+    range.hidden = false;
+    pair.querySelector('.eye-divider').hidden = false;
+    pair.querySelector('.compare-presets').hidden = false;
+  }
+  choice.addEventListener('change', select);
+  select();
+  choice.parentElement.hidden = section.querySelector('.compare-tip').hidden = false;
+  section.classList.add('interactive');
+}
