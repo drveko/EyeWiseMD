@@ -90,6 +90,10 @@
         "text": "Upper eyelid blepharoplasty generally removes excess skin and sometimes fat. It may address appearance or skin that interferes with side vision. Lower eyelid surgery may remove or reposition fat and address selected skin changes. The two operations are not interchangeable, and treating under-eye bags is different from lifting a low upper eyelid margin."
       },
       {
+        "heading": "What can a device change?",
+        "text": "Ziplyft is designed to remove extra upper eyelid skin. If the edge of the eyelid itself sits low, a separate repair may be needed. A low brow or the need for more extensive access can also change the plan. Discuss both device-assisted and conventional options, including what each leaves untreated."
+      },
+      {
         "heading": "An eye-health assessment comes first",
         "text": "Planning includes your goals, eyelid position, tissue support, and medical history. Previous eye surgery, thyroid problems, dry-eye symptoms, and medicines matter. Tell your surgeon about supplements, blood thinners, and bleeding problems. Do not stop a prescribed medicine on your own; any adjustment needs coordination with the clinician who prescribes it."
       },
@@ -114,9 +118,11 @@
     ],
     "urgent": "After eyelid surgery, sudden reduced vision, severe eye pain, or rapidly increasing swelling requires immediate contact with your surgical team or emergency eye care. Do not wait for a routine follow-up visit.",
     "sources": [
+      { "title": "Evaluation and planning for upper eyelid surgery", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5330792/" },
       { "title": "ASOPRS / Oculofacial Society: Upper Eyelid Blepharoplasty", "url": "https://www.oculofacialsociety.org/procedure/excess-eyelid-skin-and-droopy-brows-2/" },
       { "title": "ASOPRS / Oculofacial Society: Lower Eyelid Blepharoplasty", "url": "https://www.oculofacialsociety.org/procedure/lower-eyelid-bags-and-blepharoplasty-lower-eyelid-surgery/" },
-      { "title": "American Academy of Ophthalmology: Lower Eyelid Blepharoplasty", "url": "https://www.aao.org/eye-health/treatments/lower-eyelid-blepharoplasty" }
+      { "title": "American Academy of Ophthalmology: Lower Eyelid Blepharoplasty", "url": "https://www.aao.org/eye-health/treatments/lower-eyelid-blepharoplasty" },
+      { "title": "Ziplyft physician FAQ (manufacturer information)", "url": "https://providers.ziplyft.com/physician-faqs/" }
     ],
     "clinicalReviewStatus": "pending"
   },

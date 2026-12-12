@@ -7,51 +7,113 @@
     "title": "Upper eyelid surgery",
     "refs": [
       "lid1",
-      "mohs1"
+      "mohs1",
+      "upperstudy",
+      "zipfaq",
+      "pilot",
+      "training"
     ],
     "scenes": [
       [
         "Upper eyelid surgery",
-        "Blepharoplasty",
-        "Is a fold of skin getting in the way when you look up?",
-        "Bring that example to your visit with Doctor V."
+        "A hand-marked approach",
+        "Two people can both say their eyelids feel heavy, yet need very different care.",
+        "Here is one example of how an eyelid surgeon plans and performs an upper eyelid lift."
       ],
       [
-        "What feels heavy?",
-        "Skin, lid edge or brow",
-        "The exam can help separate extra skin from a low lid edge or a low brow.",
-        "Each has a different treatment."
+        "The skin fold",
+        "Look above the lashes",
+        "Follow the fold draping over the lashes. When the skin is lifted, notice where the lid edge sits.",
+        "If the edge is in a good position, extra skin may explain the heaviness."
       ],
       [
-        "Before deciding",
-        "Check how the eye closes",
-        "Tell the team about dryness and any previous surgery.",
-        "Photos or a side vision test may help document what you see."
+        "The lid edge",
+        "A different cause of droop",
+        "Now the edge itself sits low, even when the fold moves away.",
+        "This is called ptosis. Skin removal alone will not repair the lifting muscle."
       ],
       [
-        "The natural crease",
-        "A possible incision line",
-        "If you choose surgery, ask how the area will be numbed.",
-        "The surgeon often places the incision in the upper lid crease."
+        "The brow",
+        "Look above the eyelid",
+        "A low brow can also push skin down. One side may sit lower than the other.",
+        "Doctor V can check your relaxed brow, measure each lid, and look at how well your eyes close."
       ],
       [
-        "A measured change",
-        "Keep enough skin to blink",
-        "The surgeon removes a measured fold of skin and sometimes adjusts fat.",
-        "The edges come together with fine stitches."
+        "Protecting your blink",
+        "A specialist’s assessment",
+        "Tell your surgeon about dry eyes, contact lenses and earlier procedures.",
+        "An oculoplastic surgeon has additional training in eyelid surgery, including repairs that protect the eye surface."
+      ],
+      [
+        "Choosing a technique",
+        "What can a device do?",
+        "Ziplyft is one option for removing extra upper eyelid skin in selected patients.",
+        "If the problem also involves the lifting muscle, brow or deeper tissues, ask what additional treatment or different approach you might need."
+      ],
+      [
+        "Marking each lid",
+        "Follow the natural crease",
+        "In this example, the surgeon marks the natural crease and checks the proposed upper line on each side.",
+        "A gentle pinch helps estimate how much skin can be spared for comfortable closure."
+      ],
+      [
+        "Preparing the eye",
+        "Anesthesia and protection",
+        "Your team confirms the plan and provides anesthesia. Numbing medicine can sting briefly.",
+        "The skin is cleaned, the area is draped and the surface of the eye is protected."
+      ],
+      [
+        "Following the marks",
+        "An opening in the crease",
+        "With the eye closed, the surgeon follows the lower marking along the crease.",
+        "A second line defines the fold selected for removal. The outline can differ between your two eyes."
+      ],
+      [
+        "Lifting the fold",
+        "The layer underneath",
+        "The surgeon lifts and separates the marked skin from the muscle underneath.",
+        "In this skin-only example, that muscle stays in place to help you blink."
+      ],
+      [
+        "Checking the layers",
+        "Preserve useful volume",
+        "A separate decision concerns fullness near the nose. Some patients need a limited adjustment to fat. Others need none.",
+        "The surgeon checks the area for bleeding before closing."
+      ],
+      [
+        "Closing the crease",
+        "Fine stitches",
+        "The skin edges come together along the planned crease.",
+        "The surgeon places fine stitches, then checks the contour and how the eyelids rest."
       ],
       [
         "While you heal",
         "Ask about stitch removal",
-        "Expect some swelling or bruising. Dryness or uneven folds can persist.",
-        "Ask when to return and how to protect your eyes."
+        "Swelling and bruising can make the two sides look different early on.",
+        "Ask when to return. Report trouble closing an eye promptly. Sudden vision loss or severe pain needs emergency care."
       ],
       [
-        "Will this help my view?",
+        "What would you leave?",
         "Ask Dr. V",
-        "Ask which part of your exam suggests a benefit, and what might stay the same.",
-        "Get emergency care for sudden vision loss or severe eye pain."
+        "Ask Doctor V to show you which tissue contributes to the heaviness on each side.",
+        "What would he change, what would he preserve, and why?"
       ]
+    ],
+    "actions": [
+      "intro",
+      "fold",
+      "low",
+      "lowbrow",
+      "blink",
+      "skinplan",
+      "mark",
+      "protect",
+      "incise",
+      "excise",
+      "preserve",
+      "sew",
+      "heal",
+      "ask"
     ]
   },
   {
@@ -62,51 +124,82 @@
     "title": "Lower eyelid surgery",
     "refs": [
       "lid1",
-      "mohs1"
+      "mohs1",
+      "lowerstudy"
     ],
     "scenes": [
       [
         "Lower eyelid surgery",
-        "Blepharoplasty",
-        "What do you notice beneath your eyes? Fullness, loose skin, or a shadow?",
-        "These concerns can have different causes."
+        "Understanding under-eye bags",
+        "An under-eye bag and a hollow just below it can cast a shadow together.",
+        "The best approach depends on the reason for that contour."
       ],
       [
-        "At your visit",
-        "Support and dryness",
-        "Doctor V can check how firmly the lower lid rests against the eye.",
-        "Mention watering, dryness and any earlier eyelid work."
+        "Testing lid support",
+        "How does it spring back?",
+        "The surgeon may gently draw the lid away and check how it returns to the eye.",
+        "Loose support, dry eyes or an earlier operation can change the plan."
       ],
       [
-        "Weigh your options",
-        "What matters to you?",
-        "Surgery may change fullness but may leave skin color or fine lines unchanged.",
-        "Choosing no procedure is also an option."
+        "Choosing a route",
+        "Inside or beneath the lashes",
+        "An incision inside the lower lid can reach the fat without an outer skin incision.",
+        "A line below the lashes is another option when skin or other tissue needs attention."
       ],
       [
-        "Two approaches",
-        "Inside or below the lid",
-        "Ask about anesthesia. An incision can sit just beneath the lashes or inside the lid.",
-        "The choice depends on which tissues need attention."
+        "Preparing the eye",
+        "One inside-lid approach",
+        "Here is one example using the inside route. The team provides anesthesia and prepares the area.",
+        "A protective shield may cover the front of the eye."
       ],
       [
-        "Changing the contour",
-        "Fat and lid support",
-        "The surgeon may move or remove some fat.",
-        "Loose skin and weak support may need separate attention to protect the lid position."
+        "Opening the lining",
+        "Inside the lower lid",
+        "The surgeon draws the lower lid away from the eye.",
+        "A small opening through its inner lining gives access to the tissue behind it."
+      ],
+      [
+        "Finding the fullness",
+        "Separate fat pockets",
+        "There are several pockets of fat below the eye. They may project by different amounts.",
+        "The surgeon evaluates each while protecting nearby structures, including a muscle that moves the eye."
+      ],
+      [
+        "Moving volume",
+        "Softening the transition",
+        "In this example, the surgeon gently moves some fat over the bony rim toward the hollow and secures it.",
+        "In other eyes, removing a small amount or leaving it alone may be preferable."
+      ],
+      [
+        "Returning the lid",
+        "Recheck support",
+        "After checking for bleeding, the surgeon returns the lid to position. An inner incision may heal without skin stitches.",
+        "If support is weak, tightening the outer corner may be a separate part of the plan."
       ],
       [
         "While you heal",
         "Plan a follow-up",
-        "Bruising and swelling can hide the early contour.",
-        "Possible problems include dryness, asymmetry or a lid that pulls away."
+        "Swelling and bruising can hide the early contour. The lid can pull down, and dryness or double vision can occur.",
+        "Severe pain or sudden vision loss needs emergency care."
       ],
       [
-        "What will stay the same?",
+        "What will stay?",
         "Ask Dr. V",
-        "Ask what the operation could change in your case and when to call for help.",
-        "Sudden vision loss or severe eye pain needs emergency care."
+        "Ask Doctor V to point out the difference between bulging fat, loose skin and a hollow.",
+        "Which part of my concern will this operation address, and which might remain?"
       ]
+    ],
+    "actions": [
+      "intro",
+      "support",
+      "lowerplan",
+      "protect",
+      "loweropen",
+      "lowerfat",
+      "lowerredrape",
+      "lowerfinish",
+      "heal",
+      "ask"
     ]
   },
   {
@@ -117,7 +210,8 @@
     "title": "Ptosis repair",
     "refs": [
       "lid5",
-      "sling1"
+      "sling1",
+      "ptosisOps"
     ],
     "scenes": [
       [
@@ -139,16 +233,28 @@
         "Other causes, including nerve problems, need a different approach."
       ],
       [
-        "Inside the crease",
-        "The lifting attachment",
-        "In one common repair the surgeon reaches the attachment through the eyelid crease.",
-        "Ask if you might be awake with numbing medicine."
+        "The crease",
+        "Plan the opening",
+        "A skin crease approach is one way to reach the lifting attachment.",
+        "Your surgeon marks the lid and gives anesthesia. Some adults can stay awake for part of the repair."
       ],
       [
-        "Adjusting the lift",
-        "The goal is a safer view",
-        "Stitches secure the lifting tissue in a new position.",
-        "If you are awake, the team may ask you to open your eyes to check the height."
+        "Finding the lift",
+        "Look beneath the muscle",
+        "Through the crease, the surgeon separates the layers and identifies the tendon that lifts the lid.",
+        "This example shows a stretched attachment above the firm plate in the eyelid."
+      ],
+      [
+        "Reattaching the tendon",
+        "Returning the pull",
+        "The surgeon brings the lifting tissue forward and secures it to the firm lid plate with stitches.",
+        "This transfers the pull of the muscle to the eyelid edge."
+      ],
+      [
+        "Checking the height",
+        "Adjusting the contour",
+        "If you are awake, you may be asked to open your eyes.",
+        "The surgeon can adjust the lift, check closure and finish the skin incision with fine stitches."
       ],
       [
         "While you heal",
@@ -162,6 +268,17 @@
         "Ask how your surgeon will balance a clearer view with protecting the eye.",
         "Get emergency care for sudden vision loss or severe pain."
       ]
+    ],
+    "actions": [
+      "intro",
+      "measure",
+      "fold",
+      "mark",
+      "levatoropen",
+      "levatorfix",
+      "liftcheck",
+      "heal",
+      "ask"
     ]
   },
   {
@@ -172,7 +289,8 @@
     "title": "Brow suspension",
     "refs": [
       "sling1",
-      "lid5"
+      "lid5",
+      "ptosisOps"
     ],
     "scenes": [
       [
@@ -194,16 +312,28 @@
         "A higher lid can leave the surface exposed."
       ],
       [
-        "A flexible link",
-        "From eyelid to brow",
-        "If a sling is appropriate, the surgeon places a strip of material beneath the skin.",
-        "It connects the upper lid to the forehead muscle."
+        "Mapping a path",
+        "Lid to forehead",
+        "The team gives anesthesia. The surgeon marks points near the lid and brow for a sling.",
+        "The material and pattern can vary."
+      ],
+      [
+        "Passing the sling",
+        "A link under the skin",
+        "Through small openings, the surgeon guides the sling under the skin between the lid and the forehead.",
+        "The sling links the upper eyelid to the action of the forehead muscle."
+      ],
+      [
+        "Setting the tension",
+        "Balancing lift and closure",
+        "The surgeon adjusts the tension and secures the sling under the skin.",
+        "The openings are closed, and the team checks how the lid rests."
       ],
       [
         "Sharing the lift",
-        "The brow helps open the lid",
-        "Raising the brow can then help raise the lid.",
-        "Ask what material and anesthesia are planned, and how the movement may feel."
+        "Watch the brow",
+        "The forehead can now help raise the eyelid when the brow moves up.",
+        "Movement may differ from the other side, especially when looking down."
       ],
       [
         "While you heal",
@@ -217,6 +347,17 @@
         "Ask how to spot dryness and who to contact if the eye gets red or sore.",
         "Seek emergency care for severe pain or sudden vision loss."
       ]
+    ],
+    "actions": [
+      "intro",
+      "measure",
+      "blink",
+      "slingmark",
+      "slingpass",
+      "slingtie",
+      "slingmove",
+      "heal",
+      "ask"
     ]
   },
   {
@@ -249,16 +390,22 @@
         "It may leave a separate drooping eyelid or extra skin that needs its own discussion."
       ],
       [
-        "One approach",
-        "A direct brow lift",
-        "In a direct lift, the surgeon removes a strip of skin just above the brow.",
-        "Other approaches have different scar locations."
+        "Drawing the outline",
+        "Direct lift above the brow",
+        "For a direct lift, the surgeon marks the skin just above the brow while comparing both sides.",
+        "Your team gives anesthesia and prepares the skin."
       ],
       [
-        "Supporting the brow",
-        "Discuss the scar",
-        "Bringing the edges together raises the brow.",
-        "Ask how much movement is realistic, where the scar may show and what anesthesia is planned."
+        "Removing the strip",
+        "Protecting deeper structures",
+        "The surgeon follows the outline and separates a measured strip of tissue.",
+        "Care is taken around nerves that supply feeling to the forehead."
+      ],
+      [
+        "Raising the brow",
+        "Support and closure",
+        "The surgeon brings the tissues together to raise the brow and closes the skin with stitches.",
+        "The scar sits near the upper brow hairs. Other techniques leave scars elsewhere."
       ],
       [
         "While you heal",
@@ -272,6 +419,16 @@
         "Ask to see where the incision would sit and how the team checks healing.",
         "Get emergency care for sudden vision loss or severe eye pain."
       ]
+    ],
+    "actions": [
+      "intro",
+      "measure",
+      "lowbrow",
+      "browmark",
+      "browcut",
+      "browfix",
+      "heal",
+      "ask"
     ]
   },
   {
@@ -282,7 +439,8 @@
     "title": "Entropion repair",
     "refs": [
       "mal1",
-      "mal4"
+      "mal4",
+      "malOps"
     ],
     "scenes": [
       [
@@ -304,16 +462,28 @@
         "Protection for the eye surface may be needed right away."
       ],
       [
-        "Turning the edge out",
-        "Redirecting the lashes",
-        "For some lids, stitches help rotate the edge away from the eye.",
-        "Other repairs adjust the tissue that pulls the lower lid down."
+        "Examining the turn",
+        "An inward roll",
+        "The surgeon identifies the part of the lid rolling inward and numbs the area.",
+        "This example combines rotating stitches with added support for a loose outer corner."
       ],
       [
-        "Adding support",
-        "The outer corner",
-        "The surgeon may also tighten a loose lid at its outer corner.",
-        "Ask which parts of the repair you need and how the area will be numbed."
+        "Turning the edge",
+        "Rotating stitches",
+        "Stitches pass from deeper tissue through the lower lid to the skin below the lashes.",
+        "As the stitches are tied, the edge turns away from the eye."
+      ],
+      [
+        "Strengthening the corner",
+        "A shorter support",
+        "If needed, the surgeon frees the loose outer end of the lower lid and prepares a short strip of its firm backing.",
+        "The strip is secured at the outer rim of the eye socket."
+      ],
+      [
+        "Checking the lashes",
+        "Close and check",
+        "The surgeon closes the corner and checks the position of the lashes against the eye.",
+        "Scarring inside the lid may require another approach."
       ],
       [
         "While you heal",
@@ -327,6 +497,17 @@
         "Ask whether your cornea needs extra protection before or after repair.",
         "Seek emergency care for severe pain or sudden vision loss."
       ]
+    ],
+    "actions": [
+      "intro",
+      "exam",
+      "blink",
+      "inward",
+      "rotate",
+      "strip",
+      "corner",
+      "heal",
+      "ask"
     ]
   },
   {
@@ -337,7 +518,8 @@
     "title": "Ectropion repair",
     "refs": [
       "mal0",
-      "mal4"
+      "mal4",
+      "malOps"
     ],
     "scenes": [
       [
@@ -359,16 +541,28 @@
         "Ask what is driving the change in your case."
       ],
       [
-        "Restoring contact",
-        "Support at the corner",
-        "For a loose lid, the surgeon may shorten and reattach supporting tissue near the outer corner.",
-        "The aim is closer contact with the eye."
+        "Freeing the corner",
+        "A loose lower lid",
+        "In this example, the problem is looseness. After anesthesia the surgeon opens the outer corner.",
+        "The loose lower lid attachment is released so its support can be adjusted."
       ],
       [
-        "When skin is tight",
-        "A possible skin graft",
-        "If scar tissue has shortened the skin, releasing the scar may leave a gap.",
-        "A small skin graft from another site can add length."
+        "Shortening the lid",
+        "A strip of firm tissue",
+        "The surgeon prepares a short strip from the firm part of the lower lid.",
+        "The amount of shortening depends on the looseness found during the exam."
+      ],
+      [
+        "Restoring contact",
+        "Anchor and close",
+        "The surgeon secures the strip to tissue over the outer socket rim.",
+        "After checking how the lid rests against the eye, the surgeon closes the corner."
+      ],
+      [
+        "Another option",
+        "When scarring pulls down",
+        "A short scarred lid may also need skin. The surgeon releases the scar and fits a skin graft into the gap.",
+        "A dressing can help protect the graft during healing."
       ],
       [
         "While you heal",
@@ -382,6 +576,17 @@
         "Ask if the drainage system itself also needs testing.",
         "Sudden vision loss or severe eye pain calls for emergency care."
       ]
+    ],
+    "actions": [
+      "intro",
+      "support",
+      "blink",
+      "release",
+      "strip",
+      "corner",
+      "graft",
+      "heal",
+      "ask"
     ]
   },
   {
@@ -392,7 +597,8 @@
     "title": "Loose upper lid repair",
     "refs": [
       "fles0",
-      "mal4"
+      "mal4",
+      "malOps"
     ],
     "scenes": [
       [
@@ -414,16 +620,22 @@
         "Surgery may be discussed if protection alone is insufficient."
       ],
       [
-        "Supporting the lid",
-        "Tightening loose tissue",
-        "One approach shortens loose eyelid tissue.",
-        "The amount and location depend on where the lid has lost support."
+        "Locating the stretch",
+        "A loose upper lid",
+        "If tightening is appropriate, the surgeon decides where the upper lid has too much slack.",
+        "Here is one approach using the outer corner. Anesthesia is given first."
       ],
       [
-        "A steadier edge",
-        "The goal during sleep",
-        "The surgeon secures the lid so it is less likely to roll outward.",
-        "Ask how this affects blinking and what anesthesia to expect."
+        "Shortening the support",
+        "Upper eyelid",
+        "The surgeon opens the outer corner and releases the loose upper attachment.",
+        "A strip of the firm upper lid is prepared to restore tension."
+      ],
+      [
+        "Securing the lid",
+        "Rebuild the corner",
+        "The surgeon anchors the shortened support to tissue at the outside of the socket and closes the skin.",
+        "The lid should remain mobile enough to blink."
       ],
       [
         "While you heal",
@@ -437,6 +649,16 @@
         "Ask which morning symptoms to track and when to have the lid checked again.",
         "Sudden vision loss or severe pain needs emergency care."
       ]
+    ],
+    "actions": [
+      "intro",
+      "exam",
+      "blink",
+      "flopmark",
+      "flopstrip",
+      "flopfix",
+      "heal",
+      "ask"
     ]
   },
   {
@@ -447,7 +669,8 @@
     "title": "Upper eyelid weight",
     "refs": [
       "mal2",
-      "mal8"
+      "mal8",
+      "facOps"
     ],
     "scenes": [
       [
@@ -469,16 +692,22 @@
         "Ask what other protection you need."
       ],
       [
-        "Beneath the skin",
+        "A crease opening",
+        "Plan the pocket",
+        "After anesthesia, the surgeon opens the natural upper lid crease.",
+        "A small pocket is prepared under the closing muscle, over the firm plate in the lid."
+      ],
+      [
+        "Fitting the weight",
         "A small implant",
-        "If an implant is chosen, the surgeon places a small gold or platinum weight inside the upper lid.",
-        "Ask about material sensitivities."
+        "A thin gold or platinum weight is positioned in the pocket.",
+        "Stitches secure it to the firm lid plate, then the overlying tissue and skin are closed."
       ],
       [
         "Gravity helps",
         "Closure can still vary",
-        "When you relax the muscle that opens the eye, gravity helps the weighted lid move down.",
-        "Lying flat may change the effect."
+        "Releasing the muscle that opens the eye lets gravity help the weighted lid descend.",
+        "Closure can still vary, particularly when you lie flat."
       ],
       [
         "While you heal",
@@ -492,6 +721,16 @@
         "Ask how to check closure at night and what to do if the eye stays open.",
         "Get emergency care for severe pain or sudden vision loss."
       ]
+    ],
+    "actions": [
+      "intro",
+      "blink",
+      "trial",
+      "weightopen",
+      "implant",
+      "weighted",
+      "heal",
+      "ask"
     ]
   },
   {
@@ -502,7 +741,8 @@
     "title": "Partial lid closure",
     "refs": [
       "mal2",
-      "tars0"
+      "tars0",
+      "tarOps"
     ],
     "scenes": [
       [
@@ -524,16 +764,22 @@
         "Ask whether the proposed closure would be temporary or longer lasting."
       ],
       [
-        "Bringing lids together",
-        "One possible location",
-        "The surgeon joins part of the upper and lower lids, sometimes near the outer corner.",
-        "Ask how the area will be numbed."
+        "Marking the opening",
+        "Temporary protection",
+        "For one temporary closure, the surgeon selects a short stretch of the lid edges and numbs the area.",
+        "The size and position of the opening depend on the protection needed."
       ],
       [
+        "Placing the stitch",
+        "Small protective pads",
+        "The surgeon passes a stitch through the upper and lower lids.",
+        "Small pads can spread pressure across the skin as the stitch is tightened."
+      ],
+      [
+        "Joining the lids",
         "A smaller opening",
-        "Protection and side vision",
-        "Less surface is exposed as the eye heals.",
-        "How much of your side view changes depends on where and how far the lids are joined."
+        "The edges meet over part of the eye. The remaining opening can allow examination and drops.",
+        "The team checks that the repair shields the vulnerable area."
       ],
       [
         "While you heal",
@@ -547,6 +793,16 @@
         "Ask what signs of healing would make it safe to adjust or reverse the closure.",
         "Seek emergency care for severe pain or sudden vision loss."
       ]
+    ],
+    "actions": [
+      "intro",
+      "blink",
+      "measure",
+      "closeplan",
+      "bolster",
+      "join",
+      "heal",
+      "ask"
     ]
   },
   {
@@ -579,16 +835,28 @@
         "An excision can remove the visible spot, but further treatment may still be needed."
       ],
       [
-        "On the day",
-        "Numbing the eyelid",
-        "A local anesthetic injection can sting briefly.",
-        "You may feel touch or pressure. Tell the team if you feel pain."
+        "Outlining the area",
+        "One excisional biopsy",
+        "In this example, the surgeon marks a small spot away from the lid edge and numbs the area.",
+        "A lesion touching the lashes or the tear opening may need a different plan."
       ],
       [
-        "Checking the sample",
-        "The pathology lab",
-        "The surgeon removes the planned tissue and may close the area with stitches.",
-        "A specialist examines the sample under a microscope."
+        "Lifting the sample",
+        "Removing the visible spot",
+        "The surgeon follows the outline and gently separates the spot from the tissue beneath it.",
+        "The sample is saved for laboratory examination."
+      ],
+      [
+        "Repairing the opening",
+        "Fine stitches",
+        "The surgeon controls bleeding, checks that the edges meet without pulling the lid and closes the wound.",
+        "Some small sites are left to heal without stitches."
+      ],
+      [
+        "Checking the tissue",
+        "A pathology report",
+        "A specialist looks at thin sections under a microscope to identify the tissue.",
+        "The findings can change whether you need further treatment."
       ],
       [
         "After your visit",
@@ -602,6 +870,17 @@
         "Ask whom to contact if results have not arrived by the agreed date.",
         "Get emergency care for severe pain or sudden vision loss."
       ]
+    ],
+    "actions": [
+      "intro",
+      "exam",
+      "sampleplan",
+      "samplemark",
+      "samplelift",
+      "sampleclose",
+      "lab",
+      "heal",
+      "ask"
     ]
   },
   {
@@ -612,7 +891,8 @@
     "title": "Chalazion drainage",
     "refs": [
       "les0",
-      "les2"
+      "les2",
+      "chalOps"
     ],
     "scenes": [
       [
@@ -634,16 +914,22 @@
         "A persistent or unusual lump may need drainage or a sample for testing."
       ],
       [
-        "On the day",
-        "Numbing the lid",
-        "Numbing medicine may sting briefly. A small clamp can steady the lid.",
-        "You may feel pressure. Tell the team about pain."
+        "Steadying the lid",
+        "After numbing medicine",
+        "A small clamp holds the eyelid steady and helps limit bleeding.",
+        "The surgeon turns the eyelid over so the inner surface is visible."
       ],
       [
-        "Releasing the contents",
-        "Often inside the lid",
-        "The surgeon makes a small opening, often on the inner surface of the lid, and clears the contents.",
-        "Never try to drain it yourself."
+        "Opening the lump",
+        "The inner surface",
+        "The surgeon makes a small opening over the lump on the inside of the lid.",
+        "A small scoop helps clear the trapped material."
+      ],
+      [
+        "Returning the lid",
+        "Check the site",
+        "The surgeon removes the clamp and checks for bleeding. An inner opening often needs no stitches.",
+        "A sample may go to the lab if the lump is unusual or keeps returning."
       ],
       [
         "While you heal",
@@ -657,6 +943,16 @@
         "Ask when to have a persistent lump checked again and whether testing is needed.",
         "Get emergency care for severe pain or sudden vision loss."
       ]
+    ],
+    "actions": [
+      "intro",
+      "exam",
+      "warm",
+      "clamp",
+      "drain",
+      "cystfinish",
+      "heal",
+      "ask"
     ]
   },
   {
@@ -667,7 +963,8 @@
     "title": "Mohs surgery near the eye",
     "refs": [
       "mohs0",
-      "les2"
+      "les2",
+      "mohsOps"
     ],
     "scenes": [
       [
@@ -689,16 +986,22 @@
         "Ask where each part of care will happen."
       ],
       [
-        "One layer at a time",
-        "The Mohs surgeon",
-        "After numbing the area, the skin surgeon removes a thin layer of tissue.",
-        "The team maps the sample to its location on the skin."
+        "The first layer",
+        "Numb and outline",
+        "The Mohs surgeon confirms the biopsy site, marks the area and numbs the skin.",
+        "The visible cancer and a thin layer around it are removed."
       ],
       [
-        "Checking the edges",
-        "Time in the lab",
-        "While you wait, the margins are checked under a microscope.",
-        "If cancer remains at an edge, another layer may be taken from that area."
+        "Mapping the sample",
+        "Keep the orientation",
+        "The tissue is marked and mapped to show where each part came from.",
+        "Thin sections are prepared while you wait."
+      ],
+      [
+        "Checking the margins",
+        "A focused second stage",
+        "The surgeon checks the edges under a microscope. If cancer remains, the map guides removal of another layer just where it is needed.",
+        "These checks repeat until the examined margins are clear."
       ],
       [
         "Planning the repair",
@@ -712,6 +1015,16 @@
         "Confirm your dressing instructions and who to call between removal and repair.",
         "Seek emergency care for severe pain or sudden vision loss."
       ]
+    ],
+    "actions": [
+      "intro",
+      "exam",
+      "sampleplan",
+      "samplemark",
+      "mohsmap",
+      "mohscheck",
+      "heal",
+      "ask"
     ]
   },
   {
@@ -723,7 +1036,8 @@
     "title": "Eyelid reconstruction",
     "refs": [
       "mohs0",
-      "les2"
+      "les2",
+      "mohsOps"
     ],
     "scenes": [
       [
@@ -745,16 +1059,28 @@
         "When that would create too much tension, the surgeon may bring in more tissue."
       ],
       [
-        "A flap",
-        "Moving nearby tissue",
-        "A flap moves nearby tissue into the opening while keeping a connection to its blood supply.",
-        "Some repairs take more than one operation."
+        "After removal",
+        "Check the opening",
+        "Once the cancer is cleared, the reconstructive surgeon examines the size, depth and location of the opening.",
+        "This example involves skin below the lashes. A full thickness defect needs a different repair."
       ],
       [
-        "A skin graft",
-        "From a separate site",
-        "A graft is tissue moved from another location.",
-        "It relies on the new site as it heals. Ask which approach fits your eyelid."
+        "One option is a flap",
+        "Tissue stays connected",
+        "The surgeon outlines and lifts nearby skin while leaving a base attached for blood supply.",
+        "The flap moves into the opening and is secured with stitches."
+      ],
+      [
+        "Another option is a graft",
+        "A separate piece of skin",
+        "For a graft, the surgeon takes a thin piece of skin from a separate site and shapes it to fit.",
+        "Stitches hold it against the new surface as it heals."
+      ],
+      [
+        "Checking lid position",
+        "Protect the eye",
+        "The team checks lid contact and how the eye closes before applying a dressing.",
+        "Some repairs need a second operation, so ask how long the eye may be covered."
       ],
       [
         "While you heal",
@@ -768,6 +1094,17 @@
         "Ask whether the eye will be covered and how long you may need help at home.",
         "Seek emergency care for sudden vision loss or severe pain."
       ]
+    ],
+    "actions": [
+      "intro",
+      "exam",
+      "sampleplan",
+      "defect",
+      "flap",
+      "graft",
+      "sampleclose",
+      "heal",
+      "ask"
     ]
   },
   {
@@ -779,7 +1116,8 @@
     "title": "Temporal artery biopsy",
     "refs": [
       "temp0",
-      "temp5"
+      "temp5",
+      "biopOps"
     ],
     "scenes": [
       [
@@ -801,16 +1139,28 @@
         "Follow your medical team's instructions."
       ],
       [
+        "Locating the artery",
         "Near the temple",
-        "A small artery sample",
-        "The surgeon locates an artery near the temple and numbs the skin.",
-        "A short section of the vessel is removed through a small incision."
+        "The surgeon finds a branch of the artery near the temple and marks its course.",
+        "Numbing medicine is given before a small skin incision."
       ],
       [
-        "Looking for inflammation",
-        "The pathology lab",
-        "The skin is closed with stitches. A specialist examines the artery wall under a microscope.",
-        "A negative sample alone may not rule out disease."
+        "Exposing a branch",
+        "Isolate the sample",
+        "The surgeon gently separates a short section of artery from the tissue around it.",
+        "The vessel is secured on both sides of the planned sample."
+      ],
+      [
+        "Taking the sample",
+        "Close and test",
+        "The segment between those ties is removed for testing. The surgeon checks for bleeding and closes the skin.",
+        "A specialist examines the artery wall under a microscope."
+      ],
+      [
+        "Putting results together",
+        "A negative test has limits",
+        "Inflammation can affect just part of an artery. A normal sample alone may not exclude the disease.",
+        "The team considers the result alongside your symptoms, blood tests and imaging."
       ],
       [
         "After the biopsy",
@@ -824,6 +1174,17 @@
         "Ask Doctor V how the result fits with the rest of your tests.",
         "Any sudden change in vision needs immediate emergency care."
       ]
+    ],
+    "actions": [
+      "intro",
+      "exam",
+      "blink",
+      "arterymap",
+      "arteryopen",
+      "arterytake",
+      "lab",
+      "heal",
+      "ask"
     ]
   },
   {
@@ -834,7 +1195,8 @@
     "title": "External DCR",
     "refs": [
       "lac2",
-      "stent1"
+      "stent1",
+      "lacOps"
     ],
     "scenes": [
       [
@@ -856,16 +1218,28 @@
         "Ask about the external approach, alternatives through the nose and anesthesia."
       ],
       [
-        "An external approach",
-        "Beside the nose",
-        "Through a small skin incision near the nose, the surgeon makes an opening through a thin area of bone.",
-        "This connects the tear sac to the nose."
+        "Reaching the tear sac",
+        "External approach",
+        "After anesthesia, the surgeon makes a small skin incision near the bridge of the nose.",
+        "The tissue is gently moved aside to reach the tear sac and the bone underneath."
       ],
       [
-        "Bypassing the blockage",
-        "A new path for tears",
-        "Tears can now take a shorter path around the blocked duct.",
-        "A soft tube may hold the route open during healing."
+        "Creating a window",
+        "Through a thin bone",
+        "Here is a cutaway view. The surgeon makes a small window in the bone separating the tear sac and the nose.",
+        "The blocked duct below stays in place."
+      ],
+      [
+        "Connecting the linings",
+        "A shorter route",
+        "The surgeon opens the sac and the lining inside the nose, bringing the edges together to form the new channel.",
+        "A temporary silicone tube may be placed to support healing."
+      ],
+      [
+        "Checking the bypass",
+        "Closing the skin",
+        "The surgeon checks the new route and closes the skin incision.",
+        "Notice how tears can travel from the sac directly into the nose instead of passing through the blocked duct."
       ],
       [
         "While you heal",
@@ -879,6 +1253,17 @@
         "Ask how drainage will be checked after healing.",
         "Seek emergency care for heavy bleeding, severe eye pain or sudden vision loss."
       ]
+    ],
+    "actions": [
+      "intro",
+      "exam",
+      "tearmap",
+      "dcrskin",
+      "dcrbone",
+      "dcrlink",
+      "dcrflow",
+      "heal",
+      "ask"
     ]
   },
   {
@@ -911,16 +1296,22 @@
         "Widening the entrance alone may not solve a deeper blockage."
       ],
       [
-        "Opening the entrance",
-        "Numbing the area",
-        "If a procedure is planned, ask about numbing medicine and what you may feel.",
-        "The surgeon gently widens the small opening."
+        "Finding the entrance",
+        "An enlarged view",
+        "The surgeon numbs the area and gently turns the lid to see the tiny tear opening.",
+        "The opening is checked along with the direction of the channel beneath it."
+      ],
+      [
+        "Widening the tip",
+        "First the opening stretches",
+        "A fine tapered instrument gently widens the entrance.",
+        "If the tight rim is likely to narrow again, the surgeon may recommend a small surgical enlargement."
       ],
       [
         "Making more room",
-        "A wider entry for tears",
-        "A small cut can enlarge the opening so tears can enter more easily.",
-        "In selected cases a temporary tube may help maintain the opening."
+        "A small enlargement",
+        "In one approach, the surgeon trims a tiny piece at the opening so it stays wider.",
+        "The team checks the passage. In some cases a soft tube helps support it."
       ],
       [
         "While you heal",
@@ -934,6 +1325,16 @@
         "Ask which findings suggest the narrow entrance explains your watering.",
         "Seek emergency care for severe pain or sudden vision loss."
       ]
+    ],
+    "actions": [
+      "intro",
+      "exam",
+      "tearmap",
+      "punctloc",
+      "dilate",
+      "snip",
+      "heal",
+      "ask"
     ]
   },
   {
@@ -944,7 +1345,8 @@
     "title": "Tear duct stenting",
     "refs": [
       "stent4",
-      "stent1"
+      "stent1",
+      "lacOps"
     ],
     "scenes": [
       [
@@ -966,16 +1368,22 @@
         "Ask which purpose applies to you."
       ],
       [
-        "Placing the stent",
-        "Through the tear opening",
-        "The surgeon guides a thin tube through a small opening on the eyelid.",
-        "The route depends on the blockage and the planned procedure."
+        "Preparing the openings",
+        "One type of stent",
+        "With anesthesia, the surgeon gently widens the tiny openings at the inner corner.",
+        "This example shows a tube that passes through both the upper and lower channels."
       ],
       [
-        "What you may notice",
-        "Near the inner corner",
-        "With some tubes you may see a tiny loop near the corner of the eye.",
-        "Avoid pulling it. Call the team if it shifts or rubs."
+        "Guiding a tube",
+        "Into the nose",
+        "The surgeon guides the ends of a soft silicone tube along the drainage pathway and into the nose.",
+        "The exact path depends on whether a new bypass was also made."
+      ],
+      [
+        "Checking the loop",
+        "Keep the lids free",
+        "The ends are secured inside the nose, leaving a small loop at the inner corner without excess tension.",
+        "Call the team if the loop slips or rubs. Avoid pulling it."
       ],
       [
         "While you heal",
@@ -989,6 +1397,16 @@
         "Ask whom to call if the tube slips before your next appointment.",
         "Seek emergency care for severe eye pain or sudden vision loss."
       ]
+    ],
+    "actions": [
+      "intro",
+      "exam",
+      "tearmap",
+      "dilate",
+      "stentpath",
+      "stentloop",
+      "heal",
+      "ask"
     ]
   },
   {
@@ -999,7 +1417,8 @@
     "title": "Orbital decompression",
     "refs": [
       "orb0",
-      "retr1"
+      "retr1",
+      "orbOps"
     ],
     "scenes": [
       [
@@ -1021,16 +1440,28 @@
         "Planned surgery for stable bulging usually waits until inflammation has settled."
       ],
       [
-        "Inside the socket",
-        "Making space",
-        "Under anesthesia, the surgeon may remove part of a bony wall of the socket, some fat, or both.",
-        "The approach depends on your scans."
+        "Choosing a wall",
+        "A view inside the socket",
+        "The surgeon studies your scans to select an approach. This example shows the inner wall next to the sinuses.",
+        "After anesthesia, that wall can be reached through the nose or near the eye."
       ],
       [
-        "A change in position",
-        "Room for soft tissue",
-        "Extra space allows tissue to expand away from the eye so it can sit farther back.",
-        "The amount of movement varies."
+        "Creating more space",
+        "A selected area of bone",
+        "The surgeon removes part of the selected bony wall, protecting nearby structures.",
+        "The exact area and number of walls treated can differ between eyes."
+      ],
+      [
+        "Releasing pressure",
+        "Soft tissue can expand",
+        "The lining of the socket is opened so soft tissue can expand into the space created.",
+        "In selected cases the surgeon also removes fat. The eye may settle farther back."
+      ],
+      [
+        "Checking vision",
+        "Movement may change",
+        "The team checks for bleeding and monitors vision and eye movement after the procedure.",
+        "The amount of change varies. Double vision may develop or worsen."
       ],
       [
         "While you heal",
@@ -1044,6 +1475,17 @@
         "Ask whether eye alignment or lid position might need attention later.",
         "Seek emergency care for sudden vision change or severe pain."
       ]
+    ],
+    "actions": [
+      "intro",
+      "measure",
+      "orbitmap",
+      "orbaccess",
+      "orbbone",
+      "orbshift",
+      "orbcheck",
+      "heal",
+      "ask"
     ]
   },
   {
@@ -1055,7 +1497,8 @@
     "title": "Eye muscle surgery",
     "refs": [
       "ted2",
-      "retr1"
+      "retr1",
+      "alignOps"
     ],
     "scenes": [
       [
@@ -1077,16 +1520,28 @@
         "If socket surgery is needed, that usually comes first."
       ],
       [
-        "Outside the eyeball",
-        "Adjusting muscle pull",
-        "Under anesthesia, the surgeon reaches a muscle on the outside of the eye.",
-        "One approach changes where the muscle attaches."
+        "Reaching the muscle",
+        "One horizontal recession",
+        "Here is one example of weakening the pull of a muscle. After anesthesia, the surgeon opens the thin covering over the white of the eye.",
+        "The muscle is gently isolated from nearby tissue."
       ],
       [
-        "Changing the balance",
-        "Aiming for one image",
-        "Moving the attachment changes the muscle's pull.",
-        "The goal may be single vision looking straight ahead, even if other directions remain difficult."
+        "Securing the muscle",
+        "Support before release",
+        "Stitches secure the muscle near its attachment.",
+        "The surgeon then separates the attachment from the eye while keeping control of the muscle with the stitches."
+      ],
+      [
+        "Moving the attachment",
+        "A change in pull",
+        "The surgeon secures the muscle farther back on the eye to reduce its pull, then closes the covering.",
+        "Other muscles may need a different adjustment."
+      ],
+      [
+        "Checking alignment",
+        "One image where it matters",
+        "Your team checks how the eyes point after surgery.",
+        "You may still notice double vision when looking in certain directions, even if straight ahead is easier."
       ],
       [
         "While you heal",
@@ -1100,6 +1555,17 @@
         "Ask which everyday tasks are most likely to improve and when your alignment will be checked.",
         "Severe pain or sudden vision loss needs emergency care."
       ]
+    ],
+    "actions": [
+      "intro",
+      "measure",
+      "pair",
+      "muscleopen",
+      "musclesuture",
+      "muscleshift",
+      "paircheck",
+      "heal",
+      "ask"
     ]
   },
   {
@@ -1111,7 +1577,8 @@
     "title": "Eyelid retraction repair",
     "refs": [
       "retr0",
-      "retr1"
+      "retr1",
+      "lidOps"
     ],
     "scenes": [
       [
@@ -1133,16 +1600,22 @@
         "Your team may address those problems first."
       ],
       [
-        "Lowering a high lid",
-        "Releasing the pull",
-        "For an upper lid that sits too high, the surgeon may loosen tissue that lifts it.",
-        "This allows the lid to rest lower."
+        "Reaching the lift",
+        "A high upper lid",
+        "After anesthesia, the surgeon may open the upper crease to reach the tissue pulling the lid upward.",
+        "This example shows a high upper lid in thyroid eye disease."
       ],
       [
-        "A different repair",
-        "Supporting a low lower lid",
-        "A lower lid pulled down may need support or added tissue to raise it.",
-        "Ask which lid is involved and what approach fits."
+        "Releasing the pull",
+        "A controlled lowering",
+        "The surgeon loosens or moves back selected lifting tissue so that the lid can rest lower.",
+        "The surgeon checks the curve across the eye and closes the incision."
+      ],
+      [
+        "Checking coverage",
+        "Blink and closure",
+        "The aim is to cover more of the surface without blocking your view.",
+        "If the lower lid is pulled down, a separate repair may involve added tissue or support."
       ],
       [
         "While you heal",
@@ -1156,6 +1629,16 @@
         "Ask how the proposed change could affect comfort and closure at night.",
         "Get emergency care for sudden vision loss or severe pain."
       ]
+    ],
+    "actions": [
+      "intro",
+      "blink",
+      "measure",
+      "levatoropen",
+      "recess",
+      "lowercheck",
+      "heal",
+      "ask"
     ]
   }
 ]

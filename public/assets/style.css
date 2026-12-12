@@ -2400,3 +2400,52 @@ button:disabled:hover {
   .companion-cover { width: min(100%, 10rem); }
   .companion-films .button { width: 100%; }
 }
+
+/* Compare the same symptom across different upper-lid findings. */
+.planning-link, .film-planning {
+  display:flex;
+  width:fit-content;
+  margin-block:.9rem;
+}
+.planning {
+  padding-block:var(--space);
+  border-bottom:1px solid var(--line);
+  scroll-margin-top:1rem;
+}
+.planning .lead {max-width:70ch}
+.planning h2 {margin:.55rem 0 1rem}
+.anatomy-options, .planning-copy {
+  display:grid;
+  gap:clamp(1.4rem,3vw,3.1rem);
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  margin:2rem 0 1.2rem;
+}
+.anatomy-link {
+  display:block;
+  color:var(--ink);
+  text-decoration:none;
+}
+.anatomy-link span {
+  color:var(--teal);
+  text-decoration:underline;
+  font-size:1rem;
+  text-underline-offset:.21em;
+  font-weight:600;
+}
+.anatomy-link img {
+  width:100%;
+  height:auto;
+  border-radius:1rem;
+  display:block;
+}
+.anatomy-link h3 { margin:1rem 0 .3rem; }
+.planning-copy {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:2.8rem}
+.planning article p,.planning-copy p {margin:.8rem 0 1rem}
+.planning details {padding:1rem 0;border-top:1px solid var(--line)}
+.planning summary {cursor:pointer;font-weight:650;color:var(--teal)}
+.planning .muted {font-size:1rem}
+@media(max-width:790px){
+  .anatomy-options, .planning-copy {grid-template-columns:1fr}
+  .anatomy-options article {max-width:34rem}
+  .anatomy-link img {max-width:100%}
+}

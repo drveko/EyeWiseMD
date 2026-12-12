@@ -106,5 +106,69 @@
   "retr0": {
     "url": "https://www.uhd.nhs.uk/uploads/about/docs/our_publications/patient_information_leaflets/Eye_Department/Eyelid_retraction_081-21.pdf",
     "title": "University Hospitals Dorset · Eyelid retraction"
+  },
+  "ptosisOps": {
+    "title": "EyeWiki · Aponeurotic Blepharoptosis (Ptosis)",
+    "url": "https://eyewiki.org/Aponeurotic_Ptosis"
+  },
+  "malOps": {
+    "title": "EyeWiki · Ectropion",
+    "url": "https://eyewiki.org/Ectropion"
+  },
+  "tarOps": {
+    "title": "EyeWiki · Tarsorrhaphy",
+    "url": "https://eyewiki.org/Tarsorrhaphy"
+  },
+  "facOps": {
+    "title": "EyeWiki · Facial Reanimation",
+    "url": "https://eyewiki.org/Facial_Reanimation"
+  },
+  "chalOps": {
+    "title": "EyeWiki · Chalazion",
+    "url": "https://eyewiki.org/Chalazion"
+  },
+  "mohsOps": {
+    "title": "American Academy of Dermatology · Mohs surgery",
+    "url": "https://www.aad.org/public/diseases/skin-cancer/types/common/melanoma/mohs-surgery"
+  },
+  "biopOps": {
+    "title": "EyeWiki · Temporal Artery Biopsy",
+    "url": "https://eyewiki.org/Temporal_Artery_Biopsy"
+  },
+  "lacOps": {
+    "title": "EyeWiki · Dacryocystorhinostomy",
+    "url": "https://eyewiki.org/Dacryocystorhinostomy"
+  },
+  "orbOps": {
+    "title": "EyeWiki · Orbital Decompression",
+    "url": "https://eyewiki.org/Orbital_decompression"
+  },
+  "alignOps": {
+    "title": "EyeWiki · Strabismus Surgery, Horizontal",
+    "url": "https://eyewiki.org/Strabismus_Surgery%2C_Horizontal"
+  },
+  "lidOps": {
+    "title": "EyeWiki · Upper Eyelid Retraction",
+    "url": "https://eyewiki.org/Upper_Eyelid_Retraction"
+  },
+  "upperstudy": {
+    "title": "Upper eyelid surgery · Evaluation and treatment planning",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5330792/"
+  },
+  "lowerstudy": {
+    "title": "An update on lower lid blepharoplasty",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5330800/"
+  },
+  "zipfaq": {
+    "title": "Ziplyft · Manufacturer’s physician FAQ",
+    "url": "https://providers.ziplyft.com/physician-faqs/"
+  },
+  "pilot": {
+    "title": "Device-assisted and conventional surgery · Seven-patient preprint",
+    "url": "https://www.medrxiv.org/content/10.64898/2026.10.02.26364300v1.full"
+  },
+  "training": {
+    "title": "ASOPRS · Oculoplastic training",
+    "url": "https://www.asoprs.org/why-choose-an-asoprs-surgeon"
   }
 }

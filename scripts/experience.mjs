@@ -72,7 +72,7 @@ function guide() {
           ? alertLink +
             topics.map((t) => row('/conditions/' + t.slug + '/', prompt(t), t.short)).join('')
           : i === 1
-            ? row('/videos/#animations', 'Explore all patient animations', 'Non-graphic') + '<p>Practice videos below may show graphic surgery.</p>' +
+            ? row('/videos/#animations', 'Explore all patient animations', 'Illustrated steps') + '<p>Practice videos below may show graphic surgery.</p>' +
               practiceVideos.map((v) => row(procedurePath(v), v.title, duration(v))).join('')
             : row('/visit-guide/', 'General visit checklist') +
               topics.map((t) => row('/handouts/' + t.slug + '-visit/', name(t))).join('')
@@ -210,7 +210,7 @@ export function homepage(urgent) {
     <div class="help-row"><span>Unsure where to start?</span><button class="text-link" data-open="guide">Find a guide by question ${glyph('next')}</button></div>
   </section>
   <section class="band"><div class="container feature section">
-    <div><p class="eyebrow">Patient animations</p><h2>See what a procedure involves.</h2><p>Watch short, non-graphic animations about the exam, surgery and recovery. Choose a topic to prepare for your visit with Dr. V.</p>
+    <div><p class="eyebrow">Patient animations</p><h2>See what a procedure involves.</h2><p>Follow each operation step by step, from the first exam through recovery. Choose a topic to prepare for your visit with Dr. V.</p>
     <a class="button" href="/videos/#animations">Explore all ${films.length} animations ${glyph('next')}</a></div>
     <div>${['upper','levator','rebuild','dcr','orbit'].map(id=>films.find(f=>f.id===id)).map(f=>`<a class="resource" href="${filmHref(f)}">${glyph('play')}<span>${esc(f.title)}</span><small>${f.duration}</small></a>`).join('')}<a class="text-link" href="/surgery/">Surgery Theater · May show graphic footage ${glyph('next')}</a></div>
   </div></section>

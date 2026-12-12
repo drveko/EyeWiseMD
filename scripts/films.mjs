@@ -38,13 +38,14 @@ function player(f, slug) {
    <video controls playsinline preload="none" width="1280" height="720" poster="${base}.jpg" aria-label="${esc(f.title)} animation" src="${base}.mp4">
    <track kind="captions" label="English" srclang="en" src="${base}.vtt" default>
    <a href="${base}.mp4">Open the MP4</a></video>
+   ${['upper', 'lower'].includes(f.id) ? '<a class="text-link film-planning" href="/conditions/blepharoplasty/#planning">How does my anatomy affect the plan? →</a>' : ''}
    <div class="film-readout" id="readout-${f.id}" hidden></div>
    <div class="film-links"><button type="button" class="film-large" aria-controls="readout-${f.id}" aria-pressed="false" hidden>Larger captions</button><a href="${guide}#questions">Prepare questions</a><a href="${base}.mp4" download="${f.id}.mp4">Download MP4</a></div>
    <details><summary>Transcript and chapters</summary>
    ${f.scenes
      .map(
        ([title, _, ...sentences], i) => `<section class="film-cue">
-    <h4><button type="button" data-seek="${f.starts[i]}" hidden>${stamp(Math.round(f.starts[i]))}</button><span>${esc(title)}</span></h4>
+    <h4><button type="button" data-step="${i}" data-seek="${f.starts[i]}" hidden>${stamp(Math.round(f.starts[i]))}</button><span>${esc(title)}</span></h4>
     <p>${sentences.map((s, k) => `<span data-line-start="${f.timings[i * 2 + k]}">${esc(s.replace('Doctor V', 'Dr. V'))}</span>`).join(' ')}</p></section>`,
      )
      .join('')}
@@ -73,7 +74,7 @@ export function filmLibrary(slug) {
  <p class="eyebrow">Patient animations · ${list.length} ${list.length === 1 ? 'film' : 'films'}</p>
  <h2>What to expect</h2>
  <p class="film-intro">See what your visit with Dr. V may cover, how a procedure works and what to ask about recovery.</p>
- <p class="film-disclosure">Clinical review pending · Non-graphic illustrations with a synthetic narrator. Your care may differ.</p>
+ <p class="film-disclosure">Clinical review pending · Illustrations show surgical steps, including incisions. A synthetic narrator explains each step. Your care may differ.</p>
  <div class="film-layout">
  ${list.length === 1 ? '' : `<label class="film-select" hidden>Choose an animation<select>${groups.map((g) => `<optgroup label="${esc(g.name)}">${g.items.map((f) => `<option value="film-${f.id}">${esc(f.title)}</option>`).join('')}</optgroup>`).join('')}</select></label>`}
  <div class="film-stage">${list.map((f) => player(f, slug)).join('')}</div>

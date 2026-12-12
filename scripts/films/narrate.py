@@ -24,7 +24,7 @@ session = ort.InferenceSession(str(base / "kokoro-v1.0.onnx"), config, providers
 voice = Kokoro.from_session(session, str(base / "voices-v1.0.bin"))
 rate = 24000
 pronunciation = {"ptosis": "toe sis", "Doctor V": "Doctor Vee", "DCR": "D C R",
-                 "Mohs": "Moes", "chalazion": "kuh lay zee un", "prism": "prizm"}
+                 "Mohs": "Moes", "chalazion": "kuh lay zee un", "prism": "prizm", "Ziplyft": "zip lift", "oculoplastic": "ock you loh plastic"}
 
 def speech(phrase):
     for k, v in pronunciation.items():

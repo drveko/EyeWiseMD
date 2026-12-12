@@ -434,6 +434,17 @@ for (const library of document.querySelectorAll('[data-films]')) {
     select.parentElement.hidden = false;
     select.addEventListener('change', () => choose(select.value));
   }
+  for(const link of document.querySelectorAll('[data-planning-chapter]')){
+    link.addEventListener('click', event=>{
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const panel=panels.find(item=>item.id==='film-upper');
+      const chapter=panel?.querySelector('[data-step="'+link.dataset.planningChapter+'"]');
+      if(!chapter)return;
+      event.preventDefault();
+      choose(panel.id);
+      chapter.click();
+    });
+  }
   const smallScreen = matchMedia('(max-width: 640px)');
   for (const panel of panels) {
     const player = panel.querySelector('video');

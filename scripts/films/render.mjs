@@ -2,13 +2,16 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { createCanvas } from '@napi-rs/canvas';
-import { render } from './illustrate.mjs';
+import { renderShots } from './illustrate.mjs';
 const [cache, ...ids] = process.argv.slice(2);
 const data = (file) => JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
 const films = data('content/films.json').filter((f) => !ids.length || ids.includes(f.id));
 const fps = 24;
 const tc = (t) => new Date(Math.round(t * 1000)).toISOString().slice(11, 23);
-const sheet = createCanvas(7 * 256, 144 * films.length);
+const sheet = createCanvas(
+  Math.max(...films.map((f) => f.scenes.length)) * 208,
+  117 * films.length,
+);
 for (let i = 0; i < films.length; i++) {
   const film = films[i],
     base = cache + '/' + film.id,
@@ -20,15 +23,30 @@ for (let i = 0; i < films.length; i++) {
     s.slice(2).map((text) => text.replace('Doctor V', 'Dr. V')),
   );
   if (script.some((s, k) => s !== cues[k][2])) throw Error('Regenerate voice for ' + film.id);
+  if (film.id === 'upper') {
+    // Generate the paired web illustrations with the same camera and tissue model.
+    const shots = [1, 2, 3].map((k) => [times[k].start + 0.82, true]);
+    let index = 1;
+    for await (const frame of renderShots(film, times, shots)) {
+      const thumb = createCanvas(810, 594);
+      thumb.getContext('2d').drawImage(frame, 436, 38, 810, 594, 0, 0, 810, 594);
+      writeFileSync(out + '-' + film.actions[index++] + '.jpg', thumb.toBuffer('image/jpeg', 91));
+    }
+  }
   if (process.env.STILLS) {
-    times.forEach(({ start, end }, j) => {
-      const frame = render(film, times, start + (end - start) * 0.69);
-      sheet.getContext('2d').drawImage(frame, 256 * j, i * 144, 256, 144);
-      if (process.env.SINGLE) writeFileSync(base + j + '.jpg', frame.toBuffer('image/jpeg', 90));
-    });
+    let j = 0;
+    const fraction = Number(process.env.SAMPLE || 0.61);
+    const shots = times.map(({ start, end }) => [start + (end - start) * fraction]);
+    for await (const frame of renderShots(film, times, shots)) {
+      sheet.getContext('2d').drawImage(frame, j * 208, i * 117, 208, 117);
+      if (process.env.SINGLE) writeFileSync(base + j + '.jpg', frame.toBuffer('image/jpeg', 92));
+      j++;
+    }
     continue;
   }
-  const poster = render(film, times, 1.3, true);
+  const requests = Array.from({ length: Math.ceil(length * fps) }, (_, k) => [k / fps]);
+  const frames = renderShots(film, times, [[1.3, true], ...requests]);
+  const poster = (await frames.next()).value;
   writeFileSync(out + '.jpg', poster.toBuffer('image/jpeg', 88));
   writeFileSync(
     out + '.vtt',
@@ -64,7 +82,7 @@ for (let i = 0; i < films.length; i++) {
       '-preset',
       'veryfast',
       '-crf',
-      '22',
+      '21',
       '-c:a',
       'aac',
       '-b:a',
@@ -81,8 +99,7 @@ for (let i = 0; i < films.length; i++) {
   );
   const exit = once(ff, 'exit');
   const now = Date.now();
-  for (let n = 0; n < Math.ceil(length * fps); n++) {
-    const frame = render(film, times, n / fps);
+  for await (const frame of frames) {
     if (!ff.stdin.write(frame.data())) await once(ff.stdin, 'drain');
   }
   ff.stdin.end();

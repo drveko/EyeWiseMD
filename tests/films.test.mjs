@@ -16,8 +16,9 @@ test('All animation drafts are linked on their condition pages and in the local 
   for (const f of films) {
     assert.match(f.id, /^[a-z-]+$/);
     assert.ok(f.refs.length);
-    assert.equal(f.scenes.length, 7);
-    assert.equal(f.timings.length, 14);
+    assert.ok(f.scenes.length >= 8);
+    assert.equal(f.actions.length, f.scenes.length);
+    assert.equal(f.timings.length, f.scenes.length * 2);
     assert.ok(f.timings.every((t, i) => i === 0 || t > f.timings[i - 1]));
     for (const slug of f.topics) {
       assert.ok(topics.some((t) => t.slug === slug));
@@ -59,7 +60,21 @@ test('Surgery Theater shows matched patient animations outside the Vimeo notice'
   const choices = [...intro.matchAll(/data-animation-for="([^"]+)"([\s\S]*?)<\/div>/g)];
   assert.equal(choices.length, 5);
   for (const [, topic, links] of choices) {
-    const matches = films.filter(film => film.topics.includes(topic));
-    assert.ok(matches.some(film => links.includes('href="/videos/#film-' + film.id + '"')));
+    const matches = films.filter((film) => film.topics.includes(topic));
+    assert.ok(matches.some((film) => links.includes('href="/videos/#film-' + film.id + '"')));
   }
+});
+
+test('Blepharoplasty planning links to the matching scenes and discloses evidence limits', async () => {
+  const page = await html('conditions/blepharoplasty');
+  const upper = films.find((f) => f.id === 'upper');
+  for (const key of ['fold', 'low', 'lowbrow', 'skinplan']) {
+    const index = upper.actions.indexOf(key);
+    assert.ok(index >= 0 && page.includes('data-planning-chapter="' + index + '"'));
+    assert.ok(page.includes('data-step="' + index + '"'));
+  }
+  assert.match(page, /manufacturer-funded pilot/i);
+  assert.match(page, /preprint/i);
+  assert.match(page, /did not compare surgeon specialties/);
+  assert.ok(page.includes('https://providers.ziplyft.com/physician-faqs/'));
 });
