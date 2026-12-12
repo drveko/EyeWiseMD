@@ -649,15 +649,15 @@ for (const section of document.querySelectorAll('.eye-compare')) {
       const p = range.valueAsNumber;
       stage.style.setProperty('--split', p + '%');
       stage.classList.toggle('single-view', p === 0 || p === 100);
-      range.setAttribute('aria-valuetext', (100-p) + '% before, ' + p + '% after');
+      range.setAttribute('aria-valuetext', p + '% before, ' + (100-p) + '% after');
       for (const button of buttons) {
         button.setAttribute('aria-pressed', String(button.dataset.view === view));
       }
     }
-    range.addEventListener('input', () => draw(range.value === '0' ? 'before' : range.value === '100' ? 'after' : 'slider'));
+    range.addEventListener('input', () => draw(range.value === '0' ? 'after' : range.value === '100' ? 'before' : 'slider'));
     for (const button of buttons) button.addEventListener('click', () => {
       const view = button.dataset.view;
-      range.value = view === 'before' ? 0 : view === 'after' ? 100 : 50;
+      range.value = view === 'before' ? 100 : view === 'after' ? 0 : 50;
       draw(view);
     });
     draw('split');

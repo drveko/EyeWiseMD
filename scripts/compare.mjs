@@ -43,7 +43,7 @@ export function compareEyes(initial='upper', includePhotos=false) {
     <div class="comparison-intro">
       <p class="eyebrow">Before and after</p>
       <h2 id="compare-heading">What changes with eyelid surgery?</h2>
-      <p class="compare-tip" hidden>Choose Slider to drag right for After or left for Before.</p>
+      <p class="compare-tip" hidden>Choose Slider, then drag left to see After or right to see Before.</p>
       ${includePhotos ? `<div class="compare-presets compare-modes" role="group" aria-label="Comparison type" hidden>
         <button type="button" data-mode="illustrations">Illustrations</button>
         <button type="button" data-mode="photos">Actual photos</button>

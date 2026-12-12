@@ -19,6 +19,7 @@ test('Each comparison uses distinct local illustrations and links to the matchin
   for (const route of ['', 'surgery/', 'conditions/ptosis/', 'conditions/blepharoplasty/']) {
     const page = await readFile(dist(route+'index.html'), 'utf8');
     const gallery = page.split('id="compare"')[1].split('</section>')[0];
+    assert.match(gallery,/drag left to see After or right to see Before/);
     assert.match(gallery,/Illustration only · Results vary/);
     const hasPhotos = route === '' || route === 'surgery/';
     assert.equal(gallery.includes('data-mode="photos"'),hasPhotos);
