@@ -239,6 +239,9 @@ if (theater) {
       if (link === choice) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     }
+    for (const guide of document.querySelectorAll('[data-animation-for]')) {
+      guide.hidden = guide.dataset.animationFor !== category;
+    }
     for (const source of sources) source.hidden = source.dataset.procedureSource !== category;
     for (const detail of details) detail.hidden = detail.dataset.procedureDetail !== category;
     loadSelection();
@@ -270,7 +273,9 @@ if (theater) {
     choice.addEventListener('click', (event) => {
       if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       event.preventDefault();
-      if (choice.hash !== location.hash) history.replaceState(null, '', choice.hash);
+      // The offline comparison uses srcdoc, which cannot change the parent URL.
+      if (location.protocol !== 'about:' && choice.hash !== location.hash)
+        history.replaceState(null, '', choice.hash);
       selectProcedure(choice.hash);
       focusScreen();
     });

@@ -1,4 +1,4 @@
-import { filmLibrary, filmLink, forTopic } from './films.mjs';
+import { films, filmHref, filmLibrary, filmLink, forTopic } from './films.mjs';
 import { header, footer, homepage, topicCard, articleCard, art as topicImage, glyph } from './experience.mjs';
 import { readFile, writeFile, mkdir, cp, rm } from 'node:fs/promises';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -96,6 +96,21 @@ function procedureList(inTheater = false) {
     </a>`).join('')}
   </nav>`;
 }
+
+// Keep the illustrated guides outside the Vimeo consent boundary.
+const companionFilms = practiceVideos.map((v,index) => {
+  const [first, second] = forTopic(v.category);
+  const pair = ['eyelid-malposition', 'blepharoplasty'].includes(v.category);
+  const links = (pair ? [first, second] : [first]).map(f =>
+    `<a href="${filmHref(f)}">${icon('play')}${esc(f.title)} · ${f.duration}</a>`
+  ).join('');
+  return `<div class="companion-choice" data-animation-for="${v.category}"${index ? ' hidden' : ''}>
+    <a class="companion-cover" href="${filmHref(first)}" aria-label="Watch the ${esc(first.title)} animation">
+      <img width="1280" height="720" src="/assets/films/${first.id}.jpg" alt="">
+    </a>
+    <div><p class="eyebrow">Non-graphic ${pair?'animations':'animation'}</p>${links}</div>
+  </div>`;
+}).join('');
 
 const theater = `<section class="container theater" aria-label="Surgery video library" data-theater>
   <div class="theater-main">
@@ -216,7 +231,10 @@ await save('/surgery/', 'Surgery Theater', `<div class="container theater-headin
     ${crumb('Surgery Theater', ['/videos/', 'Video library'])}
     <h1>Surgery Theater</h1>
     <p>Explore eyelid and tear duct procedures from Dr. Vekovius’s patient education library.</p>
-    <a class="text-link" href="/videos/#animations">Prefer non-graphic animations? Watch the patient guides →</a>
+    <aside class="companion-films" aria-label="Patient animations">
+      ${companionFilms}
+      <a class="button" href="/videos/#animations">See all ${films.length} animations →</a>
+    </aside>
     <a class="text-link theater-jump" href="#procedure-list">Choose from ${practiceVideos.length} videos ↓</a>
   </div>
   ${theater}

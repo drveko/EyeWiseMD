@@ -51,3 +51,15 @@ test('Patient films include valid caption timelines, poster art and web-ready MP
     }
   }
 });
+
+test('Surgery Theater shows matched patient animations outside the Vimeo notice', async () => {
+  const page = await html('surgery');
+  const intro = page.split('data-surgery-warning')[0];
+  assert.ok(intro.includes('href="/videos/#animations"'));
+  const choices = [...intro.matchAll(/data-animation-for="([^"]+)"([\s\S]*?)<\/div>/g)];
+  assert.equal(choices.length, 5);
+  for (const [, topic, links] of choices) {
+    const matches = films.filter(film => film.topics.includes(topic));
+    assert.ok(matches.some(film => links.includes('href="/videos/#film-' + film.id + '"')));
+  }
+});

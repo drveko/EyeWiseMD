@@ -2352,3 +2352,51 @@ button:disabled:hover {
     row-gap: 0.75rem;
   }
 }
+
+.companion-films,
+.companion-choice {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+.companion-films {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 1.35rem;
+  padding: 1.15rem;
+  background: var(--pale);
+  border-radius: var(--radius);
+}
+.companion-cover {
+  flex: none;
+  width: clamp(8rem, 14vw, 12rem);
+}
+.companion-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .6rem;
+}
+.companion-choice .eyebrow {
+  margin: 0 0 .35rem;
+}
+.companion-choice div a {
+  display: flex;
+  align-items: center;
+  padding-block: .24rem;
+  gap: .55rem;
+  color: var(--teal);
+  font-weight: 650;
+  text-underline-offset: .2em;
+}
+.companion-choice svg {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+@media(max-width: 680px) {
+  .companion-films { padding: 1rem; gap: .85rem; }
+  .companion-choice { gap: .85rem; flex-wrap: wrap; }
+  .companion-cover { width: min(100%, 10rem); }
+  .companion-films .button { width: 100%; }
+}
