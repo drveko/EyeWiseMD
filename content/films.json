@@ -9,6 +9,8 @@
       "lid1",
       "mohs1",
       "upperstudy",
+      "lidWeight",
+      "browPosition",
       "zipfaq",
       "pilot",
       "training"
@@ -24,19 +26,19 @@
         "Dermatochalasis",
         "Extra upper eyelid skin",
         "Dermatochalasis means extra eyelid skin. Here, the fold hangs over the lashes, especially at the outer corner.",
-        "Watch the outer lashes come back into view as the skin lifts."
+        "The weight can also pull the lid edge down. Watch the fold lift and the lashes reappear."
       ],
       [
         "Ptosis",
         "Low upper eyelid or lash line",
-        "With ptosis, the upper eyelid itself sits low. Here the lash line crosses the pupil.",
-        "Watch how the lid edge stays low even as the skin fold lifts."
+        "Ptosis means the upper eyelid sits low. Here, the edge stays low when the skin lifts.",
+        "The surgeon checks the muscle that lifts the lid and how it attaches."
       ],
       [
         "Brow ptosis",
         "Low eyebrow",
-        "Brow ptosis means the eyebrow sits low. Watch how lifting the brow moves skin away from the lashes.",
-        "Doctor V can check your relaxed brow, measure each lid, and look at how well your eyes close."
+        "A low eyebrow can weigh down the upper eyelid, too.",
+        "Here, supporting the brow lets the lid rise a little. More than one cause can contribute to drooping."
       ],
       [
         "Protecting your blink",
@@ -592,11 +594,14 @@
   {
     "id": "floppy",
     "topics": [
-      "eyelid-malposition"
+      "eyelid-malposition",
+      "floppy-eyelid-syndrome"
     ],
     "title": "Loose upper lid repair",
     "refs": [
       "fles0",
+      "floppyReview",
+      "sleepReview",
       "mal4",
       "malOps"
     ],
@@ -604,19 +609,19 @@
       [
         "Loose upper lid repair",
         "Floppy eyelid syndrome",
-        "If one eye feels especially irritated when you wake up, mention that pattern.",
-        "A very loose upper lid may flip outward during sleep."
+        "With floppy eyelid syndrome, a loose upper lid can turn outward as your face rubs against the pillow.",
+        "The exposed lining can become inflamed. You may wake with pain or find tears or mucus on your pillow."
       ],
       [
         "At your visit",
         "What happens overnight?",
         "Doctor V may check how easily the lid turns over and look at the surface beneath it.",
-        "Tell the team how you sleep and which eye bothers you."
+        "Mention which side you sleep on. Severe pain or sudden vision loss needs emergency care."
       ],
       [
         "Before surgery",
         "Protecting the surface",
-        "Ask about lubrication, a nighttime shield and evaluation for sleep apnea.",
+        "Floppy eyelid syndrome is linked to obstructive sleep apnea. Ask about a sleep evaluation and ways to protect your eyes at night.",
         "Surgery may be discussed if protection alone is insufficient."
       ],
       [

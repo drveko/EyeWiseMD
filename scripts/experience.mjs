@@ -20,7 +20,7 @@ export const glyph = (key) =>
   `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[key]}"/></svg>`;
 const brand = `<a class="brand" href="/" aria-label="EyeWiseMD home"><img src="/assets/mark.svg" width="60" height="42" alt=""><span class="brand-name">Eye<span>Wise</span>MD</span></a>`;
 export const art = (t) =>
-  `<img class="topic-illustration" loading="lazy" width="756" height="500" alt="" src="/assets/art/${t.slug}.webp">`;
+  `<img class="topic-illustration" loading="lazy" width="756" height="500" alt="" src="/assets/art/${t.slug}.${t.art || 'webp'}">`;
 const guideEntries = {
   'dry-eye': ['Dry eye', 'My eyes feel dry or gritty'],
   'thyroid-eye-disease': ['Thyroid eye disease', 'I have questions about Graves’ disease'],
@@ -31,11 +31,14 @@ const guideEntries = {
   aion: ['AION', 'I want to understand AION'],
   'neuro-ophthalmology': ['Neuro-ophthalmology', 'I have questions about double vision'],
   'eyelid-malposition': ['Eyelid reconstruction', 'My eyelid turns in or out'],
+  'floppy-eyelid-syndrome': ['Floppy eyelid syndrome', 'I wake up with a sore eye or sticky lashes'],
+  'sleep-apnea': ['Sleep apnea', 'Could sleep apnea affect my eyes?'],
+  glaucoma: ['Glaucoma', 'I want to understand my glaucoma risk'],
   'tearing-lacrimal': ['Watery eyes', 'My eyes keep watering'],
 };
 const name = (t) => guideEntries[t.slug]?.[0] || t.short;
 const prompt = (t) => guideEntries[t.slug]?.[1] || t.title;
-const keywords = (t) => [name(t), t.title, t.description, prompt(t), ...t.subtopics].join(' ');
+const keywords = (t) => [name(t), t.title, t.description, prompt(t), ...t.subtopics, t.aliases || ''].join(' ');
 const row = (href, label, small = '') =>
   `<a class="resource" href="${href}"><span>${esc(label)}${small ? `<small>${esc(small)}</small>` : ''}</span>${glyph('next')}</a>`;
 const panel = (
@@ -91,7 +94,7 @@ function finder(articles) {
       'Article',
       a.title,
       '/articles/' + a.slug + '/',
-      a.summary + ' ' + a.sections.map((s) => s.heading).join(' '),
+      [a.summary, ...a.sections.map((s) => s.heading), keywords(topics.find(t => t.slug === a.category))].join(' '),
     ]),
     ...films.map(f => ['Animation', f.title, filmHref(f), f.scenes[0][1] + ' ' + f.topics.join(' ')]),
     ...practiceVideos.map((v) => ['Surgery video', v.title, procedurePath(v), v.description]),
@@ -218,5 +221,9 @@ export function homepage(urgent) {
     <div><p class="eyebrow">The physician behind EyeWiseMD</p><h2>Dr. Bryan Vekovius</h2><p>Dr. Vekovius is a board-certified ophthalmologist, fellowship-trained in Oculoplastic Surgery and Neuro-Ophthalmology.</p>
     <p>Each guide links to its sources and shows its clinical review status. You can print a one-page checklist to take to your own eye doctor.</p>
     ${row('/about/', 'Training and clinical background')}${row('/editorial/', 'How we review the library')}${row('/handouts/', 'Find a printable checklist')}</div>
-  </section><div class="container">${urgent}</div>`;
+  </section>
+  <section class="band"><div class="container feature section">
+    <div><p class="eyebrow">Sleep and eye health</p><h2>Why does one eye hurt when I wake up?</h2><p>Tell your eye doctor if you wake with a sore eye or find tears or mucus on your pillow. The side you sleep on can be a useful clue.</p></div>
+    <div>${row('/conditions/floppy-eyelid-syndrome/', 'Floppy eyelids and morning irritation')}${row('/conditions/sleep-apnea/', 'How sleep apnea relates to eye health')}${row('/conditions/glaucoma/', 'Why early glaucoma can go unnoticed')}</div>
+  </div></section><div class="container">${urgent}</div>`;
 }

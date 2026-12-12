@@ -35,6 +35,22 @@
     "url": "https://my.clevelandclinic.org/health/diseases/floppy-eyelid-syndrome",
     "title": "Cleveland Clinic · Floppy eyelid syndrome"
   },
+  "lidWeight": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36112219/",
+    "title": "Study of eyelid weight and lid position"
+  },
+  "browPosition": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30124610/",
+    "title": "Study of brow elevation and eyelid height"
+  },
+  "floppyReview": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/pmid/35187400/",
+    "title": "Clinical review of floppy eyelid syndrome"
+  },
+  "sleepReview": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36427560/",
+    "title": "Systematic review of sleep apnea and floppy eyelid syndrome"
+  },
   "mal2": {
     "url": "https://www.uhs.nhs.uk/Media/UHS-website-2019/Patientinformation/Eyes/Facial-nerve-palsy-1912-PIL.pdf",
     "title": "University Hospital Southampton · Facial nerve palsy"

@@ -6,24 +6,24 @@ const examples = [
   [
     'fold',
     'A heavy fold of extra skin drapes over the upper lashes, especially at the outer corner.',
-    'Extra skin can rest on the lashes or hang over them. Watch the outer corner as the fold lifts and the lashes come back into view.',
+    'Extra skin can hang over the outer lashes. Its weight can also pull the eyelid edge down. Watch the lashes come back into view as the fold lifts.',
   ],
   [
     'low',
     'The upper lash line crosses the middle of the pupil.',
-    'Here the eyelid edge covers part of the pupil even when the skin fold lifts. Removing extra skin alone does not correct ptosis.',
+    'Here the eyelid edge stays low when the skin lifts. The surgeon checks how well the lifting muscle and its attachment work.',
   ],
   [
     'lowbrow',
     'The eyebrow sits close to the lashes with little space above the upper eyelid.',
-    'A low eyebrow can push skin toward the lashes. Watch how the skin moves as the brow lifts while the eyelid edge stays in place.',
+    'A low brow can push tissue onto the lid and weigh the edge down. In this example, the edge rises a little when the brow lifts.',
   ],
 ];
 
 export const blephPlanning = `<section class="container planning" id="planning" aria-labelledby="planning-title">
  <p class="eyebrow">Planning upper eyelid surgery</p>
  <h2 id="planning-title">What makes an eyelid feel heavy?</h2>
- <p class="lead">Compare the skin fold, the upper lash line and the eyebrow. More than one can contribute to heaviness, and each eye may need a different plan.</p>
+ <p class="lead">All three examples can include a low upper eyelid. The weight of extra skin, a low brow and a problem with the muscle that lifts the lid can also occur together.</p>
  <div class="anatomy-options">${examples
    .map(([key, alt, body]) => {
      const chapter = upper.actions.indexOf(key);
@@ -36,11 +36,12 @@ export const blephPlanning = `<section class="container planning" id="planning" 
     <p>${esc(body)}</p></article>`;
    })
    .join('')}</div>
- <p class="muted">These illustrations show different examples. Only an examination can determine the cause in your eyes.</p>
+ <p class="muted">These illustrations show possible findings. An exam can help identify the causes in each eye.</p>
+ <a class="text-link" href="/articles/understanding-ptosis/">What else can cause a drooping lid? Explore aging, eye surgery, medicines and other causes →</a>
  <div class="planning-copy">
    <section><h3>What does an eyelid specialist look for?</h3>
     <p>Dr. Bryan Vekovius is a board-certified ophthalmologist with fellowship training in Oculoplastic Surgery and Neuro-Ophthalmology. Oculoplastic training includes both cosmetic eyelid surgery and reconstruction.</p>
-    <p>At your visit, ask Dr. V to show you where your natural creases sit, how each lid lifts, and how much skin you need to close your eyes comfortably. Mention dryness, earlier surgery and the changes you want to make.</p>
+    <p>Dr. V can check the eyelid edge with your forehead relaxed, then support the skin and brow separately to see how much the edge moves. The findings may differ between eyes. Ask how much skin you need to close each eye comfortably.</p>
     <p>A hand-marked plan can follow each crease separately. Ask what your surgeon would preserve, whether deeper tissue needs attention and how they would manage difficulty closing an eye.</p>
     <a class="text-link" href="#questions">Choose questions for your visit →</a>
    </section>
@@ -57,6 +58,8 @@ export const blephPlanning = `<section class="container planning" id="planning" 
  </div>
  <details class="planning-sources"><summary>Sources on treatment and training</summary>
    <ul>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/36112219/">How added weight affects eyelid position</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/30124610/">How brow elevation affects the upper eyelid</a></li>
     <li><a href="https://www.asoprs.org/assets/docs/1%20-%20FINAL%20ASOPRS%20White%20Paper%20January%202015.pdf">ASOPRS guide to excess skin, eyelid ptosis and brow ptosis (PDF)</a></li>
     <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5330792/">Clinical review of upper eyelid surgery and planning</a></li>
     <li><a href="https://www.asoprs.org/why-choose-an-asoprs-surgeon">ASOPRS overview of specialty training</a></li>

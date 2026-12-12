@@ -108,11 +108,10 @@ function set(film, times, time, poster = false) {
   }
   if (a === 'fold') {
     if (id === 'upper') {
-      // Lift the overhanging skin without moving the actual lash line.
-      // Show the resting fold throughout the description, then reveal the lashes.
-      hood = 1 - step(0.665, 0.89);
+      // Unloading the heavy fold lets the margin rise partway in this example.
+      hood = 1 - step(0.63, 0.88);
       fold = 0.12 + 0.88 * hood;
-      top = 3.65;
+      top = 4.32 - 2.08 * hood;
     } else {
       fold = 0.97 - 0.95 * wave(0.19, 0.94);
       top = lowid ? 1.24 : 5.05;
@@ -128,8 +127,8 @@ function set(film, times, time, poster = false) {
       width = 44;
       y = -2;
     }
-    const lowered = id === 'upper' ? 1 - step(0.26, 0.5) + step(0.76, 0.97) : 1 - wave(0.17, 0.91);
-    top = id === 'upper' ? 3.65 : 5.2;
+    const lowered = id === 'upper' ? 1 - step(0.48, 0.73) : 1 - wave(0.17, 0.91);
+    top = id === 'upper' ? 4.17 - 1.95 * lowered : 5.2;
     fold = 0.26 + 0.71 * lowered;
     brow = (id === 'upper' ? 4.25 : 3.31) * lowered - 0.07;
     if (id === 'upper') hood = 0.63 * lowered;
@@ -143,7 +142,7 @@ function set(film, times, time, poster = false) {
   if (a === 'intro' && id === 'upper') {
     fold = 1;
     hood = 1;
-    top = 3.65;
+    top = 2.24;
   }
   if (a === 'support') {
     bottom += 2.01 * wave(0.2, 0.78);

@@ -153,7 +153,7 @@ vec3 globe(vec2 p, float dt, float db){
 float lateralFold(float x,float hood){
  float resting=-4.7+1.65*S(-9.,1.,x)+3.55*S(-1.,11.5,x)
                +.016*(x-2.)*(x-2.)*S(1.,-10.,x)-.16*cos(.59*x);
- return mix(top(x)-4.,resting,hood);
+ return mix(top(x)-4.,resting+1.23*g(x,5.3),hood);
 }
 void main(){
  vec2 p=(gl_FragCoord.xy-vec2(410.,310.))*(camera.x/820.)+camera.yz;
